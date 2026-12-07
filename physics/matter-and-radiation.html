@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 1 Matter and radiation · AQA A Level Physics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+<style>
+.m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .92em; line-height: 1.15; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+.sqrt { white-space: nowrap; }
+.sqrt > span { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
+.work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
+.work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · AQA A Level Physics (7408) · Year 1</p>
+<div class="paper" data-paper="2">
+<section class="topic" id="phys-ch1" data-code="Ch 1">
+  <div class="thead"><span class="code">Ch 1</span><h3>Matter and radiation</h3></div>
+  <p class="gist">What atoms and nuclei are made of, why some nuclei decay, light as packets of energy called photons, antimatter, and how particles push and pull on each other by swapping exchange particles.</p>
+  <div class="pre"><ul>
+    <li><span class="gcse">GCSE</span> Atoms: a tiny positive nucleus made of protons and neutrons, with electrons around it. All atoms of one element have the same number of protons.</li>
+    <li><span class="gcse">GCSE</span> Radioactivity: unstable nuclei give out alpha (α), beta (β) or gamma (γ) radiation. The half-life is the time for half of the unstable nuclei in a sample to decay.</li>
+    <li><span class="gcse">GCSE</span> Waves: wave speed = frequency × wavelength (v = fλ), and the order of the electromagnetic spectrum, from radio waves to gamma rays.</li>
+    <li><span class="gcse">GCSE</span> Standard form and unit prefixes such as n (nano) = 10<sup>−9</sup> and M (mega) = 10<sup>6</sup>. New here: f (femto) = 10<sup>−15</sup>.</li>
+  </ul></div>
+
+  <h4>1.1 Inside the atom <span class="sp">3.2.1.1</span></h4>
+  <p>An atom has a tiny <b>nucleus</b> in the middle, made of <b>protons</b> and <b>neutrons</b>, with <b>electrons</b> moving around it. Protons and neutrons are both called <b>nucleons</b>. An atom is about 10<sup>−10</sup> m across, but its nucleus is only about 10<sup>−15</sup> to 10<sup>−14</sup> m across (1 femtometre, 1 fm = 10<sup>−15</sup> m). The nucleus is tens of thousands of times smaller than the atom, yet it holds almost all of the atom's mass.</p>
+  <div class="tw"><table>
+    <tr><th>Particle</th><th>Charge / C</th><th>Relative charge</th><th>Mass / kg</th><th>Relative mass</th></tr>
+    <tr><td>proton</td><td class="m">+1.60 × 10<sup>−19</sup></td><td class="m">+1</td><td class="m">1.673 × 10<sup>−27</sup></td><td class="m">1</td></tr>
+    <tr><td>neutron</td><td class="m">0</td><td class="m">0</td><td class="m">1.675 × 10<sup>−27</sup></td><td class="m">1</td></tr>
+    <tr><td>electron</td><td class="m">−1.60 × 10<sup>−19</sup></td><td class="m">−1</td><td class="m">9.11 × 10<sup>−31</sup></td><td class="m">0.0005</td></tr>
+  </table></div>
+  <p>The size of the proton's charge, <b>e = 1.60 × 10<sup>−19</sup> C</b>, is called the <b>elementary charge</b>: relative charges are measured in units of e. Relative masses compare each mass with the proton's. An electron's mass is only about 1/1836 of a proton's. In calculations, use 1.67 × 10<sup>−27</sup> kg for the mass of a proton or a neutron.</p>
+  <p>A neutral atom has the same number of electrons as protons. An <b>ion</b> is an atom that has gained or lost electrons: losing electrons makes a <b>positive ion</b>; gaining electrons makes a <b>negative ion</b>.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 500 224" role="img" aria-label="A lithium-7 atom: a nucleus of 3 protons and 4 neutrons with 3 electrons around it, and its nuclide notation with nucleon number A = 7 written above proton number Z = 3 to the left of the symbol Li">
+<circle cx="105" cy="110" r="44" class="ln-d"/>
+<circle cx="105" cy="110" r="80" class="ln-d"/>
+<circle cx="105" cy="110" r="7.5" class="box"/>
+<circle cx="120" cy="110" r="7.5" class="box-a"/>
+<text x="120" y="110.5" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">+</text>
+<circle cx="112.5" cy="123" r="7.5" class="box"/>
+<circle cx="97.5" cy="123" r="7.5" class="box-a"/>
+<text x="97.5" y="123.5" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">+</text>
+<circle cx="90" cy="110" r="7.5" class="box"/>
+<circle cx="97.5" cy="97" r="7.5" class="box-a"/>
+<text x="97.5" y="97.5" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">+</text>
+<circle cx="112.5" cy="97" r="7.5" class="box"/>
+<circle cx="105" cy="66" r="4.5" class="dot-a"/>
+<circle cx="105" cy="154" r="4.5" class="dot-a"/>
+<circle cx="168" cy="60.7" r="4.5" class="dot-a"/>
+<line x1="174" y1="55.7" x2="198" y2="40" class="ln-d"/>
+<text x="203" y="36" dominant-baseline="middle" class="t-s t-b">electron</text>
+<text x="203" y="50" dominant-baseline="middle" class="t-s">charge −e</text>
+<line x1="128" y1="110" x2="198" y2="110" class="ln-d"/>
+<text x="203" y="103" dominant-baseline="middle" class="t-s t-b">nucleus</text>
+<text x="203" y="117" dominant-baseline="middle" class="t-s">3 p + 4 n</text>
+<circle cx="209" cy="160" r="6" class="box-a"/>
+<text x="209" y="160.5" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">+</text>
+<text x="220" y="160" dominant-baseline="middle" class="t-s">proton</text>
+<circle cx="209" cy="178" r="6" class="box"/>
+<text x="220" y="178" dominant-baseline="middle" class="t-s">neutron</text>
+<text x="105" y="208" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">lithium-7 atom (not to scale)</text>
+<text x="376" y="112" text-anchor="end" dominant-baseline="middle" class="t-a" font-size="20">7</text>
+<text x="376" y="140" text-anchor="end" dominant-baseline="middle" class="t-a" font-size="20">3</text>
+<text x="380" y="127" dominant-baseline="middle" class="t-b" font-size="34">Li</text>
+<text x="410" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">nucleon number A</text>
+<text x="410" y="52" text-anchor="middle" dominant-baseline="middle" class="t-s">= protons + neutrons</text>
+<line x1="395" y1="60" x2="372" y2="98" class="ln-d"/>
+<text x="410" y="176" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">proton number Z</text>
+<line x1="395" y1="167" x2="372" y2="150" class="ln-d"/>
+<text x="410" y="196" text-anchor="middle" dominant-baseline="middle" class="t-s">neutrons = A − Z = 4</text>
+<text x="410" y="212" text-anchor="middle" dominant-baseline="middle" class="t-s">electrons (neutral) = 3</text>
+</svg></div>
+    <figcaption>A lithium-7 atom (simple model, not to scale) and its nuclide notation: nucleon number on top, proton number underneath, both to the left of the chemical symbol.</figcaption>
+  </figure>
+  <dl class="terms">
+    <dt>Proton number, Z</dt><dd>the number of protons in the nucleus (also called the atomic number). It decides which element the atom is.</dd>
+    <dt>Nucleon number, A</dt><dd>the number of protons + neutrons in the nucleus (also called the mass number).</dd>
+    <dt>Neutron number</dt><dd>A − Z.</dd>
+    <dt>Nuclide</dt><dd>one particular kind of nucleus, with a given Z and A, written <span class="m"><sup>A</sup><sub>Z</sub>X</span>, where X is the chemical symbol.</dd>
+  </dl>
+  <p>Example: <span class="m"><sup>7</sup><sub>3</sub>Li</span> has 3 protons and 7 − 3 = 4 neutrons; a neutral lithium atom also has 3 electrons. Particles can be written the same way: proton <span class="m"><sup>1</sup><sub>1</sub>p</span>, neutron <span class="m"><sup>1</sup><sub>0</sub>n</span>, electron <span class="m"><sup>0</sup><sub>−1</sub>e</span>, alpha particle <span class="m"><sup>4</sup><sub>2</sub>α</span>.</p>
+  <p><b>Isotopes:</b> <mark>isotopes are atoms with the same number of protons but different numbers of <u>neutrons</u></mark>. For example, carbon-12 (<span class="m"><sup>12</sup><sub>6</sub>C</span>, 6 neutrons) and carbon-14 (<span class="m"><sup>14</sup><sub>6</sub>C</span>, 8 neutrons). Isotopes of an element have the same number of electrons, so they behave the same way chemically, but they have different masses, and some are unstable (radioactive).</p>
+  <p><b>Using isotopic data: carbon dating.</b> Carbon-14 is radioactive, with a half-life of 5730 years. It is made all the time in the upper atmosphere, so a tiny, steady fraction of the carbon in the air (about 1 atom in 10<sup>12</sup>) is carbon-14. Plants take in carbon dioxide and animals eat plants, so while an organism is alive it has the same ratio of carbon-14 to carbon-12 as the air. When it dies it stops taking in carbon, its carbon-14 decays, and the ratio falls. Measuring the ratio (or the activity per gram of carbon) in an old sample and comparing it with living material gives the sample's age.</p>
+  <p><b>Worked example:</b> a bone has 25% of the carbon-14 : carbon-12 ratio found in living bone. How old is it?</p>
+  <div class="work">100% → 50% → 25% is 2 half-lives<br>age = 2 × 5730 = 11 460 years ≈ 11 500 years</div>
+  <p>Rocks are dated the same way, using the ratio of a long-lived isotope such as uranium-238 to the stable lead isotope it eventually decays into.</p>
+  <p><b>Specific charge</b> is the charge per unit mass of a particle:</p>
+  <div class="work">specific charge = <span class="frac"><span>charge Q</span><span>mass m</span></span> &nbsp; unit: C kg<sup>−1</sup></div>
+  <p><b>Worked example 1, electron:</b></p>
+  <div class="work">specific charge = 1.60 × 10<sup>−19</sup> ÷ 9.11 × 10<sup>−31</sup><br>= 1.76 × 10<sup>11</sup> C kg<sup>−1</sup></div>
+  <p><b>Worked example 2, proton:</b></p>
+  <div class="work">specific charge = 1.60 × 10<sup>−19</sup> ÷ 1.67 × 10<sup>−27</sup><br>= 9.58 × 10<sup>7</sup> C kg<sup>−1</sup> <span class="why">(over 1800 times smaller than the electron's)</span></div>
+  <p><b>Worked example 3, a nucleus:</b> the <span class="m"><sup>7</sup><sub>3</sub>Li</span> nucleus.</p>
+  <div class="work">charge = 3 × 1.60 × 10<sup>−19</sup> = 4.80 × 10<sup>−19</sup> C <span class="why">(3 protons)</span><br>mass = 7 × 1.67 × 10<sup>−27</sup> = 1.169 × 10<sup>−26</sup> kg <span class="why">(7 nucleons)</span><br>specific charge = 4.80 × 10<sup>−19</sup> ÷ 1.169 × 10<sup>−26</sup> = 4.11 × 10<sup>7</sup> C kg<sup>−1</sup></div>
+  <p><b>Worked example 4, an ion:</b> a <span class="m"><sup>24</sup><sub>12</sub>Mg<sup>2+</sup></span> ion (12 protons, 12 neutrons, and 12 − 2 = 10 electrons).</p>
+  <div class="work">charge = (12 − 10) × 1.60 × 10<sup>−19</sup> = 3.20 × 10<sup>−19</sup> C<br>mass = 24 × 1.67 × 10<sup>−27</sup> + 10 × 9.11 × 10<sup>−31</sup> = 4.009 × 10<sup>−26</sup> kg<br>specific charge = 3.20 × 10<sup>−19</sup> ÷ 4.009 × 10<sup>−26</sup> = 7.98 × 10<sup>6</sup> C kg<sup>−1</sup> <span class="why">(leaving out the electrons' mass gives the same 3 s.f. answer)</span></div>
+  <div class="hook">Specific charge: charge on top, mass underneath. The electron has by far the largest specific charge because it is so light; the neutron's is zero because it has no charge.</div>
+  <div class="tip">For an ion, count the electrons first: charge = (protons − electrons) × e. Use the mass of the whole ion (all its nucleons), not the mass of one proton.</div>
+
+  <h4>1.2 Stable and unstable nuclei <span class="sp">3.2.1.2</span></h4>
+  <p>Protons are all positive, so they <b>repel</b> each other with an electrostatic force. Gravity pulls the nucleons together, but between two protons it is about 10<sup>36</sup> times weaker than the electrostatic repulsion. Something else must hold the nucleus together: the <b>strong nuclear force</b> (also called the strong interaction).</p>
+  <ul>
+    <li>Its role: it <b>holds the nucleons together</b> and keeps the nucleus <b>stable</b>, by overcoming the electrostatic repulsion between the protons.</li>
+    <li>It acts between <b>all nucleons</b>: proton–proton, proton–neutron and neutron–neutron, with the same strength (it does not depend on charge). It does <b>not</b> act on electrons.</li>
+    <li>It has a very <b>short range</b>: <mark>attractive from about 3 fm down to about 0.5 fm, and <u>repulsive</u> at separations less than about 0.5 fm</mark>. Beyond about 3 fm it has no effect.</li>
+    <li>The repulsion at very small separations stops the nucleons being pushed into each other, so the nucleus does not collapse.</li>
+  </ul>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 250" role="img" aria-label="Graph of strong nuclear force between two nucleons against separation: strongly repulsive below about 0.5 femtometres, crossing zero at 0.5 femtometres, most attractive at about 1 femtometre, then falling to zero by about 3 femtometres">
+<line x1="66" y1="228" x2="66" y2="21" class="ln"/>
+<polygon class="ah" points="66,14 69.5,22 62.5,22"/>
+<line x1="66" y1="118" x2="461" y2="118" class="ln"/>
+<polygon class="ah" points="468,118 460,121.5 460,114.5"/>
+<line x1="142" y1="118" x2="142" y2="113" class="ln"/>
+<text x="142" y="105" text-anchor="middle" dominant-baseline="middle" class="t-s">1</text>
+<line x1="218" y1="118" x2="218" y2="113" class="ln"/>
+<text x="218" y="105" text-anchor="middle" dominant-baseline="middle" class="t-s">2</text>
+<line x1="294" y1="118" x2="294" y2="113" class="ln"/>
+<text x="294" y="105" text-anchor="middle" dominant-baseline="middle" class="t-s">3</text>
+<line x1="370" y1="118" x2="370" y2="113" class="ln"/>
+<text x="370" y="105" text-anchor="middle" dominant-baseline="middle" class="t-s">4</text>
+<line x1="446" y1="118" x2="446" y2="113" class="ln"/>
+<text x="446" y="105" text-anchor="middle" dominant-baseline="middle" class="t-s">5</text>
+<text x="105" y="132" text-anchor="end" dominant-baseline="middle" class="t-s t-w">0.5</text>
+<line x1="294" y1="122" x2="294" y2="222" class="ln-d"/>
+<text x="300" y="152" dominant-baseline="middle" class="t-s t-m">no effect beyond ≈ 3 fm</text>
+<text x="60" y="40" text-anchor="end" dominant-baseline="middle" class="t-s">repulsion</text>
+<text x="60" y="54" text-anchor="end" dominant-baseline="middle" class="t-s">(+)</text>
+<text x="60" y="190" text-anchor="end" dominant-baseline="middle" class="t-s">attraction</text>
+<text x="60" y="204" text-anchor="end" dominant-baseline="middle" class="t-s">(−)</text>
+<text x="74" y="14" dominant-baseline="middle" class="t-b">force</text>
+<text x="468" y="134" text-anchor="end" dominant-baseline="middle" class="t-s t-b">separation / fm</text>
+<polyline points="96.4,30.6 97.2,45.6 97.9,58.8 98.7,70.4 99.4,80.4 100.2,89.2 101,96.8 101.7,103.4 102.5,109 103.2,113.9 104,118 104.8,121.8 105.5,125.5 106.3,129.2 107,132.8 107.8,136.3 108.6,139.7 109.3,143 110.1,146.3 110.8,149.5 111.6,152.5 112.4,155.5 113.1,158.4 113.9,161.2 114.6,163.9 115.4,166.5 116.2,169 116.9,171.4 117.7,173.8 118.4,176 119.2,178.1 120,180.2 120.7,182.1 121.5,184 122.2,185.8 123,187.5 123.8,189.1 124.5,190.6 125.3,192.1 126,193.4 126.8,194.7 127.6,195.9 128.3,197 129.1,198.1 129.8,199 130.6,199.9 131.4,200.8 132.1,201.5 132.9,202.2 133.6,202.9 134.4,203.4 135.2,204 135.9,204.4 136.7,204.8 137.4,205.1 138.2,205.4 139,205.6 139.7,205.8 140.5,205.9 141.2,206 142,206 142.8,206 143.5,205.9 144.3,205.8 145,205.7 145.8,205.5 146.6,205.2 147.3,205 148.1,204.7 148.8,204.3 149.6,204 150.4,203.6 151.1,203.1 151.9,202.7 152.6,202.2 153.4,201.7 154.2,201.1 154.9,200.6 155.7,200 156.4,199.4 157.2,198.8 158,198.1 158.7,197.5 159.5,196.8 160.2,196.1 161,195.4 161.8,194.7 162.5,193.9 163.3,193.2 164,192.4 164.8,191.7 165.6,190.9 166.3,190.1 167.1,189.3 167.8,188.5 168.6,187.7 169.4,186.9 170.1,186 170.9,185.2 171.6,184.4 172.4,183.5 173.2,182.7 173.9,181.9 174.7,181 175.4,180.2 176.2,179.3 177,178.5 177.7,177.7 178.5,176.8 179.2,176 180,175.1 180.8,174.3 181.5,173.5 182.3,172.7 183,171.8 183.8,171 184.6,170.2 185.3,169.4 186.1,168.6 186.8,167.8 187.6,167 188.4,166.2 189.1,165.4 189.9,164.6 190.6,163.8 191.4,163.1 192.2,162.3 192.9,161.5 193.7,160.8 194.4,160.1 195.2,159.3 196,158.6 196.7,157.9 197.5,157.2 198.2,156.5 199,155.8 199.8,155.1 200.5,154.4 201.3,153.7 202,153.1 202.8,152.4 203.6,151.8 204.3,151.1 205.1,150.5 205.8,149.9 206.6,149.2 207.4,148.6 208.1,148 208.9,147.5 209.6,146.9 210.4,146.3 211.2,145.7 211.9,145.2 212.7,144.6 213.4,144.1 214.2,143.6 215,143 215.7,142.5 216.5,142 217.2,141.5 218,141 218.8,140.5 219.5,140.1 220.3,139.6 221,139.1 221.8,138.7 222.6,138.2 223.3,137.8 224.1,137.4 224.8,137 225.6,136.5 226.4,136.1 227.1,135.7 227.9,135.4 228.6,135 229.4,134.6 230.2,134.2 230.9,133.9 231.7,133.5 232.4,133.1 233.2,132.8 234,132.5 234.7,132.1 235.5,131.8 236.2,131.5 237,131.2 237.8,130.9 238.5,130.6 239.3,130.3 240,130 240.8,129.7 241.6,129.4 242.3,129.2 243.1,128.9 243.8,128.6 244.6,128.4 245.4,128.1 246.1,127.9 246.9,127.7 247.6,127.4 248.4,127.2 249.2,127 249.9,126.8 250.7,126.5 251.4,126.3 252.2,126.1 253,125.9 253.7,125.7 254.5,125.5 255.2,125.3 256,125.2 256.8,125 257.5,124.8 258.3,124.6 259,124.5 259.8,124.3 260.6,124.1 261.3,124 262.1,123.8 262.8,123.7 263.6,123.5 264.4,123.4 265.1,123.3 265.9,123.1 266.6,123 267.4,122.9 268.2,122.7 268.9,122.6 269.7,122.5 270.4,122.4 271.2,122.3 272,122.1 272.7,122 273.5,121.9 274.2,121.8 275,121.7 275.8,121.6 276.5,121.5 277.3,121.4 278,121.3 278.8,121.3 279.6,121.2 280.3,121.1 281.1,121 281.8,120.9 282.6,120.8 283.4,120.8 284.1,120.7 284.9,120.6 285.6,120.5 286.4,120.5 287.2,120.4 287.9,120.3 288.7,120.3 289.4,120.2 290.2,120.1 291,120.1 291.7,120 292.5,120 293.2,119.9 294,119.9 294.8,119.8 295.5,119.8 296.3,119.7 297,119.7 297.8,119.6 298.6,119.6 299.3,119.5 300.1,119.5 300.8,119.4 301.6,119.4 302.4,119.4 303.1,119.3 303.9,119.3 304.6,119.2 305.4,119.2 306.2,119.2 306.9,119.1 307.7,119.1 308.4,119.1 309.2,119 310,119 310.7,119 311.5,119 312.2,118.9 313,118.9 313.8,118.9 314.5,118.8 315.3,118.8 316,118.8 316.8,118.8 317.6,118.8 318.3,118.7 319.1,118.7 319.8,118.7 320.6,118.7 321.4,118.6 322.1,118.6 322.9,118.6 323.6,118.6 324.4,118.6 325.2,118.6 325.9,118.5 326.7,118.5 327.4,118.5 328.2,118.5 329,118.5 329.7,118.5 330.5,118.4 331.2,118.4 332,118.4 332.8,118.4 333.5,118.4 334.3,118.4 335,118.4 335.8,118.4 336.6,118.4 337.3,118.3 338.1,118.3 338.8,118.3 339.6,118.3 340.4,118.3 341.1,118.3 341.9,118.3 342.6,118.3 343.4,118.3 344.2,118.3 344.9,118.2 345.7,118.2 346.4,118.2 347.2,118.2 348,118.2 348.7,118.2 349.5,118.2 350.2,118.2 351,118.2 351.8,118.2 352.5,118.2 353.3,118.2 354,118.2 354.8,118.2 355.6,118.2 356.3,118.2 357.1,118.1 357.8,118.1 358.6,118.1 359.4,118.1 360.1,118.1 360.9,118.1 361.6,118.1 362.4,118.1 363.2,118.1 363.9,118.1 364.7,118.1 365.4,118.1 366.2,118.1 367,118.1 367.7,118.1 368.5,118.1 369.2,118.1 370,118.1 370.8,118.1 371.5,118.1 372.3,118.1 373,118.1 373.8,118.1 374.6,118.1 375.3,118.1 376.1,118.1 376.8,118.1 377.6,118.1 378.4,118.1 379.1,118.1 379.9,118.1 380.6,118.1 381.4,118.1 382.2,118.1 382.9,118 383.7,118 384.4,118 385.2,118 386,118 386.7,118 387.5,118 388.2,118 389,118 389.8,118 390.5,118 391.3,118 392,118 392.8,118 393.6,118 394.3,118 395.1,118 395.8,118 396.6,118 397.4,118 398.1,118 398.9,118 399.6,118 400.4,118 401.2,118 401.9,118 402.7,118 403.4,118 404.2,118 405,118 405.7,118 406.5,118 407.2,118 408,118 408.8,118 409.5,118 410.3,118 411,118 411.8,118 412.6,118 413.3,118 414.1,118 414.8,118 415.6,118 416.4,118 417.1,118 417.9,118 418.6,118 419.4,118 420.2,118 420.9,118 421.7,118 422.4,118 423.2,118 424,118 424.7,118 425.5,118 426.2,118 427,118 427.8,118 428.5,118 429.3,118 430,118 430.8,118 431.6,118 432.3,118 433.1,118 433.8,118 434.6,118 435.4,118 436.1,118 436.9,118 437.6,118 438.4,118" class="ln-a"/>
+<text x="116" y="32" dominant-baseline="middle" class="t-s t-w">repulsive closer than ≈ 0.5 fm</text>
+<text x="150" y="220" dominant-baseline="middle" class="t-s t-a">strongest attraction</text>
+<text x="199" y="238" dominant-baseline="middle" class="t-s t-a">attractive from ≈ 0.5 fm to ≈ 3 fm</text>
+</svg></div>
+    <figcaption>The strong nuclear force between two nucleons. Above the axis = repulsion, below = attraction. It is zero at about 0.5 fm and has no effect beyond about 3 fm.</figcaption>
+  </figure>
+  <p>The electrostatic repulsion has an unlimited range, so in a big nucleus every proton repels every other proton, while each nucleon is only attracted by its close neighbours. A nucleus with too many nucleons, or the wrong mix of protons and neutrons, is <b>unstable</b>: it becomes more stable by giving out radiation. This is <b>radioactive decay</b>. In every decay equation, the nucleon numbers (top) balance and the proton numbers (bottom) balance.</p>
+  <div class="tw"><table>
+    <tr><th>Decay</th><th>Which nuclei</th><th>What is emitted</th><th>Change to the nucleus</th></tr>
+    <tr><td>alpha (α)</td><td>too many nucleons (large nuclei)</td><td>an α particle: 2 protons + 2 neutrons, <span class="m"><sup>4</sup><sub>2</sub>α</span></td><td>A falls by 4, Z falls by 2</td></tr>
+    <tr><td>beta-minus (β<sup>−</sup>)</td><td>too many neutrons (neutron-rich)</td><td>a fast electron, <span class="m"><sup>0</sup><sub>−1</sub>β</span>, and an <b>antineutrino</b> <span class="m">ν̄<sub>e</sub></span></td><td>A same, Z rises by 1 (a neutron changes into a proton)</td></tr>
+    <tr><td>gamma (γ)</td><td>a nucleus left with spare energy after α or β decay</td><td>a high-energy photon</td><td>no change to A or Z</td></tr>
+  </table></div>
+  <div class="work">α decay: <sup>A</sup><sub>Z</sub>X → <sup>A−4</sup><sub>Z−2</sub>Y + <sup>4</sup><sub>2</sub>α<br>e.g. <sup>238</sup><sub>92</sub>U → <sup>234</sup><sub>90</sub>Th + <sup>4</sup><sub>2</sub>α <span class="why">(238 = 234 + 4; 92 = 90 + 2)</span><br>β<sup>−</sup> decay: <sup>A</sup><sub>Z</sub>X → <sup>A</sup><sub>Z+1</sub>Y + <sup>0</sup><sub>−1</sub>β + ν̄<sub>e</sub><br>e.g. <sup>14</sup><sub>6</sub>C → <sup>14</sup><sub>7</sub>N + <sup>0</sup><sub>−1</sub>β + ν̄<sub>e</sub> <span class="why">(14 = 14 + 0; 6 = 7 − 1)</span></div>
+  <p>The antineutrino has no charge and a nucleon number of 0, so it does not change the balance.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 344" role="img" aria-label="Alpha decay of uranium-238 to thorium-234 plus an alpha particle; beta-minus decay of carbon-14 to nitrogen-14 plus a beta particle and an antineutrino; and a graph of the number of beta particles against kinetic energy, a continuous spread from near zero up to a maximum equal to the energy released Q">
+<text x="10" y="40" dominant-baseline="middle" class="t-b">α decay</text>
+<rect x="88" y="19" width="60" height="42" rx="6" class="box-a"/>
+<text x="112" y="32" text-anchor="end" dominant-baseline="middle" class="t-s">238</text>
+<text x="112" y="49" text-anchor="end" dominant-baseline="middle" class="t-s">92</text>
+<text x="114" y="41" dominant-baseline="middle" class="t-b" font-size="17">U</text>
+<line x1="152" y1="40" x2="171" y2="40" class="ln"/>
+<polygon class="ah" points="178,40 170,43.5 170,36.5"/>
+<rect x="184" y="19" width="60" height="42" rx="6" class="box"/>
+<text x="208" y="32" text-anchor="end" dominant-baseline="middle" class="t-s">234</text>
+<text x="208" y="49" text-anchor="end" dominant-baseline="middle" class="t-s">90</text>
+<text x="210" y="41" dominant-baseline="middle" class="t-b" font-size="17">Th</text>
+<text x="258" y="40" text-anchor="middle" dominant-baseline="middle" class="t-b">+</text>
+<rect x="270" y="19" width="60" height="42" rx="6" class="box-w"/>
+<text x="298" y="32" text-anchor="end" dominant-baseline="middle" class="t-s">4</text>
+<text x="298" y="49" text-anchor="end" dominant-baseline="middle" class="t-s">2</text>
+<text x="300" y="41" dominant-baseline="middle" class="t-b" font-size="17">α</text>
+<text x="345" y="32" dominant-baseline="middle" class="t-s t-a">A falls by 4</text>
+<text x="345" y="48" dominant-baseline="middle" class="t-s t-a">Z falls by 2</text>
+<text x="10" y="104" dominant-baseline="middle" class="t-b">β⁻ decay</text>
+<rect x="88" y="83" width="60" height="42" rx="6" class="box-a"/>
+<text x="114" y="96" text-anchor="end" dominant-baseline="middle" class="t-s">14</text>
+<text x="114" y="113" text-anchor="end" dominant-baseline="middle" class="t-s">6</text>
+<text x="116" y="105" dominant-baseline="middle" class="t-b" font-size="17">C</text>
+<line x1="152" y1="104" x2="171" y2="104" class="ln"/>
+<polygon class="ah" points="178,104 170,107.5 170,100.5"/>
+<rect x="184" y="83" width="60" height="42" rx="6" class="box"/>
+<text x="210" y="96" text-anchor="end" dominant-baseline="middle" class="t-s">14</text>
+<text x="210" y="113" text-anchor="end" dominant-baseline="middle" class="t-s">7</text>
+<text x="212" y="105" dominant-baseline="middle" class="t-b" font-size="17">N</text>
+<text x="258" y="104" text-anchor="middle" dominant-baseline="middle" class="t-b">+</text>
+<rect x="270" y="83" width="60" height="42" rx="6" class="box-w"/>
+<text x="298" y="96" text-anchor="end" dominant-baseline="middle" class="t-s">0</text>
+<text x="298" y="113" text-anchor="end" dominant-baseline="middle" class="t-s">−1</text>
+<text x="300" y="105" dominant-baseline="middle" class="t-b" font-size="17">β</text>
+<text x="342" y="104" text-anchor="middle" dominant-baseline="middle" class="t-b">+</text>
+<rect x="354" y="83" width="60" height="42" rx="6" class="box-w"/>
+<text x="384" y="105" text-anchor="middle" dominant-baseline="middle" class="t-b" font-size="17">ν̄<tspan dy="3" font-size="9">e</tspan></text>
+<text x="440" y="96" dominant-baseline="middle" class="t-s t-a">A same</text>
+<text x="440" y="112" dominant-baseline="middle" class="t-s t-a">Z + 1</text>
+<text x="214" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">a neutron has changed into a proton</text>
+<line x1="10" y1="156" x2="470" y2="156" class="ln-d"/>
+<text x="10" y="176" dominant-baseline="middle" class="t-b">β⁻ energy spectrum</text>
+<line x1="96" y1="318" x2="96" y2="193" class="ln"/>
+<polygon class="ah" points="96,186 99.5,194 92.5,194"/>
+<line x1="96" y1="318" x2="439" y2="318" class="ln"/>
+<polygon class="ah" points="446,318 438,321.5 438,314.5"/>
+<polyline points="96,296.6 97.5,289.8 99,283.9 100.5,278.5 102,273.6 103.5,269 105,264.8 106.5,260.8 108,257 109.5,253.5 111,250.2 112.5,247 114,244 115.5,241.2 117,238.5 118.5,235.9 120,233.5 121.5,231.2 123,229 124.5,226.9 126,224.9 127.5,223.1 129,221.3 130.5,219.6 132,218 133.5,216.5 135,215.1 136.5,213.7 138,212.4 139.5,211.2 141,210.1 142.5,209.1 144,208.1 145.5,207.1 147,206.3 148.5,205.5 150,204.8 151.5,204.1 153,203.5 154.5,202.9 156,202.4 157.5,201.9 159,201.5 160.5,201.2 162,200.9 163.5,200.6 165,200.4 166.5,200.2 168,200.1 169.5,200 171,200 172.5,200 174,200.1 175.5,200.1 177,200.3 178.5,200.4 180,200.6 181.5,200.8 183,201.1 184.5,201.4 186,201.7 187.5,202.1 189,202.5 190.5,202.9 192,203.4 193.5,203.9 195,204.4 196.5,204.9 198,205.5 199.5,206.1 201,206.7 202.5,207.3 204,208 205.5,208.7 207,209.4 208.5,210.1 210,210.9 211.5,211.7 213,212.5 214.5,213.3 216,214.1 217.5,215 219,215.8 220.5,216.7 222,217.6 223.5,218.6 225,219.5 226.5,220.5 228,221.4 229.5,222.4 231,223.4 232.5,224.4 234,225.4 235.5,226.4 237,227.5 238.5,228.5 240,229.6 241.5,230.7 243,231.8 244.5,232.9 246,234 247.5,235.1 249,236.2 250.5,237.3 252,238.4 253.5,239.6 255,240.7 256.5,241.9 258,243 259.5,244.2 261,245.3 262.5,246.5 264,247.6 265.5,248.8 267,250 268.5,251.2 270,252.3 271.5,253.5 273,254.7 274.5,255.9 276,257 277.5,258.2 279,259.4 280.5,260.5 282,261.7 283.5,262.9 285,264 286.5,265.2 288,266.4 289.5,267.5 291,268.7 292.5,269.8 294,271 295.5,272.1 297,273.2 298.5,274.3 300,275.5 301.5,276.6 303,277.7 304.5,278.8 306,279.9 307.5,280.9 309,282 310.5,283.1 312,284.1 313.5,285.2 315,286.2 316.5,287.2 318,288.2 319.5,289.2 321,290.2 322.5,291.2 324,292.2 325.5,293.1 327,294.1 328.5,295 330,295.9 331.5,296.8 333,297.7 334.5,298.6 336,299.4 337.5,300.3 339,301.1 340.5,301.9 342,302.7 343.5,303.5 345,304.2 346.5,305 348,305.7 349.5,306.4 351,307.1 352.5,307.8 354,308.4 355.5,309.1 357,309.7 358.5,310.3 360,310.9 361.5,311.4 363,311.9 364.5,312.5 366,313 367.5,313.4 369,313.9 370.5,314.3 372,314.7 373.5,315.1 375,315.5 376.5,315.8 378,316.1 379.5,316.4 381,316.7 382.5,316.9 384,317.2 385.5,317.4 387,317.5 388.5,317.7 390,317.8 391.5,317.9 393,317.9 394.5,318 396,318" class="ln-a"/>
+<line x1="396" y1="318" x2="396" y2="208" class="ln-d"/>
+<text x="396" y="331" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">maximum = Q</text>
+<text x="206" y="331" text-anchor="middle" dominant-baseline="middle" class="t-s">kinetic energy of β⁻ particle</text>
+<text x="86" y="259" text-anchor="middle" dominant-baseline="middle" class="t-s" transform="rotate(-90 86 259)">number of β⁻ particles</text>
+<text x="390" y="196" text-anchor="end" dominant-baseline="middle" class="t-s">Q = energy released by</text>
+<text x="390" y="210" text-anchor="end" dominant-baseline="middle" class="t-s">every decay (the same)</text>
+<text x="390" y="230" text-anchor="end" dominant-baseline="middle" class="t-s t-a">KE of β⁻ + KE of ν̄<tspan dy="3" font-size="9">e</tspan><tspan dy="-3"> = Q</tspan></text>
+</svg></div>
+    <figcaption>α and β<sup>−</sup> decay, and the β<sup>−</sup> energy spectrum: the β<sup>−</sup> particles have a continuous spread of kinetic energies up to a maximum, even though every decay releases the same energy Q.</figcaption>
+  </figure>
+  <p><b>Why the neutrino was needed.</b> Every β<sup>−</sup> decay of the same nuclide releases the <b>same</b> amount of energy, Q. If the β<sup>−</sup> particle were the only thing given out (the heavy new nucleus barely moves), every β<sup>−</sup> particle would have kinetic energy Q. But experiments showed a <b>continuous range</b> of kinetic energies, from almost zero up to a maximum of Q. Energy seemed to go missing. So scientists hypothesised a new particle, now called the (anti)neutrino, that carries away the rest of the energy, so that <b>energy is conserved</b> in every decay. It must have no charge (the charges already balance) and almost no mass (the maximum β<sup>−</sup> energy is almost all of Q). It hardly interacts with anything, so it was not detected until 1956.</p>
+
+  <h4>1.3 Photons <span class="sp">3.2.1.3</span></h4>
+  <p>Light is one part of the <b>electromagnetic (EM) spectrum</b>. An EM wave is an electric field and a magnetic field oscillating in phase, at right angles to each other and to the direction the wave travels. All EM waves travel through a vacuum at the same speed, <b>c = 3.00 × 10<sup>8</sup> m s<sup>−1</sup></b>, so <span class="m">c = fλ</span>.</p>
+  <div class="tw"><table>
+    <tr><th>Band</th><th>Wavelength (roughly)</th><th>Comes from / used for</th></tr>
+    <tr><td>radio waves</td><td>longer than 0.1 m</td><td>radio and TV broadcasting</td></tr>
+    <tr><td>microwaves</td><td>0.1 m to 1 mm</td><td>mobile phones, satellite links, cooking</td></tr>
+    <tr><td>infrared</td><td>1 mm to 700 nm</td><td>given out by warm objects; remote controls, optical fibres</td></tr>
+    <tr><td>visible light</td><td>700 nm (red) to 400 nm (violet)</td><td>seeing</td></tr>
+    <tr><td>ultraviolet</td><td>400 nm to about 1 nm</td><td>the Sun; causes sunburn</td></tr>
+    <tr><td>X-rays</td><td>less than about 1 nm</td><td>X-ray tubes (fast electrons hitting a metal target); medical images</td></tr>
+    <tr><td>gamma rays</td><td>less than about 1 nm</td><td>unstable nuclei; killing cancer cells</td></tr>
+  </table></div>
+  <p>The boundaries between bands are not sharp, and X-rays and gamma rays overlap: they are named by how they are made. Going down the table, the wavelength gets shorter, and the frequency and the energy of each photon get bigger.</p>
+  <p><b>Photons.</b> EM radiation is given out and absorbed in tiny packets of energy. <mark>A <b>photon</b> is a packet (quantum) of electromagnetic energy, with energy <b>E = hf = hc/λ</b></mark>, where <b>h = 6.63 × 10<sup>−34</sup> J s</b> is the <b>Planck constant</b>. So a photon's energy is proportional to its frequency, and inversely proportional to its wavelength.</p>
+  <p><b>Worked example 1:</b> the energy of a photon of green light, wavelength 500 nm.</p>
+  <div class="work">E = <span class="frac"><span>hc</span><span>λ</span></span> = <span class="frac"><span>6.63 × 10<sup>−34</sup> × 3.00 × 10<sup>8</sup></span><span>500 × 10<sup>−9</sup></span></span> = 3.98 × 10<sup>−19</sup> J</div>
+  <p><b>The electronvolt.</b> These energies are tiny in joules, so we also use the <b>electronvolt</b>: <b>1 eV = 1.60 × 10<sup>−19</sup> J</b>, so 1 MeV = 10<sup>6</sup> eV = 1.60 × 10<sup>−13</sup> J. The green photon above has 3.98 × 10<sup>−19</sup> ÷ 1.60 × 10<sup>−19</sup> = 2.49 eV. (<a href="quantum-phenomena.html">Ch 3 Quantum phenomena</a> explains where the electronvolt comes from.)</p>
+  <p><b>Worked example 2:</b> the frequency and wavelength of a gamma photon of energy 1.00 MeV.</p>
+  <div class="work">E = 1.00 × 1.60 × 10<sup>−13</sup> = 1.60 × 10<sup>−13</sup> J<br>f = E ÷ h = 1.60 × 10<sup>−13</sup> ÷ 6.63 × 10<sup>−34</sup> = 2.41 × 10<sup>20</sup> Hz<br>λ = c ÷ f = 3.00 × 10<sup>8</sup> ÷ 2.41 × 10<sup>20</sup> = 1.24 × 10<sup>−12</sup> m</div>
+  <p><b>Worked example 3:</b> a 1.0 mW laser gives out light of wavelength 650 nm. How many photons does it give out each second?</p>
+  <div class="work">energy of one photon = hc ÷ λ = 6.63 × 10<sup>−34</sup> × 3.00 × 10<sup>8</sup> ÷ 650 × 10<sup>−9</sup> = 3.06 × 10<sup>−19</sup> J<br>photons per second = power ÷ energy per photon = 1.0 × 10<sup>−3</sup> ÷ 3.06 × 10<sup>−19</sup> = 3.3 × 10<sup>15</sup> s<sup>−1</sup></div>
+  <div class="hook">Power of a beam = (photons per second) × (energy of one photon). Shorter wavelength means more energy per photon: halve λ and you double E.</div>
+  <div class="tip">Convert before you substitute: nm → × 10<sup>−9</sup> m, and MeV → × 1.60 × 10<sup>−13</sup> J. Putting λ into E = hc/λ in nanometres is the most common way to lose the mark.</div>
+
+  <h4>1.4 Particles and antiparticles <span class="sp">3.2.1.3</span></h4>
+  <p>For every type of particle there is a matching <b>antiparticle</b>. <mark>A particle and its antiparticle have the <b>same rest mass</b> (so the same rest energy) but <u>opposite</u> charge</mark> (if they are charged). Other properties are opposite too: see <a href="quarks-and-leptons.html">Ch 2 Quarks and leptons</a>.</p>
+  <p><b>Rest energy</b> is the energy equivalent of a particle's mass when it is not moving (E = mc<sup>2</sup>; you need the values, not the calculation). It is given in <b>MeV</b>.</p>
+  <div class="tw"><table>
+    <tr><th>Particle</th><th>Charge</th><th>Rest energy / MeV</th><th>Antiparticle</th><th>Charge</th><th>Rest energy / MeV</th></tr>
+    <tr><td>electron e<sup>−</sup></td><td class="m">−1</td><td class="m">0.511</td><td>positron e<sup>+</sup></td><td class="m">+1</td><td class="m">0.511</td></tr>
+    <tr><td>proton p</td><td class="m">+1</td><td class="m">938.3</td><td>antiproton p̄</td><td class="m">−1</td><td class="m">938.3</td></tr>
+    <tr><td>neutron n</td><td class="m">0</td><td class="m">939.6</td><td>antineutron n̄</td><td class="m">0</td><td class="m">939.6</td></tr>
+    <tr><td>neutrino ν<sub>e</sub></td><td class="m">0</td><td class="m">0 (almost)</td><td>antineutrino ν̄<sub>e</sub></td><td class="m">0</td><td class="m">0 (almost)</td></tr>
+  </table></div>
+  <p>The neutron and antineutron are both neutral, and so are the neutrino and antineutrino: they differ in other properties, covered in Ch 2.</p>
+  <p><b>β<sup>+</sup> decay (positron emission).</b> In a proton-rich nucleus, a proton changes into a neutron, giving out a <b>positron</b> and a <b>neutrino</b>: <span class="m"><sup>A</sup><sub>Z</sub>X → <sup>A</sup><sub>Z−1</sub>Y + <sup>0</sup><sub>+1</sub>β + ν<sub>e</sub></span>. For example, <span class="m"><sup>18</sup><sub>9</sub>F → <sup>18</sup><sub>8</sub>O + <sup>0</sup><sub>+1</sub>β + ν<sub>e</sub></span>. A β<sup>−</sup> particle always comes out with an antineutrino; a β<sup>+</sup> particle always comes out with a neutrino.</p>
+  <p><b>Annihilation.</b> When a particle meets its antiparticle, both are destroyed and their mass is changed into energy as <b>two photons</b>. The photons move off in <b>opposite directions</b>, so that momentum is conserved (the pair had almost no total momentum, so the photons' momenta must cancel). If the particle and antiparticle have negligible kinetic energy, each photon has the <b>minimum energy</b>: <span class="m">hf<sub>min</sub> = E<sub>0</sub></span>, the rest energy of the particle. Any kinetic energy they had is added to the photons' energy.</p>
+  <p><b>Pair production.</b> A photon with enough energy can change into a particle and its antiparticle. This happens near a nucleus, which helps conserve momentum. The photon must supply both rest energies, so <span class="m">hf<sub>min</sub> = 2E<sub>0</sub></span>. Any spare energy becomes the kinetic energy of the pair.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 224" role="img" aria-label="Left: an electron and a positron meet and annihilate, producing two gamma photons that travel in opposite directions, each of at least 0.511 MeV. Right: a gamma photon of at least 1.022 MeV passing near a nucleus turns into an electron and a positron">
+<text x="120" y="16" text-anchor="middle" dominant-baseline="middle" class="t-b">Annihilation</text>
+<line x1="22" y1="112" x2="114" y2="112" class="ln"/>
+<polygon class="ah" points="73,112 65,115.5 65,108.5"/>
+<line x1="218" y1="112" x2="126" y2="112" class="ln"/>
+<polygon class="ah" points="167,112 175,108.5 175,115.5"/>
+<text x="30" y="98" dominant-baseline="middle" class="t-b">e⁻</text>
+<text x="210" y="98" text-anchor="end" dominant-baseline="middle" class="t-b">e⁺</text>
+<circle cx="120" cy="112" r="3.5" class="dot"/>
+<path d="M124,106 Q134.5,108 127.7,99.7 Q121,91.5 131.4,93.5 Q141.9,95.5 135.1,87.2 Q128.4,79 138.8,81 Q149.3,83 142.6,74.7 Q135.8,66.5 146.3,68.5 Q156.7,70.5 150,62.2 Q143.2,54 153.7,56 Q164.1,58 157.4,49.7" class="ln-a"/>
+<line x1="157.4" y1="49.7" x2="158.9" y2="47.2" class="ln-a"/>
+<polygon class="ah-a" points="162,42 160.9,50.7 154.9,47.1"/>
+<path d="M116,118 Q105.5,116 112.3,124.3 Q119,132.5 108.6,130.5 Q98.1,128.5 104.9,136.8 Q111.6,145 101.2,143 Q90.7,141 97.4,149.3 Q104.2,157.5 93.7,155.5 Q83.3,153.5 90,161.8 Q96.8,170 86.3,168 Q75.9,166 82.6,174.3" class="ln-a"/>
+<line x1="82.6" y1="174.3" x2="81.1" y2="176.8" class="ln-a"/>
+<polygon class="ah-a" points="78,182 79.1,173.3 85.1,176.9"/>
+<text x="170" y="36" dominant-baseline="middle" class="t-s t-a">γ  ≥ 0.511 MeV</text>
+<text x="70" y="190" text-anchor="end" dominant-baseline="middle" class="t-s t-a">γ  ≥ 0.511 MeV</text>
+<text x="120" y="214" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2 photons, opposite directions</text>
+<line x1="240" y1="8" x2="240" y2="222" class="ln-d"/>
+<text x="360" y="16" text-anchor="middle" dominant-baseline="middle" class="t-b">Pair production</text>
+<path d="M256,112 Q259.6,122 263.2,112 Q266.8,102 270.3,112 Q273.9,122 277.5,112 Q281.1,102 284.7,112 Q288.2,122 291.8,112 Q295.4,102 299,112 Q302.6,122 306.2,112 Q309.8,102 313.3,112 Q316.9,122 320.5,112 Q324.1,102 327.7,112 Q331.2,122 334.8,112 Q338.4,102 342,112" class="ln-a"/>
+<polygon class="ah-a" points="349,112 341,115.5 341,108.5"/>
+<text x="298" y="82" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">photon γ</text>
+<text x="298" y="96" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">≥ 2 × 0.511 MeV</text>
+<line x1="350" y1="112" x2="452" y2="52" class="ln"/>
+<polygon class="ah" points="405.3,79.5 400.2,86.5 396.6,80.5"/>
+<line x1="350" y1="112" x2="452" y2="172" class="ln"/>
+<polygon class="ah" points="405.3,144.5 396.6,143.5 400.2,137.5"/>
+<text x="458" y="48" dominant-baseline="middle" class="t-b">e⁻</text>
+<text x="458" y="178" dominant-baseline="middle" class="t-b">e⁺</text>
+<circle cx="352" cy="140" r="6" class="box-a"/>
+<text x="352" y="158" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">nucleus</text>
+<text x="360" y="214" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">spare energy → kinetic energy</text>
+</svg></div>
+    <figcaption>Annihilation turns a particle and its antiparticle into two photons moving in opposite directions. Pair production turns one photon into a particle and its antiparticle, near a nucleus.</figcaption>
+  </figure>
+  <p><b>Worked example 1:</b> the minimum energy and frequency of a photon that can make an electron–positron pair.</p>
+  <div class="work">E<sub>min</sub> = 2 × 0.511 = 1.022 MeV<br>= 1.022 × 1.60 × 10<sup>−13</sup> = 1.64 × 10<sup>−13</sup> J<br>f<sub>min</sub> = E ÷ h = 1.64 × 10<sup>−13</sup> ÷ 6.63 × 10<sup>−34</sup> = 2.47 × 10<sup>20</sup> Hz <span class="why">(a gamma photon)</span></div>
+  <p><b>Worked example 2:</b> an electron and a positron, both almost at rest, annihilate. Find the frequency of each photon.</p>
+  <div class="work">each photon: E = 0.511 MeV = 0.511 × 1.60 × 10<sup>−13</sup> = 8.18 × 10<sup>−14</sup> J<br>f = E ÷ h = 8.18 × 10<sup>−14</sup> ÷ 6.63 × 10<sup>−34</sup> = 1.23 × 10<sup>20</sup> Hz</div>
+  <p>For a proton–antiproton pair, the minimum photon energy is 2 × 938 = 1876 MeV = 3.00 × 10<sup>−10</sup> J.</p>
+  <div class="hook">Pair production: one photon makes two particles, so it needs at least <b>2 × rest energy</b>. Annihilation: two particles make two photons, so each photon has at least <b>1 × rest energy</b>.</div>
+  <p><b>Application: PET scanning</b> (positron emission tomography).</p>
+  <ol>
+    <li>The patient is given a <b>tracer</b>: a substance, often a glucose-like molecule, containing a positron-emitting isotope such as fluorine-18. It collects where cells are most active, for example in a tumour.</li>
+    <li>Each positron travels about a millimetre, then <b>annihilates</b> with an electron in the body.</li>
+    <li>This makes <b>two gamma photons</b> (0.511 MeV each) moving in <b>opposite directions</b>.</li>
+    <li>A <b>ring of detectors</b> around the patient detects the two photons <b>at the same time</b>. The annihilation happened somewhere on the straight line joining those two detectors.</li>
+    <li>A computer combines many such lines to build up an image of where the tracer is.</li>
+  </ol>
+  <div class="extra">Fluorine-18 has a half-life of about 110 minutes: long enough to make the tracer and do the scan, short enough that the patient's radiation dose stays small.</div>
+
+  <h4>1.5 Particle interactions <span class="sp">3.2.1.4</span></h4>
+  <p>There are <b>four fundamental interactions</b> (forces). Every force between particles is one of these.</p>
+  <div class="tw"><table>
+    <tr><th>Interaction</th><th>Acts on</th><th>Exchange particle</th><th>Range</th><th>Strength</th></tr>
+    <tr><td>strong nuclear</td><td>hadrons, e.g. protons and neutrons (not electrons or neutrinos)</td><td>pions between nucleons (Ch 2); gluons between quarks</td><td>about 3 fm</td><td>strongest</td></tr>
+    <tr><td>electromagnetic</td><td>particles with charge</td><td>virtual photon γ</td><td>unlimited</td><td>2nd</td></tr>
+    <tr><td>weak nuclear</td><td>all particles, including neutrinos</td><td>W<sup>+</sup> and W<sup>−</sup> bosons</td><td>about 0.001 fm (10<sup>−18</sup> m)</td><td>3rd</td></tr>
+    <tr><td>gravity</td><td>all particles with mass</td><td>graviton (never detected)</td><td>unlimited</td><td>weakest by far</td></tr>
+  </table></div>
+  <p>Gluons, the Z<sup>0</sup> boson (another weak exchange particle) and the graviton are not tested.</p>
+  <p><b>Exchange particles.</b> A force between two particles is caused by an <b>exchange particle</b>: one particle gives it out and the other absorbs it, so energy and momentum (and sometimes charge) pass from one to the other. Exchange particles are <b>virtual</b>: they exist only for a very short time inside the interaction and cannot be detected directly.</p>
+  <div class="hook">Two skaters throwing a heavy ball back and forth move apart: each throw and catch passes momentum across. An exchange particle works the same way.</div>
+  <p><mark>The exchange particle for the <b>electromagnetic</b> force is the <b>virtual photon</b>; for the <b>weak</b> interaction it is the <b>W<sup>+</sup> or W<sup>−</sup> boson</b></mark>. Virtual photons pass between charged particles, and cause both repulsion (two electrons) and attraction (an electron and a proton).</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 240" role="img" aria-label="Interaction diagram with time running up the page: two electrons come in from the bottom, exchange a virtual photon shown as a wavy line between two vertices, and leave at the top moving apart">
+<line x1="34" y1="224" x2="34" y2="37" class="ln"/>
+<polygon class="ah" points="34,30 37.5,38 30.5,38"/>
+<text x="22" y="127" text-anchor="middle" dominant-baseline="middle" class="t-s t-m" transform="rotate(-90 22 127)">time</text>
+<line x1="140" y1="222" x2="190" y2="128" class="ln"/>
+<polygon class="ah" points="167.3,170.6 166.7,179.3 160.5,176"/>
+<line x1="190" y1="128" x2="140" y2="34" class="ln"/>
+<polygon class="ah" points="162.7,76.6 169.5,82 163.3,85.3"/>
+<line x1="360" y1="222" x2="310" y2="128" class="ln"/>
+<polygon class="ah" points="332.7,170.6 339.5,176 333.3,179.3"/>
+<line x1="310" y1="128" x2="360" y2="34" class="ln"/>
+<polygon class="ah" points="337.3,76.6 336.7,85.3 330.5,82"/>
+<path d="M190,128 Q193.5,138 197.1,128 Q200.6,118 204.1,128 Q207.6,138 211.2,128 Q214.7,118 218.2,128 Q221.8,138 225.3,128 Q228.8,118 232.4,128 Q235.9,138 239.4,128 Q242.9,118 246.5,128 Q250,138 253.5,128 Q257.1,118 260.6,128 Q264.1,138 267.6,128 Q271.2,118 274.7,128 Q278.2,138 281.8,128 Q285.3,118 288.8,128 Q292.4,138 295.9,128 Q299.4,118 302.9,128 Q306.5,138 310,128" class="ln-a"/>
+<circle cx="190" cy="128" r="3.5" class="dot"/>
+<circle cx="310" cy="128" r="3.5" class="dot"/>
+<text x="250" y="106" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">γ  virtual photon</text>
+<text x="132" y="222" text-anchor="end" dominant-baseline="middle" class="t-b">e⁻</text>
+<text x="132" y="34" text-anchor="end" dominant-baseline="middle" class="t-b">e⁻</text>
+<text x="368" y="222" dominant-baseline="middle" class="t-b">e⁻</text>
+<text x="368" y="34" dominant-baseline="middle" class="t-b">e⁻</text>
+<line x1="316" y1="128" x2="394" y2="128" class="ln-d"/>
+<text x="400" y="121" dominant-baseline="middle" class="t-s t-b">vertex</text>
+<text x="400" y="135" dominant-baseline="middle" class="t-s">−1 in, −1 out</text>
+<text x="250" y="226" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">before: electrons move closer</text>
+<text x="250" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">after: electrons move apart</text>
+</svg></div>
+    <figcaption>Two electrons repel by exchanging a virtual photon (wavy line). Time runs up the page: particles in at the bottom, particles out at the top.</figcaption>
+  </figure>
+  <p><b>Drawing interaction diagrams:</b></p>
+  <ul>
+    <li><b>Time runs up the page</b>: particles going in start at the bottom; particles coming out leave at the top. Arrows show which way each particle moves.</li>
+    <li>Straight lines are particles; a <b>wavy line</b> is the exchange particle. It joins two <b>vertices</b> (the points where lines meet) and never leaves the diagram.</li>
+    <li>Label every line. <b>Charge is conserved at every vertex</b>: this tells you whether the W boson is W<sup>+</sup> or W<sup>−</sup>.</li>
+    <li>Keep the proton and neutron on one side and the electrons and neutrinos on the other.</li>
+  </ul>
+  <p><b>The weak interaction.</b> Its exchange particles, the W bosons, are not like the photon: they have a <b>charge</b> (+1 or −1) and a large <b>rest mass</b> (more than 80 times a proton's), which is why the weak interaction has such a short range. It is the interaction that can change a neutron into a proton, or a proton into a neutron. You need four examples:</p>
+  <div class="tw"><table>
+    <tr><th>Process</th><th>Equation</th><th>Exchange particle</th><th>When it happens</th></tr>
+    <tr><td>β<sup>−</sup> decay</td><td class="m">n → p + e<sup>−</sup> + ν̄<sub>e</sub></td><td>W<sup>−</sup>: n → p + W<sup>−</sup>, then W<sup>−</sup> → e<sup>−</sup> + ν̄<sub>e</sub></td><td>neutron-rich nuclei (and free neutrons)</td></tr>
+    <tr><td>β<sup>+</sup> decay</td><td class="m">p → n + e<sup>+</sup> + ν<sub>e</sub></td><td>W<sup>+</sup>: p → n + W<sup>+</sup>, then W<sup>+</sup> → e<sup>+</sup> + ν<sub>e</sub></td><td>proton-rich nuclei</td></tr>
+    <tr><td>electron capture</td><td class="m">p + e<sup>−</sup> → n + ν<sub>e</sub></td><td>W<sup>+</sup> from the proton to the electron: p → n + W<sup>+</sup>, W<sup>+</sup> + e<sup>−</sup> → ν<sub>e</sub></td><td>a proton-rich nucleus pulls in one of its own inner electrons</td></tr>
+    <tr><td>electron–proton collision</td><td class="m">e<sup>−</sup> + p → n + ν<sub>e</sub></td><td>W<sup>−</sup> from the electron to the proton: e<sup>−</sup> → ν<sub>e</sub> + W<sup>−</sup>, W<sup>−</sup> + p → n</td><td>a fast-moving electron hits a proton</td></tr>
+  </table></div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 480" role="img" aria-label="Four weak interaction diagrams with time running up the page. Beta-minus decay: a neutron becomes a proton and emits a W minus, which becomes an electron and an electron antineutrino. Beta-plus decay: a proton becomes a neutron and emits a W plus, which becomes a positron and an electron neutrino. Electron capture: a proton becomes a neutron, passing a W plus to an electron, which becomes an electron neutrino. Electron-proton collision: an electron becomes an electron neutrino, passing a W minus to a proton, which becomes a neutron">
+<text x="120" y="14" text-anchor="middle" dominant-baseline="middle" class="t-b">β⁻ decay</text>
+<line x1="72" y1="198" x2="72" y2="150" class="ln"/>
+<polygon class="ah" points="72,169 75.5,177 68.5,177"/>
+<line x1="72" y1="150" x2="72" y2="46" class="ln"/>
+<polygon class="ah" points="72,93 75.5,101 68.5,101"/>
+<text x="60" y="196" text-anchor="end" dominant-baseline="middle" class="t-b">n</text>
+<text x="60" y="48" text-anchor="end" dominant-baseline="middle" class="t-b">p</text>
+<path d="M72,150 Q79.6,157.4 78.3,146.9 Q77,136.3 84.6,143.7 Q92.2,151.1 90.9,140.6 Q89.5,130.1 97.1,137.4 Q104.8,144.8 103.4,134.3 Q102.1,123.8 109.7,131.1 Q117.3,138.5 116,128 Q114.7,117.5 122.3,124.9 Q129.9,132.2 128.6,121.7 Q127.2,111.2 134.9,118.6 Q142.5,125.9 141.1,115.4 Q139.8,104.9 147.4,112.3 Q155,119.7 153.7,109.1 Q152.4,98.6 160,106" class="ln-a"/>
+<line x1="160" y1="106" x2="126" y2="46" class="ln"/>
+<polygon class="ah" points="140.5,71.6 147.5,76.9 141.4,80.3"/>
+<line x1="160" y1="106" x2="204" y2="46" class="ln"/>
+<polygon class="ah" points="185,72 183,80.5 177.4,76.3"/>
+<text x="126" y="34" text-anchor="middle" dominant-baseline="middle" class="t-b">e⁻</text>
+<text x="204" y="34" text-anchor="middle" dominant-baseline="middle" class="t-b">ν̄<tspan dy="3" font-size="9">e</tspan></text>
+<line x1="113.3" y1="151.7" x2="131.2" y2="142.8" class="ln-a"/>
+<polygon class="ah-a" points="136.6,140.1 131.9,146.3 128.7,140.1"/>
+<text x="138.9" y="159.9" dominant-baseline="middle" class="t-a">W⁻</text>
+<circle cx="72" cy="150" r="3" class="dot"/>
+<circle cx="160" cy="106" r="3" class="dot"/>
+<text x="120" y="222" text-anchor="middle" dominant-baseline="middle">n → p + e⁻ + ν̄<tspan dy="3" font-size="9">e</tspan></text>
+<text x="360" y="14" text-anchor="middle" dominant-baseline="middle" class="t-b">β⁺ decay</text>
+<line x1="312" y1="198" x2="312" y2="150" class="ln"/>
+<polygon class="ah" points="312,169 315.5,177 308.5,177"/>
+<line x1="312" y1="150" x2="312" y2="46" class="ln"/>
+<polygon class="ah" points="312,93 315.5,101 308.5,101"/>
+<text x="300" y="196" text-anchor="end" dominant-baseline="middle" class="t-b">p</text>
+<text x="300" y="48" text-anchor="end" dominant-baseline="middle" class="t-b">n</text>
+<path d="M312,150 Q319.6,157.4 318.3,146.9 Q317,136.3 324.6,143.7 Q332.2,151.1 330.9,140.6 Q329.5,130.1 337.1,137.4 Q344.8,144.8 343.4,134.3 Q342.1,123.8 349.7,131.1 Q357.3,138.5 356,128 Q354.7,117.5 362.3,124.9 Q369.9,132.2 368.6,121.7 Q367.2,111.2 374.9,118.6 Q382.5,125.9 381.1,115.4 Q379.8,104.9 387.4,112.3 Q395,119.7 393.7,109.1 Q392.4,98.6 400,106" class="ln-a"/>
+<line x1="400" y1="106" x2="366" y2="46" class="ln"/>
+<polygon class="ah" points="380.5,71.6 387.5,76.9 381.4,80.3"/>
+<line x1="400" y1="106" x2="444" y2="46" class="ln"/>
+<polygon class="ah" points="425,72 423,80.5 417.4,76.3"/>
+<text x="366" y="34" text-anchor="middle" dominant-baseline="middle" class="t-b">e⁺</text>
+<text x="444" y="34" text-anchor="middle" dominant-baseline="middle" class="t-b">ν<tspan dy="3" font-size="9">e</tspan></text>
+<line x1="353.3" y1="151.7" x2="371.2" y2="142.8" class="ln-a"/>
+<polygon class="ah-a" points="376.6,140.1 371.9,146.3 368.7,140.1"/>
+<text x="378.9" y="159.9" dominant-baseline="middle" class="t-a">W⁺</text>
+<circle cx="312" cy="150" r="3" class="dot"/>
+<circle cx="400" cy="106" r="3" class="dot"/>
+<text x="360" y="222" text-anchor="middle" dominant-baseline="middle">p → n + e⁺ + ν<tspan dy="3" font-size="9">e</tspan></text>
+<text x="120" y="254" text-anchor="middle" dominant-baseline="middle" class="t-b">Electron capture</text>
+<line x1="56" y1="438" x2="74" y2="366" class="ln"/>
+<polygon class="ah" points="66.2,397.1 67.7,405.8 60.9,404.1"/>
+<line x1="74" y1="366" x2="56" y2="286" class="ln"/>
+<polygon class="ah" points="63.9,321.1 69.1,328.2 62.2,329.7"/>
+<line x1="184" y1="438" x2="166" y2="366" class="ln"/>
+<polygon class="ah" points="173.8,397.1 179.1,404.1 172.3,405.8"/>
+<line x1="166" y1="366" x2="184" y2="286" class="ln"/>
+<polygon class="ah" points="176.1,321.1 177.8,329.7 170.9,328.2"/>
+<text x="48" y="438" text-anchor="end" dominant-baseline="middle" class="t-b">p</text>
+<text x="48" y="286" text-anchor="end" dominant-baseline="middle" class="t-b">n</text>
+<text x="192" y="438" dominant-baseline="middle" class="t-b">e⁻</text>
+<text x="192" y="286" dominant-baseline="middle" class="t-b">ν<tspan dy="3" font-size="9">e</tspan></text>
+<path d="M74,366 Q77.5,376 81.1,366 Q84.6,356 88.2,366 Q91.7,376 95.2,366 Q98.8,356 102.3,366 Q105.8,376 109.4,366 Q112.9,356 116.5,366 Q120,376 123.5,366 Q127.1,356 130.6,366 Q134.2,376 137.7,366 Q141.2,356 144.8,366 Q148.3,376 151.8,366 Q155.4,356 158.9,366 Q162.5,376 166,366" class="ln-a"/>
+<line x1="104" y1="386" x2="130" y2="386" class="ln-a"/>
+<polygon class="ah-a" points="136,386 129,389.5 129,382.5"/>
+<text x="120" y="346" text-anchor="middle" dominant-baseline="middle" class="t-a">W⁺</text>
+<circle cx="74" cy="366" r="3" class="dot"/>
+<circle cx="166" cy="366" r="3" class="dot"/>
+<text x="120" y="462" text-anchor="middle" dominant-baseline="middle">p + e⁻ → n + ν<tspan dy="3" font-size="9">e</tspan></text>
+<text x="360" y="254" text-anchor="middle" dominant-baseline="middle" class="t-b">Electron–proton collision</text>
+<line x1="296" y1="438" x2="314" y2="366" class="ln"/>
+<polygon class="ah" points="306.2,397.1 307.7,405.8 300.9,404.1"/>
+<line x1="314" y1="366" x2="296" y2="286" class="ln"/>
+<polygon class="ah" points="303.9,321.1 309.1,328.2 302.2,329.7"/>
+<line x1="424" y1="438" x2="406" y2="366" class="ln"/>
+<polygon class="ah" points="413.8,397.1 419.1,404.1 412.3,405.8"/>
+<line x1="406" y1="366" x2="424" y2="286" class="ln"/>
+<polygon class="ah" points="416.1,321.1 417.8,329.7 410.9,328.2"/>
+<text x="288" y="438" text-anchor="end" dominant-baseline="middle" class="t-b">p</text>
+<text x="288" y="286" text-anchor="end" dominant-baseline="middle" class="t-b">n</text>
+<text x="432" y="438" dominant-baseline="middle" class="t-b">e⁻</text>
+<text x="432" y="286" dominant-baseline="middle" class="t-b">ν<tspan dy="3" font-size="9">e</tspan></text>
+<path d="M314,366 Q317.5,376 321.1,366 Q324.6,356 328.2,366 Q331.7,376 335.2,366 Q338.8,356 342.3,366 Q345.8,376 349.4,366 Q352.9,356 356.5,366 Q360,376 363.5,366 Q367.1,356 370.6,366 Q374.2,376 377.7,366 Q381.2,356 384.8,366 Q388.3,376 391.8,366 Q395.4,356 398.9,366 Q402.5,376 406,366" class="ln-a"/>
+<line x1="376" y1="386" x2="350" y2="386" class="ln-a"/>
+<polygon class="ah-a" points="344,386 351,382.5 351,389.5"/>
+<text x="360" y="346" text-anchor="middle" dominant-baseline="middle" class="t-a">W⁻</text>
+<circle cx="314" cy="366" r="3" class="dot"/>
+<circle cx="406" cy="366" r="3" class="dot"/>
+<text x="360" y="462" text-anchor="middle" dominant-baseline="middle">e⁻ + p → n + ν<tspan dy="3" font-size="9">e</tspan></text>
+<line x1="240" y1="6" x2="240" y2="474" class="ln-d"/>
+<line x1="6" y1="236" x2="474" y2="236" class="ln-d"/>
+</svg></div>
+    <figcaption>Weak interaction diagrams (time runs up the page). The small arrow beside each W shows which way it travels. Check the charge at each vertex: e.g. in β<sup>−</sup> decay, 0 → +1 + (−1).</figcaption>
+  </figure>
+  <p>Electron capture and the electron–proton collision have the same equation. A W<sup>+</sup> from the proton to the electron, or a W<sup>−</sup> from the electron to the proton, both conserve charge at each vertex; the versions above are the usual textbook choices.</p>
+  <div class="hook">A proton turning into a neutron loses +1 charge, so it gives out a <b>W<sup>+</sup></b>. A neutron turning into a proton gains +1 charge, so it gives out a <b>W<sup>−</sup></b>.</div>
+  <div class="extra">Neutrinos are detected through the same kind of weak interaction: ν<sub>e</sub> + n → p + e<sup>−</sup> (a W<sup>−</sup> passes from the neutron to the neutrino) and ν̄<sub>e</sub> + p → n + e<sup>+</sup> (a W<sup>+</sup> passes from the proton to the antineutrino).</div>
+
+  <div class="ms">
+    <p class="q">State what is meant by isotopes</p>
+    <ul>
+      <li>same number of <b>protons</b> (same proton number)</li>
+      <li>different number of <b>neutrons</b> (different nucleon number)</li>
+      <li class="no">Not credited: "the same element with a different mass" on its own</li>
+    </ul>
+    <p class="q">Calculate the specific charge of a nucleus or ion</p>
+    <ul>
+      <li>specific charge = <b>charge ÷ mass</b>, unit <b>C kg<sup>−1</sup></b></li>
+      <li>charge = (protons − electrons) × <b>1.60 × 10<sup>−19</sup> C</b></li>
+      <li>mass = number of <b>nucleons</b> × 1.67 × 10<sup>−27</sup> kg (electrons' mass can usually be ignored)</li>
+      <li class="no">Not credited: mass ÷ charge, or using the mass of a single proton for a whole nucleus</li>
+    </ul>
+    <p class="q">Describe the role of the strong nuclear force and how it varies with separation</p>
+    <ul>
+      <li>holds the nucleons together / keeps the nucleus <b>stable</b></li>
+      <li>overcomes the <b>electrostatic repulsion</b> between protons</li>
+      <li><b>attractive</b> up to about <b>3 fm</b>; no effect beyond</li>
+      <li><b>repulsive</b> below about <b>0.5 fm</b>, so nucleons are not pushed into each other</li>
+      <li>acts equally between <b>p–p, p–n and n–n</b></li>
+      <li class="no">Not credited: "it holds the electrons in the atom" or "it is attractive at all distances"</li>
+    </ul>
+    <p class="q">Explain why the existence of the neutrino was hypothesised</p>
+    <ul>
+      <li>β particles are emitted with a <b>range of kinetic energies</b> (a continuous spectrum) up to a <b>maximum</b></li>
+      <li>the energy released in each decay is the <b>same</b></li>
+      <li>another particle must carry away the <b>missing energy</b>, so that <b>energy is conserved</b></li>
+      <li class="no">Not credited: "energy is lost in beta decay" without saying that the decay energy is fixed but the β energies vary</li>
+    </ul>
+    <p class="q">State what is meant by a photon</p>
+    <ul>
+      <li>a <b>packet</b> (quantum) of <b>electromagnetic</b> energy / radiation</li>
+      <li>its energy is <b>E = hf</b></li>
+      <li class="no">Not credited: "a particle of light" with no mention of energy</li>
+    </ul>
+    <p class="q">Compare the properties of a particle and its antiparticle</p>
+    <ul>
+      <li><b>same mass</b> / same <b>rest energy</b></li>
+      <li><b>opposite charge</b> (if charged)</li>
+    </ul>
+    <p class="q">Describe annihilation or pair production, and the energies involved</p>
+    <ul>
+      <li>annihilation: a particle meets its <b>antiparticle</b>; their mass is converted into <b>two photons</b></li>
+      <li>the photons go in <b>opposite directions</b> to conserve <b>momentum</b>; minimum energy of each = the <b>rest energy</b> of the particle</li>
+      <li>pair production: a photon is converted into a <b>particle and its antiparticle</b>; photon energy at least <b>2 × rest energy</b>; happens near a <b>nucleus</b></li>
+      <li class="no">Not credited: "the photon splits into two electrons"</li>
+    </ul>
+    <p class="q">Explain how a PET scanner locates the tracer</p>
+    <ul>
+      <li>a <b>positron</b> from the tracer <b>annihilates</b> with an <b>electron</b></li>
+      <li>two <b>gamma photons</b> are emitted in <b>opposite directions</b></li>
+      <li>they are detected <b>at the same time</b> by detectors on opposite sides; the source lies on the <b>line</b> between them</li>
+    </ul>
+    <p class="q">Name the exchange particle in an interaction</p>
+    <ul>
+      <li>electromagnetic: <b>virtual photon</b></li>
+      <li>weak: <b>W<sup>+</sup></b> or <b>W<sup>−</sup></b> boson, chosen so that <b>charge is conserved</b> at each vertex</li>
+      <li class="no">Not credited: just "W boson" when the question asks which one, or a photon for the weak interaction</li>
+    </ul>
+  </div>
+  <div class="tip">Decay equations and interaction diagrams are marked on conservation. Check that A and Z balance in every equation, check the charge at every vertex (it decides W<sup>+</sup> or W<sup>−</sup>), and pair an emitted electron with an antineutrino and an emitted positron with a neutrino.</div>
+  <div class="exq" data-total="28"><ol>
+    <li>
+      <p class="eq">Chlorine has two stable isotopes, <span class="m"><sup>35</sup><sub>17</sub>Cl</span> and <span class="m"><sup>37</sup><sub>17</sub>Cl</span>.</p>
+      <p class="eq pt">(a) State what is meant by isotopes, using these two nuclei as an example. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) A <span class="m"><sup>35</sup><sub>17</sub>Cl<sup>−</sup></span> ion is a chlorine-35 atom that has gained one electron. Calculate the specific charge of the ion. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark per point, max 2; (b) 1 mark per step, max 3</p>
+        <ul>
+          <li>(a) same number of <b>protons</b>: 17 in each <span class="m1">(1)</span></li>
+          <li>(a) different numbers of <b>neutrons</b>: 18 and 20 <span class="m1">(1)</span></li>
+          <li>(b) charge = 1.60 × 10<sup>−19</sup> C (17 protons, 18 electrons: one extra negative charge) <span class="m1">(1)</span></li>
+          <li>(b) mass = 35 × 1.67 × 10<sup>−27</sup> = 5.85 × 10<sup>−26</sup> kg (adding the 18 electrons makes no difference to 3 s.f.) <span class="m1">(1)</span></li>
+          <li>(b) specific charge = 1.60 × 10<sup>−19</sup> ÷ 5.85 × 10<sup>−26</sup> = <b>2.74 × 10<sup>6</sup> C kg<sup>−1</sup></b> <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">The protons in a nucleus repel each other.</p>
+      <p class="eq pt">(a) Name the exchange particle responsible for this repulsion. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(b) Describe the role of the strong nuclear force in the nucleus, and how it varies with the separation of two nucleons. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark; (b) 1 mark per point, max 4</p>
+        <ul>
+          <li>(a) <b>virtual photon</b> (γ) <span class="m1">(1)</span></li>
+          <li>(b) holds the nucleons together / keeps the nucleus <b>stable</b> <span class="m1">(1)</span></li>
+          <li>(b) overcomes the <b>electrostatic repulsion</b> between protons <span class="m1">(1)</span></li>
+          <li>(b) <b>attractive</b> up to about <b>3 fm</b>; no effect at larger separations <span class="m1">(1)</span></li>
+          <li>(b) <b>repulsive</b> below about <b>0.5 fm</b> <span class="m1">(1)</span></li>
+          <li>(b) acts equally between p–p, p–n and n–n <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Carbon-14, <span class="m"><sup>14</sup><sub>6</sub>C</span>, is used to date ancient remains. It decays by β<sup>−</sup> emission.</p>
+      <p class="eq pt">(a) Write the equation for this decay. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Explain why the existence of the neutrino was hypothesised to account for β<sup>−</sup> decay. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark per point, max 2; (b) 1 mark per point, max 3</p>
+        <ul>
+          <li>(a) <span class="m"><sup>14</sup><sub>6</sub>C → <sup>14</sup><sub>7</sub>N</span> with the correct A and Z <span class="m1">(1)</span></li>
+          <li>(a) + <span class="m"><sup>0</sup><sub>−1</sub>β</span> (or e<sup>−</sup>) + <b>ν̄<sub>e</sub></b> (antineutrino) <span class="m1">(1)</span></li>
+          <li>(b) β<sup>−</sup> particles have a <b>range of kinetic energies</b> up to a maximum <span class="m1">(1)</span></li>
+          <li>(b) the energy released in each decay is the <b>same</b> <span class="m1">(1)</span></li>
+          <li>(b) another particle (the antineutrino) carries away the rest of the energy, so <b>energy is conserved</b> <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A gamma photon of wavelength 9.0 × 10<sup>−13</sup> m passes close to a nucleus and produces an electron–positron pair.</p>
+      <p class="eq pt">(a) Show that the energy of the photon is about 1.4 MeV. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Calculate the total kinetic energy, in MeV, of the electron and positron. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(c) The positron later annihilates with an electron. Both are almost at rest. Calculate the frequency of each photon produced. <span class="mk">[2 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark per step, max 2; (b) 1 mark; (c) 1 mark per step, max 2</p>
+        <ul>
+          <li>(a) E = hc/λ = 6.63 × 10<sup>−34</sup> × 3.00 × 10<sup>8</sup> ÷ 9.0 × 10<sup>−13</sup> = 2.21 × 10<sup>−13</sup> J <span class="m1">(1)</span></li>
+          <li>(a) ÷ 1.60 × 10<sup>−13</sup> = <b>1.38 MeV</b> <span class="m1">(1)</span></li>
+          <li>(b) 1.38 − 2 × 0.511 = <b>0.36 MeV</b> (allow 0.38 MeV if 1.4 MeV is used) <span class="m1">(1)</span></li>
+          <li>(c) each photon has energy 0.511 MeV = 8.18 × 10<sup>−14</sup> J <span class="m1">(1)</span></li>
+          <li>(c) f = E ÷ h = <b>1.23 × 10<sup>20</sup> Hz</b> <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Fluorine-18 is a proton-rich nuclide used as a tracer in PET scanning. It decays by β<sup>+</sup> emission.</p>
+      <p class="eq pt">(a) Draw a diagram to represent β<sup>+</sup> decay, showing the particles before and after the decay and the exchange particle. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) Some proton-rich nuclei decay by electron capture instead. Write the equation for electron capture and name the exchange particle. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(c) Explain how a PET scanner uses the positrons emitted by the tracer to find where the tracer is in the body. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark per point, max 3; (b) 1 mark per point, max 2; (c) 1 mark per point, max 3</p>
+        <ul>
+          <li>(a) a <b>proton</b> going in and a <b>neutron</b> coming out, on the same side <span class="m1">(1)</span></li>
+          <li>(a) a wavy line labelled <b>W<sup>+</sup></b> joining the two vertices <span class="m1">(1)</span></li>
+          <li>(a) a <b>positron</b> (e<sup>+</sup>) and an <b>electron neutrino</b> (ν<sub>e</sub>) coming out of the second vertex <span class="m1">(1)</span></li>
+          <li>(b) <b>p + e<sup>−</sup> → n + ν<sub>e</sub></b> <span class="m1">(1)</span></li>
+          <li>(b) <b>W<sup>+</sup></b> boson, from the proton to the electron (or W<sup>−</sup> from the electron to the proton) <span class="m1">(1)</span></li>
+          <li>(c) the positron <b>annihilates</b> with an <b>electron</b> <span class="m1">(1)</span></li>
+          <li>(c) <b>two gamma photons</b> are produced, moving in <b>opposite directions</b> <span class="m1">(1)</span></li>
+          <li>(c) detectors on opposite sides detect them <b>at the same time</b>; the tracer is on the <b>line</b> joining them, and many such lines build up the image <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+  </ol></div>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+
+</div></main>
+</body>
+</html>
