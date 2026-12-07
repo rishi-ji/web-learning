@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 3 Equations and inequalities · Edexcel A Level Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+<style>
+.m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .92em; line-height: 1.15; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+.sqrt { white-space: nowrap; }
+.sqrt > span { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
+.work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
+.work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · Edexcel A Level Maths (9MA0) · Pure Year 1</p>
+<div class="paper" data-paper="1">
+<section class="topic" id="maths-ch3" data-code="Ch 3">
+  <div class="thead"><span class="code">Ch 3</span><h3>Equations and inequalities</h3></div>
+  <p class="gist">Solve two equations at the same time (two linear, or one linear and one quadratic) and see the answers as the points where graphs meet. Then solve linear and quadratic inequalities, write the answers with “and”, “or” or set notation, and show inequalities as regions on a graph.</p>
+  <div class="pre"><ul>
+    <li><span class="gcse">GCSE</span> Solving linear equations: do the same thing to both sides, expand brackets, and clear fractions by multiplying by a common denominator. On a number line an open circle means &lt; or &gt; (end not included) and a filled circle means ≤ or ≥ (end included).</li>
+    <li><span class="gcse">GCSE</span> Straight-line graphs: y = mx + c has gradient m and crosses the y-axis at (0, c).</li>
+    <li><a href="algebraic-expressions.html">Ch 1 Algebraic expressions</a>: expanding brackets, e.g. (1 + 2y)² = 1 + 4y + 4y², and factorising quadratics, e.g. 2x² − 7x − 4 = (2x + 1)(x − 4).</li>
+    <li><a href="quadratics.html">Ch 2 Quadratics</a>: solving ax² + bx + c = 0 by factorising or the formula; the discriminant b² − 4ac (&gt; 0 two distinct real roots, = 0 one repeated root, &lt; 0 no real roots); sketching y = ax² + bx + c (∪ shape if a &gt; 0, ∩ shape if a &lt; 0, crossing the x-axis at the roots).</li>
+  </ul></div>
+
+  <h4>Linear simultaneous equations <span class="sp">§3.1 · spec 2.4</span></h4>
+  <p><b>Simultaneous equations</b> are equations that are all true <b>at the same time</b>. Solving a pair means finding the values of x and y that make <u>both</u> equations true. Two <b>linear</b> equations usually have exactly one solution: <mark>the solution is the point where the two straight lines intersect</mark>.</p>
+  <dl class="terms">
+    <dt>Linear equation</dt><dd>x and y appear only to the power 1 (no x², y² or xy), e.g. 3x + 2y = 8. Its graph is a straight line.</dd>
+    <dt>Coefficient</dt><dd>The number multiplying a letter. In 5x − 3y the coefficient of y is −3.</dd>
+    <dt>Elimination</dt><dd>Multiply the equations so that one letter has the same-sized coefficient in both, then add or subtract the equations to get rid of (eliminate) that letter.</dd>
+    <dt>Substitution</dt><dd>Rearrange one equation into the form y = … (or x = …) and put that expression into the other equation.</dd>
+  </dl>
+  <p><b>Worked example (elimination):</b> solve 3x + 2y = 8 and 5x − 3y = 7.</p>
+  <div class="work">3x + 2y = 8 (1) &nbsp; and &nbsp; 5x − 3y = 7 (2)<br>
+  (1) × 3: 9x + 6y = 24 <span class="why">(make the y coefficients +6 and −6)</span><br>
+  (2) × 2: 10x − 6y = 14<br>
+  add: 19x = 38, so x = 2 <span class="why">(the signs are different, so add)</span><br>
+  in (1): 6 + 2y = 8, so y = 1<br>
+  check in (2): 5(2) − 3(1) = 7 ✓ <span class="why">(answer: x = 2, y = 1)</span></div>
+  <div class="hook"><b>Same signs subtract, different signs add.</b> If the matching coefficients are +6 and +6, subtract the equations; if they are +6 and −6, add them.</div>
+  <p><b>Worked example (substitution):</b> solve y = 2x − 3 and 5x − 3y = 4.</p>
+  <div class="work">5x − 3(2x − 3) = 4 <span class="why">(replace y with 2x − 3)</span><br>
+  5x − 6x + 9 = 4<br>
+  −x = −5, so x = 5<br>
+  y = 2(5) − 3 = 7 <span class="why">(answer: x = 5, y = 7)</span></div>
+  <div class="extra">Two lines with the <b>same gradient</b> are parallel. If their y-intercepts are different they never meet, so the equations have <b>no solution</b>; if they are the same line, there are <b>infinitely many</b> solutions.</div>
+
+  <h4>Quadratic simultaneous equations <span class="sp">§3.2 · spec 2.4</span></h4>
+  <p>If one equation is linear and the other is <b>quadratic</b> (it has an x², y² or xy term), use <b>substitution</b>. Elimination does not work here.</p>
+  <ol>
+    <li>Rearrange the <b>linear</b> equation to make x or y the subject. Choose the letter that avoids fractions.</li>
+    <li><mark>Substitute the linear equation into the quadratic.</mark> You now have a quadratic in one letter.</li>
+    <li>Rearrange to “= 0” and solve: factorise, or use the quadratic formula.</li>
+    <li>Put each answer into the <u>linear</u> equation to find the other letter.</li>
+    <li>Give the answers in matching <b>pairs</b>: x = …, y = … and x = …, y = ….</li>
+  </ol>
+  <p>A quadratic has at most two roots, so there can be <b>two, one or no</b> pairs of solutions: a line can cross a curve twice, touch it once, or miss it.</p>
+  <p><b>Worked example 1:</b> solve y = x + 1 and y = x² − 3x + 4.</p>
+  <div class="work">x² − 3x + 4 = x + 1 <span class="why">(both equal y)</span><br>
+  x² − 4x + 3 = 0<br>
+  (x − 1)(x − 3) = 0, so x = 1 or x = 3<br>
+  y = x + 1 gives y = 2 or y = 4 <span class="why">(use the linear equation)</span><br>
+  answer: x = 1, y = 2 and x = 3, y = 4</div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 274" role="img" aria-label="Graph of the U-shaped curve y = x squared minus 3x plus 4 and the straight line y = x plus 1, crossing at the two points (1, 2) and (3, 4)">
+      <line x1="28" y1="210.2" x2="386" y2="210.2" class="ln"/>
+      <polygon class="ah" points="392,210.2 385,206.7 385,213.7"/>
+      <line x1="104.9" y1="236" x2="104.9" y2="20" class="ln"/>
+      <polygon class="ah" points="104.9,14 101.4,21 108.4,21"/>
+      <text x="398" y="210.2" dominant-baseline="middle" class="t-b">x</text>
+      <text x="111.9" y="18" dominant-baseline="middle" class="t-b">y</text>
+      <text x="99.9" y="221.2" text-anchor="end" dominant-baseline="middle" class="t-s t-m">O</text>
+      <line x1="156.2" y1="210.2" x2="156.2" y2="158.6" class="ln-d"/>
+      <line x1="258.7" y1="210.2" x2="258.7" y2="106.9" class="ln-d"/>
+      <line x1="156.2" y1="207.2" x2="156.2" y2="213.2" class="ln"/>
+      <text x="156.2" y="223.2" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <line x1="258.7" y1="207.2" x2="258.7" y2="213.2" class="ln"/>
+      <text x="258.7" y="223.2" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">3</text>
+      <path d="M57.8,14 Q181.8,316 305.8,14" class="ln-a"/>
+      <line x1="28" y1="223.1" x2="381.7" y2="45" class="ln"/>
+      <circle cx="156.2" cy="158.6" r="3.4" class="dot"/>
+      <circle cx="258.7" cy="106.9" r="3.4" class="dot"/>
+      <text x="163.2" y="173.6" dominant-baseline="middle" class="t-s t-b">(1, 2)</text>
+      <text x="267.7" y="119.9" dominant-baseline="middle" class="t-s t-b">(3, 4)</text>
+      <text x="313.8" y="20" dominant-baseline="middle" class="t-s t-a">y = x² − 3x + 4</text>
+      <text x="379.7" y="61" dominant-baseline="middle" class="t-s t-b">y = x + 1</text>
+      <text x="240" y="262" text-anchor="middle" dominant-baseline="middle" class="t-s">x² − 3x + 4 = x + 1 → x² − 4x + 3 = 0 → x = 1 or x = 3</text>
+    </svg></div>
+    <figcaption>The two solutions are the two points where the line crosses the curve. Their x-coordinates are the roots of x² − 4x + 3 = 0.</figcaption>
+  </figure>
+  <p><b>Worked example 2:</b> solve 3x + y = 7 and x² + xy = 6.</p>
+  <div class="work">y = 7 − 3x <span class="why">(make y the subject: no fractions)</span><br>
+  x² + x(7 − 3x) = 6 <span class="why">(substitute into the quadratic)</span><br>
+  x² + 7x − 3x² = 6<br>
+  2x² − 7x + 6 = 0 <span class="why">(collect on one side, then × −1)</span><br>
+  (2x − 3)(x − 2) = 0, so x = <span class="frac"><span>3</span><span>2</span></span> or x = 2<br>
+  y = 7 − 3x gives y = <span class="frac"><span>5</span><span>2</span></span> or y = 1<br>
+  answer: x = <span class="frac"><span>3</span><span>2</span></span>, y = <span class="frac"><span>5</span><span>2</span></span> and x = 2, y = 1</div>
+  <div class="tip">Always find the second letter from the <b>linear</b> equation. The quadratic can give extra values that do not fit the line: e.g. putting x = 3 into x² + y² = 13 gives y = ±2, but only one of these may fit the linear equation. If the quadratic does not factorise, use the formula and leave exact surd answers, e.g. x = 1 ± √3.</div>
+
+  <h4>Simultaneous equations on graphs <span class="sp">§3.3 · spec 2.3, 2.7</span></h4>
+  <p>The solutions of a pair of simultaneous equations are the <b>coordinates of the points where their graphs intersect</b>. So you can read solutions from an accurate graph, and you can use algebra to find exactly where two graphs meet.</p>
+  <p>When you substitute a line into a quadratic curve and rearrange to ax² + bx + c = 0, the <b>discriminant</b> b² − 4ac tells you <b>how many</b> points of intersection there are, without solving:</p>
+  <div class="tw"><table>
+    <tr><th>Discriminant</th><th>The quadratic has…</th><th>The line…</th></tr>
+    <tr><td class="m">b² − 4ac &gt; 0</td><td>two distinct real roots</td><td>crosses the curve at <b>two</b> points</td></tr>
+    <tr><td class="m">b² − 4ac = 0</td><td>one repeated root</td><td>touches the curve at <b>one</b> point: it is a <b>tangent</b></td></tr>
+    <tr><td class="m">b² − 4ac &lt; 0</td><td>no real roots</td><td><b>does not meet</b> the curve</td></tr>
+  </table></div>
+  <p><mark>A line is a <b>tangent</b> to a curve when b² − 4ac = 0</mark>: it touches the curve at exactly one point without crossing it.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 282" role="img" aria-label="The curve y = x squared plus 3 with three parallel lines of gradient 2: y = 2x + 5 crosses it twice, y = 2x + 2 touches it at (1, 4) as a tangent, and y = 2x misses it">
+      <line x1="16" y1="224.8" x2="294" y2="224.8" class="ln"/>
+      <polygon class="ah" points="300,224.8 293,221.3 293,228.3"/>
+      <line x1="128.6" y1="272" x2="128.6" y2="20" class="ln"/>
+      <polygon class="ah" points="128.6,14 125.1,21 132.1,21"/>
+      <text x="306" y="224.8" dominant-baseline="middle" class="t-b">x</text>
+      <text x="135.6" y="18" dominant-baseline="middle" class="t-b">y</text>
+      <text x="133.6" y="235.8" dominant-baseline="middle" class="t-s t-m">O</text>
+      <path d="M16,74.1 Q144.1,292.8 272.2,14" class="ln"/>
+      <line x1="16" y1="217.5" x2="290.2" y2="14" class="ln-a"/>
+      <line x1="16" y1="272" x2="292.7" y2="66.7" class="ln-w"/>
+      <line x1="65" y1="272" x2="292.7" y2="103" class="box"/>
+      <circle cx="92.8" cy="160.5" r="3.4" class="dot-a"/>
+      <circle cx="262.4" cy="34.6" r="3.4" class="dot-a"/>
+      <circle cx="177.6" cy="152.1" r="3.4" class="dot"/>
+      <text x="185.6" y="164.1" dominant-baseline="middle" class="t-s t-b">(1, 4)</text>
+      <text x="20.9" y="50.3" dominant-baseline="middle" class="t-s t-b">y = x² + 3</text>
+      <line x1="318" y1="40" x2="342" y2="40" class="ln-a"/>
+      <text x="350" y="40" dominant-baseline="middle" class="t-s t-b">y = 2x + 5</text>
+      <text x="350" y="57" dominant-baseline="middle" class="t-s t-mono">b² − 4ac = 12 &gt; 0</text>
+      <text x="350" y="74" dominant-baseline="middle" class="t-s t-a">crosses at 2 points</text>
+      <line x1="318" y1="114" x2="342" y2="114" class="ln-w"/>
+      <text x="350" y="114" dominant-baseline="middle" class="t-s t-b">y = 2x + 2</text>
+      <text x="350" y="131" dominant-baseline="middle" class="t-s t-mono">b² − 4ac = 0</text>
+      <text x="350" y="148" dominant-baseline="middle" class="t-s t-w">tangent: touches once</text>
+      <line x1="318" y1="188" x2="342" y2="188" class="box"/>
+      <text x="350" y="188" dominant-baseline="middle" class="t-s t-b">y = 2x</text>
+      <text x="350" y="205" dominant-baseline="middle" class="t-s t-mono">b² − 4ac = −8 &lt; 0</text>
+      <text x="350" y="222" dominant-baseline="middle" class="t-s t-m">does not meet the curve</text>
+    </svg></div>
+    <figcaption>Three lines of gradient 2 against y = x² + 3. Substituting y = 2x + c gives x² − 2x + (3 − c) = 0, and its discriminant decides two, one or no meeting points.</figcaption>
+  </figure>
+  <p><b>Worked example:</b> the line y = 2x + k is a tangent to the curve y = x² + 3. Find k and the point where the line touches the curve.</p>
+  <div class="work">x² + 3 = 2x + k<br>
+  x² − 2x + (3 − k) = 0 <span class="why">(a = 1, b = −2, c = 3 − k)</span><br>
+  b² − 4ac = (−2)² − 4(1)(3 − k) = 4k − 8<br>
+  tangent, so 4k − 8 = 0, giving k = 2<br>
+  x² − 2x + 1 = 0 → (x − 1)² = 0 → x = 1 <span class="why">(repeated root)</span><br>
+  y = 2(1) + 2 = 4 <span class="why">(the line touches at (1, 4))</span></div>
+  <p><b>Worked example:</b> show that the line y = 2x − 1 does not meet the curve y = x² + 1.</p>
+  <div class="work">x² + 1 = 2x − 1 → x² − 2x + 2 = 0<br>
+  b² − 4ac = (−2)² − 4(1)(2) = −4 &lt; 0<br>
+  no real roots, so the line does not meet the curve</div>
+  <div class="tip">Rearrange to “= 0” <u>before</u> you read off a, b and c. In the tangent example c is the whole constant, 3 − k, not just 3. In “show that” questions finish with a sentence that links the discriminant to the graph.</div>
+
+  <h4>Linear inequalities <span class="sp">§3.4 · spec 2.5</span></h4>
+  <p>An <b>inequality</b> says that one side is bigger or smaller than the other. Its solution is usually a <b>range</b> of values, not one number.</p>
+  <div class="tw"><table>
+    <tr><th>Symbol</th><th>Meaning</th><th>End value included?</th></tr>
+    <tr><td class="m">&lt;</td><td>less than</td><td>no (strict)</td></tr>
+    <tr><td class="m">&gt;</td><td>greater than</td><td>no (strict)</td></tr>
+    <tr><td class="m">≤</td><td>less than or equal to</td><td>yes</td></tr>
+    <tr><td class="m">≥</td><td>greater than or equal to</td><td>yes</td></tr>
+  </table></div>
+  <p>Solve a linear inequality like a linear equation. You may add or subtract the same thing on both sides, and multiply or divide both sides by the same <b>positive</b> number. But <mark>when you multiply or divide both sides by a <u>negative</u> number, reverse the inequality sign</mark>. For example 2 &lt; 3, but multiplying both sides by −1 gives −2 &gt; −3.</p>
+  <p><b>Worked example:</b> solve 5 − 3x ≤ 17.</p>
+  <div class="work">−3x ≤ 12 <span class="why">(subtract 5)</span><br>
+  x ≥ −4 <span class="why">(divide by −3, so ≤ turns into ≥)</span><br>
+  or avoid the negative: 5 ≤ 17 + 3x → −12 ≤ 3x → −4 ≤ x <span class="why">(same answer)</span></div>
+  <p><b>Worked example (fractions):</b> solve <span class="m"><span class="frac"><span>2x − 1</span><span>3</span></span> &lt; <span class="frac"><span>x + 4</span><span>2</span></span></span>.</p>
+  <div class="work">2(2x − 1) &lt; 3(x + 4) <span class="why">(multiply both sides by 6, which is positive)</span><br>
+  4x − 2 &lt; 3x + 12<br>
+  x &lt; 14</div>
+  <p><b>Set notation</b> is another way to write a solution. The specification lets you write solutions with “and” and “or”, or in set notation; if a question says “give your answer in set notation”, you must use it.</p>
+  <dl class="terms">
+    <dt>{x : x &gt; 3}</dt><dd>“the set of all values of x such that x &gt; 3”. The colon means “such that”.</dd>
+    <dt>∪ (union)</dt><dd>everything in <b>either</b> set: it means <b>or</b>. Use it to join two separate pieces.</dd>
+    <dt>∩ (intersection)</dt><dd>only what is in <b>both</b> sets: it means <b>and</b>.</dd>
+  </dl>
+  <p><b>Worked example (two inequalities at once):</b> find the set of values of x for which 3x − 5 &gt; x + 3 and 11 − 2x &gt; x − 13.</p>
+  <div class="work">3x − 5 &gt; x + 3 → 2x &gt; 8 → x &gt; 4<br>
+  11 − 2x &gt; x − 13 → −3x &gt; −24 → x &lt; 8 <span class="why">(divide by −3: flip)</span><br>
+  both must be true, so take the overlap: 4 &lt; x &lt; 8<br>
+  set notation: {x : 4 &lt; x &lt; 8} or {x : x &gt; 4} ∩ {x : x &lt; 8}</div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 234" role="img" aria-label="Number lines. Top: x greater than 4 and x less than 8 overlap between 4 and 8, written 4 less than x less than 8, the intersection of the two sets. Bottom: x at most 2 or x greater than 6, two separate pieces, written as the union of the two sets; filled circle at 2, open circle at 6">
+      <text x="8" y="14" dominant-baseline="middle" class="t-b">“and”: both must be true</text>
+      <line x1="216" y1="38" x2="443" y2="38" class="ln"/>
+      <polygon class="ah" points="450,38 443,34 443,42"/>
+      <circle cx="216" cy="38" r="5" class="box"/>
+      <circle cx="216" cy="38" r="5" class="ln"/>
+      <text x="8" y="38" dominant-baseline="middle" class="t-s t-mono">x &gt; 4</text>
+      <line x1="360" y1="60" x2="61" y2="60" class="ln"/>
+      <polygon class="ah" points="54,60 61,56 61,64"/>
+      <circle cx="360" cy="60" r="5" class="box"/>
+      <circle cx="360" cy="60" r="5" class="ln"/>
+      <text x="8" y="60" dominant-baseline="middle" class="t-s t-mono">x &lt; 8</text>
+      <line x1="50.4" y1="88" x2="453.6" y2="88" class="ln"/>
+      <line x1="72" y1="85" x2="72" y2="91" class="ln"/>
+      <text x="72" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">0</text>
+      <line x1="108" y1="85" x2="108" y2="91" class="ln"/>
+      <text x="108" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <line x1="144" y1="85" x2="144" y2="91" class="ln"/>
+      <text x="144" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2</text>
+      <line x1="180" y1="85" x2="180" y2="91" class="ln"/>
+      <text x="180" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">3</text>
+      <line x1="216" y1="85" x2="216" y2="91" class="ln"/>
+      <text x="216" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">4</text>
+      <line x1="252" y1="85" x2="252" y2="91" class="ln"/>
+      <text x="252" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">5</text>
+      <line x1="288" y1="85" x2="288" y2="91" class="ln"/>
+      <text x="288" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">6</text>
+      <line x1="324" y1="85" x2="324" y2="91" class="ln"/>
+      <text x="324" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">7</text>
+      <line x1="360" y1="85" x2="360" y2="91" class="ln"/>
+      <text x="360" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">8</text>
+      <line x1="396" y1="85" x2="396" y2="91" class="ln"/>
+      <text x="396" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">9</text>
+      <line x1="432" y1="85" x2="432" y2="91" class="ln"/>
+      <text x="432" y="102" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">10</text>
+      <line x1="216" y1="88" x2="360" y2="88" class="ln-a"/>
+      <circle cx="216" cy="88" r="5" class="box"/>
+      <circle cx="216" cy="88" r="5" class="ln-a"/>
+      <circle cx="360" cy="88" r="5" class="box"/>
+      <circle cx="360" cy="88" r="5" class="ln-a"/>
+      <text x="8" y="88" dominant-baseline="middle" class="t-s t-a">both</text>
+      <text x="250" y="122" text-anchor="middle" dominant-baseline="middle" class="t-a">4 &lt; x &lt; 8, written {x : x &gt; 4} ∩ {x : x &lt; 8}</text>
+      <text x="8" y="156" dominant-baseline="middle" class="t-b">“or”: either one is enough</text>
+      <line x1="50.4" y1="186" x2="453.6" y2="186" class="ln"/>
+      <line x1="72" y1="183" x2="72" y2="189" class="ln"/>
+      <text x="72" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">0</text>
+      <line x1="108" y1="183" x2="108" y2="189" class="ln"/>
+      <text x="108" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <line x1="144" y1="183" x2="144" y2="189" class="ln"/>
+      <text x="144" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2</text>
+      <line x1="180" y1="183" x2="180" y2="189" class="ln"/>
+      <text x="180" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">3</text>
+      <line x1="216" y1="183" x2="216" y2="189" class="ln"/>
+      <text x="216" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">4</text>
+      <line x1="252" y1="183" x2="252" y2="189" class="ln"/>
+      <text x="252" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">5</text>
+      <line x1="288" y1="183" x2="288" y2="189" class="ln"/>
+      <text x="288" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">6</text>
+      <line x1="324" y1="183" x2="324" y2="189" class="ln"/>
+      <text x="324" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">7</text>
+      <line x1="360" y1="183" x2="360" y2="189" class="ln"/>
+      <text x="360" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">8</text>
+      <line x1="396" y1="183" x2="396" y2="189" class="ln"/>
+      <text x="396" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">9</text>
+      <line x1="432" y1="183" x2="432" y2="189" class="ln"/>
+      <text x="432" y="200" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">10</text>
+      <line x1="144" y1="186" x2="61" y2="186" class="ln-a"/>
+      <polygon class="ah-a" points="54,186 61,182 61,190"/>
+      <circle cx="144" cy="186" r="5" class="dot-a"/>
+      <line x1="288" y1="186" x2="443" y2="186" class="ln-a"/>
+      <polygon class="ah-a" points="450,186 443,182 443,190"/>
+      <circle cx="288" cy="186" r="5" class="box"/>
+      <circle cx="288" cy="186" r="5" class="ln-a"/>
+      <text x="250" y="220" text-anchor="middle" dominant-baseline="middle" class="t-a">x ≤ 2 or x &gt; 6, written {x : x ≤ 2} ∪ {x : x &gt; 6}</text>
+    </svg></div>
+    <figcaption>“And” keeps only the overlap: one piece, written as one double inequality. “Or” keeps both pieces, joined with “or” or ∪. Open circle: value not included; filled circle: value included.</figcaption>
+  </figure>
+  <div class="tip">Two separate pieces can never be squashed into one double inequality: “x ≤ 2 or x &gt; 6” is not 6 &lt; x ≤ 2 (no number is both). If two conditions do not overlap at all, e.g. x &gt; 5 and x &lt; 2, no value of x satisfies both.</div>
+
+  <h4>Quadratic inequalities <span class="sp">§3.5 · spec 2.5</span></h4>
+  <p>A <b>quadratic inequality</b> contains an x² term, e.g. x² − 2x − 8 &gt; 0. The values of x where the two sides are equal are the <b>critical values</b>: they are the boundaries of the solution. <mark>Find the critical values, sketch the graph, then choose the region you need.</mark></p>
+  <ol>
+    <li>Rearrange so that one side is 0.</li>
+    <li>Solve “quadratic = 0” to find the <b>critical values</b>.</li>
+    <li>Sketch y = the quadratic, crossing the x-axis at the critical values.</li>
+    <li>“&gt; 0”: the x-values where the graph is <b>above</b> the x-axis. “&lt; 0”: where it is <b>below</b>.</li>
+  </ol>
+  <p><b>Worked example 1:</b> find the set of values of x for which x² − 2x − 8 &gt; 0.</p>
+  <div class="work">x² − 2x − 8 = 0 → (x + 2)(x − 4) = 0 <span class="why">(critical values −2 and 4)</span><br>
+  ∪-shaped graph: above the x-axis outside the roots<br>
+  x &lt; −2 or x &gt; 4 <span class="why">(set notation: {x : x &lt; −2} ∪ {x : x &gt; 4})</span></div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 270" role="img" aria-label="Sketch of y = x squared minus 2x minus 8, a U-shaped curve crossing the x-axis at minus 2 and 4 with minimum at (1, minus 9). The parts of the x-axis to the left of minus 2 and to the right of 4 are highlighted with open circles at minus 2 and 4: there the curve is above the axis">
+      <line x1="26" y1="121.3" x2="434" y2="121.3" class="ln"/>
+      <polygon class="ah" points="440,121.3 433,117.8 433,124.8"/>
+      <line x1="189" y1="238" x2="189" y2="20" class="ln"/>
+      <polygon class="ah" points="189,14 185.5,21 192.5,21"/>
+      <text x="446" y="121.3" dominant-baseline="middle" class="t-b">x</text>
+      <text x="196" y="18" dominant-baseline="middle" class="t-b">y</text>
+      <text x="184" y="132.3" text-anchor="end" dominant-baseline="middle" class="t-s t-m">O</text>
+      <path d="M45.1,14 Q73,77 100.9,121.3" class="ln-a"/>
+      <path d="M100.9,121.3 Q233,331.3 365.1,121.3" class="ln"/>
+      <path d="M365.1,121.3 Q393,77 420.9,14" class="ln-a"/>
+      <line x1="39.6" y1="121.3" x2="100.9" y2="121.3" class="ln-w"/>
+      <polygon class="ah-w" points="32.6,121.3 39.6,117.3 39.6,125.3"/>
+      <line x1="365.1" y1="121.3" x2="415.4" y2="121.3" class="ln-w"/>
+      <polygon class="ah-w" points="422.4,121.3 415.4,117.3 415.4,125.3"/>
+      <circle cx="100.9" cy="121.3" r="4.5" class="box"/>
+      <circle cx="100.9" cy="121.3" r="4.5" class="ln-w"/>
+      <circle cx="365.1" cy="121.3" r="4.5" class="box"/>
+      <circle cx="365.1" cy="121.3" r="4.5" class="ln-w"/>
+      <text x="93.9" y="134.3" text-anchor="end" dominant-baseline="middle" class="t-s t-b">−2</text>
+      <text x="372.1" y="134.3" dominant-baseline="middle" class="t-s t-b">4</text>
+      <text x="32.6" y="109.3" dominant-baseline="middle" class="t-s t-w">x &lt; −2</text>
+      <text x="422.4" y="109.3" text-anchor="end" dominant-baseline="middle" class="t-s t-w">x &gt; 4</text>
+      <line x1="189" y1="118.3" x2="189" y2="124.3" class="ln"/>
+      <text x="195" y="206.7" dominant-baseline="middle" class="t-s t-m">−8</text>
+      <line x1="186" y1="214.7" x2="192" y2="214.7" class="ln"/>
+      <text x="274.8" y="159.8" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">below the x-axis (&lt; 0)</text>
+      <text x="274.8" y="176.2" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">for −2 &lt; x &lt; 4</text>
+      <text x="410.9" y="20" text-anchor="end" dominant-baseline="middle" class="t-s t-a">y = x² − 2x − 8</text>
+      <text x="55.1" y="20" dominant-baseline="middle" class="t-s t-a">above the x-axis</text>
+      <text x="240" y="258" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">Solution: x &lt; −2 or x &gt; 4, i.e. {x : x &lt; −2} ∪ {x : x &gt; 4}</text>
+    </svg></div>
+    <figcaption>The graph is above the x-axis to the left of −2 and to the right of 4: two pieces, so the answer uses “or” (∪). The circles are open because the inequality is strict.</figcaption>
+  </figure>
+  <div class="hook">For a ∪-shaped graph with critical values a &lt; b: <b>“&gt; 0” → outside</b>: x &lt; a or x &gt; b (two pieces: “or”, ∪). <b>“&lt; 0” → inside</b>: a &lt; x &lt; b (one piece: “and”, ∩). With ≥ or ≤ the critical values are included.</div>
+  <p><b>Worked example 2 (∩ shape):</b> solve 3 + 2x − x² ≥ 0.</p>
+  <div class="work">x² − 2x − 3 ≤ 0 <span class="why">(multiply by −1, so flip the sign)</span><br>
+  (x − 3)(x + 1) ≤ 0 <span class="why">(critical values −1 and 3)</span><br>
+  below or on the x-axis between the roots: −1 ≤ x ≤ 3</div>
+  <p><b>Worked example 3 (rearrange first):</b> solve (x − 1)(x + 4) &lt; 6.</p>
+  <div class="work">x² + 3x − 4 &lt; 6 <span class="why">(expand)</span><br>
+  x² + 3x − 10 &lt; 0 → (x + 5)(x − 2) &lt; 0 <span class="why">(critical values −5 and 2)</span><br>
+  inside: −5 &lt; x &lt; 2</div>
+  <p>Do not set each bracket “&lt; 6”: brackets only tell you the critical values once the other side is 0.</p>
+  <p><b>x in the denominator.</b> You cannot multiply both sides by x, because x might be negative (and then the sign would have to flip). Instead <b>multiply both sides by x²</b>, which is always positive when x ≠ 0, so the sign stays the same.</p>
+  <p><b>Worked example 4:</b> find the set of values of x for which <span class="m"><span class="frac"><span>2</span><span>x</span></span> ≤ 1</span>, x ≠ 0.</p>
+  <div class="work">2x ≤ x² <span class="why">(multiply both sides by x²)</span><br>
+  x² − 2x ≥ 0 → x(x − 2) ≥ 0 <span class="why">(critical values 0 and 2)</span><br>
+  outside: x ≤ 0 or x ≥ 2, but x ≠ 0<br>
+  x &lt; 0 or x ≥ 2 <span class="why">(set notation: {x : x &lt; 0} ∪ {x : x ≥ 2})</span></div>
+  <p><b>Worked example 5 (with the discriminant):</b> find the set of values of k for which the line y = kx − 1 meets the curve y = x² + 3 at two distinct points.</p>
+  <div class="work">x² + 3 = kx − 1 → x² − kx + 4 = 0<br>
+  two distinct points: b² − 4ac &gt; 0 → k² − 16 &gt; 0<br>
+  (k + 4)(k − 4) &gt; 0 <span class="why">(critical values −4 and 4)</span><br>
+  outside: k &lt; −4 or k &gt; 4</div>
+  <div class="tip">x² &gt; 9 means x &lt; −3 <u>or</u> x &gt; 3. Never write “x &gt; ±3” or “−3 &gt; x &gt; 3”. Square-rooting both sides of an inequality loses half the answer, so sketch instead.</div>
+
+  <h4>Inequalities on graphs <span class="sp">§3.6 · spec 2.5, 2.7</span></h4>
+  <p>You can solve an inequality by comparing two graphs. <mark>f(x) &gt; g(x) for the values of x where the graph of y = f(x) is <u>above</u> the graph of y = g(x)</mark>; f(x) &lt; g(x) where it is below.</p>
+  <ol>
+    <li>Solve f(x) = g(x) to find the x-coordinates where the graphs meet.</li>
+    <li>Sketch both graphs on the same axes.</li>
+    <li>Read off the x-values where the correct graph is on top.</li>
+  </ol>
+  <p><b>Worked example:</b> the line L has equation y = 2x − 5 and the curve C has equation y = x² − 4x. Find the values of x for which x² − 4x &lt; 2x − 5.</p>
+  <div class="work">x² − 4x = 2x − 5 → x² − 6x + 5 = 0<br>
+  (x − 1)(x − 5) = 0 → x = 1 or x = 5 <span class="why">(they meet at (1, −3) and (5, 5))</span><br>
+  C is below L between these: 1 &lt; x &lt; 5</div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 266" role="img" aria-label="The curve C, y = x squared minus 4x, and the line L, y = 2x minus 5, meet at (1, minus 3) and (5, 5). Between x = 1 and x = 5 the curve is below the line, highlighted">
+      <line x1="26" y1="145.6" x2="398" y2="145.6" class="ln"/>
+      <polygon class="ah" points="404,145.6 397,142.1 397,149.1"/>
+      <line x1="87.4" y1="236" x2="87.4" y2="20" class="ln"/>
+      <polygon class="ah" points="87.4,14 83.9,21 90.9,21"/>
+      <text x="410" y="145.6" dominant-baseline="middle" class="t-b">x</text>
+      <text x="94.4" y="18" dominant-baseline="middle" class="t-b">y</text>
+      <text x="82.4" y="156.6" text-anchor="end" dominant-baseline="middle" class="t-s t-m">O</text>
+      <path d="M26,51.1 Q80.3,155.1 134.7,186.7" class="ln"/>
+      <path d="M134.7,186.7 Q229.2,241.5 323.7,77" class="ln-a"/>
+      <path d="M323.7,77 Q339.9,48.8 356.2,14" class="ln"/>
+      <line x1="49.6" y1="236" x2="396.9" y2="34.6" class="ln-w"/>
+      <line x1="134.7" y1="145.6" x2="134.7" y2="186.7" class="ln-d"/>
+      <line x1="323.7" y1="145.6" x2="323.7" y2="77" class="ln-d"/>
+      <circle cx="134.7" cy="186.7" r="3.4" class="dot"/>
+      <circle cx="323.7" cy="77" r="3.4" class="dot"/>
+      <text x="134.7" y="204.7" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">(1, −3)</text>
+      <text x="315.7" y="73" text-anchor="end" dominant-baseline="middle" class="t-s t-b">(5, 5)</text>
+      <line x1="134.7" y1="142.6" x2="134.7" y2="148.6" class="ln"/>
+      <text x="127.7" y="133.6" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <line x1="323.7" y1="142.6" x2="323.7" y2="148.6" class="ln"/>
+      <text x="316.7" y="158.6" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">5</text>
+      <text x="348.2" y="20" text-anchor="end" dominant-baseline="middle" class="t-s t-a">C: y = x² − 4x</text>
+      <text x="399.3" y="88" text-anchor="end" dominant-baseline="middle" class="t-s t-w">L: y = 2x − 5</text>
+      <line x1="134.7" y1="252" x2="323.7" y2="252" class="ln-a"/>
+      <circle cx="134.7" cy="252" r="4.5" class="box"/>
+      <circle cx="134.7" cy="252" r="4.5" class="ln-a"/>
+      <circle cx="323.7" cy="252" r="4.5" class="box"/>
+      <circle cx="323.7" cy="252" r="4.5" class="ln-a"/>
+      <text x="335.7" y="252" dominant-baseline="middle" class="t-s t-a">1 &lt; x &lt; 5: C is below L</text>
+    </svg></div>
+    <figcaption>Between x = 1 and x = 5 the curve C lies below the line L, so x² − 4x &lt; 2x − 5 there. Outside this range (x &lt; 1 or x &gt; 5) C is above L.</figcaption>
+  </figure>
+  <p>The answer is a range of <b>x-values</b>, not coordinates. It is the same as solving x² − 6x + 5 &lt; 0 with algebra: the graphs are a picture of that working.</p>
+
+  <h4>Regions <span class="sp">§3.7 · spec 2.5</span></h4>
+  <p>An inequality in x and y describes a <b>region</b>: an area of the graph. <b>y &gt; f(x)</b> is the region <b>above</b> the curve y = f(x), and <b>y &lt; f(x)</b> is the region <b>below</b> it; e.g. y &gt; x + 1 is everything above the line y = x + 1. The line or curve itself is the <b>boundary</b>.</p>
+  <div class="tw"><table>
+    <tr><th>Inequality</th><th>Draw the boundary as</th><th>Because</th></tr>
+    <tr><td class="m">&lt; or &gt;</td><td>a <b>dashed</b> (dotted) line</td><td>points on the boundary are <b>not</b> included</td></tr>
+    <tr><td class="m">≤ or ≥</td><td>a <b>solid</b> line</td><td>points on the boundary <b>are</b> included</td></tr>
+  </table></div>
+  <p><mark>Strict inequality (&lt; or &gt;): dashed line. Inclusive inequality (≤ or ≥): solid line.</mark></p>
+  <ol>
+    <li>Draw each boundary (change the inequality sign to “=”), solid or dashed.</li>
+    <li>Rearrange to “y …” to see which side is wanted, e.g. 2y − x ≥ 4 becomes y ≥ ½x + 2 (above). A boundary like x &gt; 1 is the vertical line x = 1, and the region is to its right.</li>
+    <li>Check with a test point that is not on a boundary, such as (0, 0).</li>
+    <li>The required region is where all the inequalities are true together. Shade it or label it exactly as the question asks.</li>
+  </ol>
+  <p><b>Worked example:</b> show the region R that satisfies y ≤ 4 − x² and y &gt; x − 2.</p>
+  <div class="work">curve y = 4 − x²: ∩ shape, vertex (0, 4), crosses the x-axis at ±2 <span class="why">(≤: solid)</span><br>
+  line y = x − 2: gradient 1, y-intercept −2 <span class="why">(&gt;: dashed)</span><br>
+  meet: 4 − x² = x − 2 → x² + x − 6 = 0 → (x + 3)(x − 2) = 0<br>
+  points (−3, −5) and (2, 0); R is below the curve and above the line</div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 286" role="img" aria-label="The shaded region R lies below the solid curve y = 4 minus x squared and above the dashed line y = x minus 2, between their intersection points (minus 3, minus 5) and (2, 0). Key: shaded means R, solid means the boundary is included, dashed means it is not">
+      <path d="M65.7,225.6 L67.3,220.6 L68.9,215.7 L70.5,210.8 L72.1,206 L73.7,201.3 L75.3,196.7 L76.9,192.1 L78.5,187.6 L80.1,183.1 L81.7,178.7 L83.3,174.4 L84.8,170.2 L86.4,166 L88,162 L89.6,157.9 L91.2,154 L92.8,150.1 L94.4,146.3 L96,142.5 L97.6,138.9 L99.2,135.3 L100.8,131.7 L102.4,128.3 L104,124.9 L105.6,121.5 L107.2,118.3 L108.8,115.1 L110.4,112 L111.9,108.9 L113.5,106 L115.1,103.1 L116.7,100.2 L118.3,97.5 L119.9,94.8 L121.5,92.1 L123.1,89.6 L124.7,87.1 L126.3,84.7 L127.9,82.3 L129.5,80.1 L131.1,77.9 L132.7,75.7 L134.3,73.7 L135.8,71.7 L137.4,69.7 L139,67.9 L140.6,66.1 L142.2,64.4 L143.8,62.7 L145.4,61.2 L147,59.7 L148.6,58.2 L150.2,56.9 L151.8,55.6 L153.4,54.3 L155,53.2 L156.6,52.1 L158.2,51.1 L159.8,50.1 L161.3,49.3 L162.9,48.5 L164.5,47.7 L166.1,47.1 L167.7,46.5 L169.3,45.9 L170.9,45.5 L172.5,45.1 L174.1,44.8 L175.7,44.5 L177.3,44.4 L178.9,44.3 L180.5,44.2 L182.1,44.3 L183.7,44.4 L185.3,44.5 L186.8,44.8 L188.4,45.1 L190,45.5 L191.6,45.9 L193.2,46.5 L194.8,47.1 L196.4,47.7 L198,48.5 L199.6,49.3 L201.2,50.1 L202.8,51.1 L204.4,52.1 L206,53.2 L207.6,54.3 L209.2,55.6 L210.8,56.9 L212.3,58.2 L213.9,59.7 L215.5,61.2 L217.1,62.7 L218.7,64.4 L220.3,66.1 L221.9,67.9 L223.5,69.7 L225.1,71.7 L226.7,73.7 L228.3,75.7 L229.9,77.9 L231.5,80.1 L233.1,82.3 L234.7,84.7 L236.3,87.1 L237.8,89.6 L239.4,92.1 L241,94.8 L242.6,97.5 L244.2,100.2 L245.8,103.1 L247.4,106 L249,108.9 L250.6,112 L252.2,115.1 L253.8,118.3 L255.4,121.5 L257,124.9 L255.4,125.7 L253.8,126.5 L252.2,127.4 L250.6,128.2 L249,129.1 L247.4,129.9 L245.8,130.7 L244.2,131.6 L242.6,132.4 L241,133.3 L239.4,134.1 L237.8,134.9 L236.3,135.8 L234.7,136.6 L233.1,137.5 L231.5,138.3 L229.9,139.1 L228.3,140 L226.7,140.8 L225.1,141.7 L223.5,142.5 L221.9,143.3 L220.3,144.2 L218.7,145 L217.1,145.9 L215.5,146.7 L213.9,147.5 L212.3,148.4 L210.8,149.2 L209.2,150.1 L207.6,150.9 L206,151.7 L204.4,152.6 L202.8,153.4 L201.2,154.3 L199.6,155.1 L198,155.9 L196.4,156.8 L194.8,157.6 L193.2,158.5 L191.6,159.3 L190,160.1 L188.4,161 L186.8,161.8 L185.3,162.7 L183.7,163.5 L182.1,164.3 L180.5,165.2 L178.9,166 L177.3,166.9 L175.7,167.7 L174.1,168.5 L172.5,169.4 L170.9,170.2 L169.3,171.1 L167.7,171.9 L166.1,172.7 L164.5,173.6 L162.9,174.4 L161.3,175.2 L159.8,176.1 L158.2,176.9 L156.6,177.8 L155,178.6 L153.4,179.4 L151.8,180.3 L150.2,181.1 L148.6,182 L147,182.8 L145.4,183.6 L143.8,184.5 L142.2,185.3 L140.6,186.2 L139,187 L137.4,187.8 L135.8,188.7 L134.3,189.5 L132.7,190.4 L131.1,191.2 L129.5,192 L127.9,192.9 L126.3,193.7 L124.7,194.6 L123.1,195.4 L121.5,196.2 L119.9,197.1 L118.3,197.9 L116.7,198.8 L115.1,199.6 L113.5,200.4 L111.9,201.3 L110.3,202.1 L108.8,203 L107.2,203.8 L105.6,204.6 L104,205.5 L102.4,206.3 L100.8,207.2 L99.2,208 L97.6,208.8 L96,209.7 L94.4,210.5 L92.8,211.4 L91.2,212.2 L89.6,213 L88,213.9 L86.4,214.7 L84.8,215.6 L83.3,216.4 L81.7,217.2 L80.1,218.1 L78.5,218.9 L76.9,219.8 L75.3,220.6 L73.7,221.4 L72.1,222.3 L70.5,223.1 L68.9,224 L67.3,224.8 L65.7,225.6 Z" class="box-a" stroke-opacity="0"/>
+      <line x1="16" y1="124.9" x2="316" y2="124.9" class="ln"/>
+      <polygon class="ah" points="322,124.9 315,121.4 315,128.4"/>
+      <line x1="180.5" y1="272" x2="180.5" y2="20" class="ln"/>
+      <polygon class="ah" points="180.5,14 177,21 184,21"/>
+      <text x="328" y="124.9" dominant-baseline="middle" class="t-b">x</text>
+      <text x="187.5" y="18" dominant-baseline="middle" class="t-b">y</text>
+      <text x="175.5" y="135.9" text-anchor="end" dominant-baseline="middle" class="t-s t-m">O</text>
+      <path d="M51.9,272 Q180.5,-183.5 309.1,272" class="ln-a"/>
+      <line x1="16" y1="251.8" x2="318.2" y2="92.6" class="ln-d"/>
+      <circle cx="65.7" cy="225.6" r="3.4" class="dot"/>
+      <circle cx="257" cy="124.9" r="3.4" class="dot"/>
+      <text x="58.7" y="223.6" text-anchor="end" dominant-baseline="middle" class="t-s t-b">(−3, −5)</text>
+      <text x="269" y="138.9" dominant-baseline="middle" class="t-s t-b">(2, 0)</text>
+      <text x="136.5" y="98.7" text-anchor="middle" dominant-baseline="middle" class="t-a">R</text>
+      <text x="209.2" y="32.1" dominant-baseline="middle" class="t-s t-a">y = 4 − x²</text>
+      <text x="318.2" y="77.6" text-anchor="end" dominant-baseline="middle" class="t-s t-b">y = x − 2</text>
+      <rect x="338" y="34" width="22" height="14" class="box-a" stroke-opacity="0"/>
+      <text x="368" y="41" dominant-baseline="middle" class="t-s">R: y ≤ 4 − x² and</text>
+      <text x="368" y="56" dominant-baseline="middle" class="t-s">y &gt; x − 2</text>
+      <line x1="338" y1="94" x2="360" y2="94" class="ln-a"/>
+      <text x="368" y="94" dominant-baseline="middle" class="t-s t-b">solid: ≤ or ≥</text>
+      <text x="368" y="110" dominant-baseline="middle" class="t-s t-m">points on the curve</text>
+      <text x="368" y="124" dominant-baseline="middle" class="t-s t-m">are in R</text>
+      <line x1="338" y1="162" x2="360" y2="162" class="ln-d"/>
+      <text x="368" y="162" dominant-baseline="middle" class="t-s t-b">dashed: &lt; or &gt;</text>
+      <text x="368" y="178" dominant-baseline="middle" class="t-s t-m">points on the line</text>
+      <text x="368" y="192" dominant-baseline="middle" class="t-s t-m">are not in R</text>
+      <text x="338" y="232" dominant-baseline="middle" class="t-s">Test (0, 0): 0 ≤ 4 ✓</text>
+      <text x="338" y="248" dominant-baseline="middle" class="t-s">and 0 &gt; −2 ✓, so O is in R</text>
+    </svg></div>
+    <figcaption>The region R (shaded) is below the solid curve and above the dashed line. Points on the curve belong to R; points on the line do not.</figcaption>
+  </figure>
+  <p><b>Describing a region</b> works backwards: for each boundary write its equation, pick the sign from the side the region is on, and use &lt; or &gt; for a dashed boundary but ≤ or ≥ for a solid one. E.g. the region above the solid curve y = x² − 1 and below the dashed line y = 3 is y ≥ x² − 1 and y &lt; 3.</p>
+
+  <div class="ms">
+    <p class="q">Solve the simultaneous equations (two linear equations)</p>
+    <ul>
+      <li><b>eliminate</b> one variable: multiply to make its coefficients equal, then <b>add or subtract</b> (or <b>substitute</b>)</li>
+      <li>solve for that variable, then <b>substitute back</b> to find the other</li>
+    </ul>
+    <p class="q">Solve the simultaneous equations (one linear, one quadratic)</p>
+    <ul>
+      <li><b>rearrange the linear equation</b> and <b>substitute</b> it <b>into the quadratic</b></li>
+      <li>collect terms into a <b>three-term quadratic</b> “= 0” and <b>solve</b> it</li>
+      <li>find the other variable from the <b>linear equation</b>; give the answers as matching <b>pairs</b></li>
+      <li class="no">Not credited: answers with no algebraic working (calculator or trial and error only), or x and y values paired up wrongly</li>
+    </ul>
+    <p class="q">Find the value(s) of k for which the line is a tangent to the curve</p>
+    <ul>
+      <li>set the equations equal and rearrange to <b>ax² + bx + c = 0</b></li>
+      <li>use <b>b² − 4ac = 0 for a tangent</b> (one repeated root)</li>
+      <li><b>solve</b> the resulting equation in k</li>
+      <li class="no">Not credited: reading off a, b, c before rearranging to “= 0”, or using b² − 4ac &gt; 0</li>
+    </ul>
+    <p class="q">Show that the line does not meet the curve</p>
+    <ul>
+      <li>substitute, rearrange to “= 0” and calculate <b>b² − 4ac</b></li>
+      <li>state <b>b² − 4ac &lt; 0</b>, so <b>no real roots</b>, so the line <b>does not meet</b> the curve</li>
+      <li class="no">Not credited: a correct value of the discriminant with no conclusion</li>
+    </ul>
+    <p class="q">Solve the linear inequality</p>
+    <ul>
+      <li>expand brackets, clear fractions by multiplying by a <b>positive</b> number, collect terms</li>
+      <li><b>reverse the inequality sign</b> when multiplying or dividing by a <b>negative</b> number</li>
+      <li class="no">Not credited: forgetting to flip the sign, e.g. −3x ≤ 12 giving x ≤ −4</li>
+    </ul>
+    <p class="q">Find the set of values of x for which (a quadratic) &gt; 0 or &lt; 0</p>
+    <ul>
+      <li>solve “= 0” to find the <b>critical values</b></li>
+      <li><b>sketch</b>, then choose the <b>outside region</b> for &gt; 0 or the <b>inside region</b> for &lt; 0 (∪ shape)</li>
+      <li>two pieces: join with <b>“or”</b> or <b>∪</b>, e.g. {x : x &lt; −2} ∪ {x : x &gt; 4}; one piece: <b>a &lt; x &lt; b</b> (or “and”, ∩)</li>
+      <li class="no">Not credited: “x &lt; −2 and x &gt; 4”, {x : x &lt; −2} ∩ {x : x &gt; 4} or “−2 &gt; x &gt; 4” for the outside region</li>
+    </ul>
+    <p class="q">Find the set of values of k for which the equation has two distinct real roots (or no real roots)</p>
+    <ul>
+      <li>use <b>b² − 4ac &gt; 0</b> for two distinct real roots, <b>b² − 4ac &lt; 0</b> for no real roots</li>
+      <li>this gives a <b>quadratic inequality in k</b>: find its <b>critical values</b> and choose the correct region</li>
+      <li class="no">Not credited: stopping at the critical values, e.g. “k = ±4”</li>
+    </ul>
+    <p class="q">Solve an inequality with x in the denominator</p>
+    <ul>
+      <li><b>multiply both sides by x²</b> (always positive, so no flip)</li>
+      <li>find the <b>critical values</b>, including <b>x = 0</b>, and choose the region</li>
+      <li>x = 0 is not allowed: use a <b>strict inequality at 0</b></li>
+      <li class="no">Not credited: multiplying both sides by x (wrong when x is negative)</li>
+    </ul>
+    <p class="q">Use the graphs to find the values of x for which f(x) &gt; g(x)</p>
+    <ul>
+      <li>find the x-coordinates of the <b>points of intersection</b></li>
+      <li>give the x-values where the graph of y = f(x) is <b>above</b> the graph of y = g(x)</li>
+      <li class="no">Not credited: giving coordinates instead of a range of x-values</li>
+    </ul>
+    <p class="q">Shade (or describe) the region R that satisfies the inequalities</p>
+    <ul>
+      <li><b>dashed line for a strict inequality</b> (&lt; or &gt;); <b>solid line</b> for ≤ or ≥</li>
+      <li>correct side of each boundary (y &gt; … is <b>above</b>), checked with a <b>test point</b></li>
+      <li>R is where <b>all</b> the inequalities are true</li>
+      <li class="no">Not credited: solid lines for &lt; or &gt;, or shading the wrong side of a boundary</li>
+    </ul>
+  </div>
+  <div class="tip">Sketch before you write any inequality answer. A five-second sketch with the critical values marked shows whether you need the inside (one piece, a &lt; x &lt; b) or the outside (two pieces, x &lt; a <u>or</u> x &gt; b, written with ∪ in set notation), and stops you writing “and” when you mean “or”.</div>
+
+  <div class="exq" data-total="34"><ol>
+    <li>
+      <p class="eq">Solve the simultaneous equations. Solutions relying entirely on calculator technology are not acceptable.</p>
+      <p class="eq pt">(a) 3x + 4y = 5 and 2x − 3y = 9 <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) x − 2y = 1 and x² + 4y² = 13 <span class="mk">[6 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) M1 A1 A1 · (b) M1 A1 dM1 A1 dM1 A1</p>
+        <div class="work">(a) × 3 and × 4: 9x + 12y = 15 and 8x − 12y = 36; add: 17x = 51 → x = 3, then y = −1<br>
+        (b) x = 1 + 2y → (1 + 2y)² + 4y² = 13 → 8y² + 4y − 12 = 0 → 2y² + y − 3 = 0<br>
+        (2y + 3)(y − 1) = 0 → y = 1 or y = −<span class="frac"><span>3</span><span>2</span></span> → x = 3 or x = −2</div>
+        <ul>
+          <li>(a) <b>eliminates</b> one variable (equal coefficients, then add or subtract), or substitutes <span class="m1">M1</span></li>
+          <li>(a) x = 3 <span class="m1">A1</span></li>
+          <li>(a) y = −1 <span class="m1">A1</span></li>
+          <li>(b) makes x (or y) the subject of the linear equation and <b>substitutes into the quadratic</b> <span class="m1">M1</span></li>
+          <li>(b) correct three-term quadratic, e.g. 2y² + y − 3 = 0 (or x² − x − 6 = 0 if y = <span class="frac"><span>x − 1</span><span>2</span></span> is used) <span class="m1">A1</span></li>
+          <li>(b) solves their 3TQ (depends on the previous M mark) <span class="m1">dM1</span></li>
+          <li>(b) y = 1 and y = −<span class="frac"><span>3</span><span>2</span></span> (or x = 3 and x = −2) <span class="m1">A1</span></li>
+          <li>(b) substitutes into the <b>linear</b> equation to find the other variable (depends on the previous M mark) <span class="m1">dM1</span></li>
+          <li>(b) <b>x = 3, y = 1</b> and <b>x = −2, y = −<span class="frac"><span>3</span><span>2</span></span></b>, correctly paired <span class="m1">A1</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Find the set of values of x for which</p>
+      <p class="eq pt">(a) 7 − 3x &gt; 2(x − 4) <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) 2x² − 7x − 4 &gt; 0 <span class="mk">[4 marks]</span></p>
+      <p class="eq pt">(c) both 7 − 3x &gt; 2(x − 4) and 2x² − 7x − 4 &gt; 0. Give your answer in set notation. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) M1 A1 · (b) M1 A1 M1 A1 · (c) B1</p>
+        <div class="work">(a) 7 − 3x &gt; 2x − 8 → 15 &gt; 5x → x &lt; 3<br>
+        (b) (2x + 1)(x − 4) = 0 → x = −½ or x = 4; outside region → x &lt; −½ or x &gt; 4<br>
+        (c) x &gt; 4 does not overlap x &lt; 3, so only x &lt; −½ is left</div>
+        <ul>
+          <li>(a) expands the bracket and collects the x terms, e.g. 15 &gt; 5x or −5x &gt; −15 <span class="m1">M1</span></li>
+          <li>(a) x &lt; 3 <span class="m1">A1</span></li>
+          <li>(b) attempts to solve 2x² − 7x − 4 = 0 to find the <b>critical values</b> <span class="m1">M1</span></li>
+          <li>(b) critical values −½ and 4 <span class="m1">A1</span></li>
+          <li>(b) chooses the <b>outside region</b> <span class="m1">M1</span></li>
+          <li>(b) x &lt; −½ <b>or</b> x &gt; 4 (accept {x : x &lt; −½} ∪ {x : x &gt; 4}) <span class="m1">A1</span></li>
+          <li>(c) <b>{x : x &lt; −½}</b> <span class="m1">B1</span></li>
+          <li class="no">Not credited for the last A1 in (b): “x &lt; −½ and x &gt; 4” or “−½ &gt; x &gt; 4”</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">The curve C has equation y = x² − 3x + 6. The line L has equation y = kx + 2, where k is a constant.</p>
+      <p class="eq pt">(a) Show that the x-coordinates of any points where L meets C satisfy x² − (k + 3)x + 4 = 0. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Given that L is a tangent to C, find the two possible values of k. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(c) Find the set of values of k for which L meets C at two distinct points. <span class="mk">[2 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) M1 A1* · (b) M1 dM1 A1 · (c) M1 A1</p>
+        <div class="work">(a) x² − 3x + 6 = kx + 2 → x² − 3x − kx + 4 = 0 → x² − (k + 3)x + 4 = 0<br>
+        (b) (k + 3)² − 4(1)(4) = 0 → k² + 6k − 7 = 0 → (k + 7)(k − 1) = 0<br>
+        (c) (k + 3)² − 16 &gt; 0 → critical values −7 and 1 → outside region</div>
+        <ul>
+          <li>(a) sets x² − 3x + 6 = kx + 2 and collects all the terms on one side <span class="m1">M1</span></li>
+          <li>(a) x² − (k + 3)x + 4 = 0 with no errors (answer given) <span class="m1">A1*</span></li>
+          <li>(b) uses <b>b² − 4ac</b> with a = 1, b = −(k + 3), c = 4 <span class="m1">M1</span></li>
+          <li>(b) sets it <b>= 0</b> and solves the quadratic in k (depends on the previous M mark) <span class="m1">dM1</span></li>
+          <li>(b) <b>k = 1</b> and <b>k = −7</b> <span class="m1">A1</span></li>
+          <li>(c) uses <b>b² − 4ac &gt; 0</b> and chooses the outside region of their critical values <span class="m1">M1</span></li>
+          <li>(c) <b>k &lt; −7 or k &gt; 1</b> (accept {k : k &lt; −7} ∪ {k : k &gt; 1}) <span class="m1">A1</span></li>
+        </ul>
+        <p class="mrule">Check: k = 1 gives (x − 2)² = 0, touching at (2, 4); k = −7 gives (x + 2)² = 0, touching at (−2, 16).</p>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Find the set of values of x for which <span class="m"><span class="frac"><span>3</span><span>x</span></span> ≥ 4</span>, x ≠ 0. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">M1 A1 M1 A1</p>
+        <div class="work">3x ≥ 4x² <span class="why">(multiply both sides by x²)</span><br>
+        4x² − 3x ≤ 0 → x(4x − 3) ≤ 0 → critical values 0 and ¾<br>
+        inside: 0 ≤ x ≤ ¾, but x ≠ 0, so 0 &lt; x ≤ ¾</div>
+        <ul>
+          <li><b>multiplies both sides by x²</b> to get 3x ≥ 4x² (or equivalent) <span class="m1">M1</span></li>
+          <li>critical values <b>0 and ¾</b> <span class="m1">A1</span></li>
+          <li>chooses the <b>inside region</b> between their critical values <span class="m1">M1</span></li>
+          <li><b>0 &lt; x ≤ ¾</b>, strict at 0 (accept {x : 0 &lt; x ≤ ¾}) <span class="m1">A1</span></li>
+          <li class="no">Not credited: multiplying by x to get 3 ≥ 4x, so x ≤ ¾ (this wrongly includes every negative x)</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">The line L has equation y = x + 3 and the curve C has equation y = 9 − x².</p>
+      <p class="eq pt">(a) Find the coordinates of the points where L meets C. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) Hence find the set of values of x for which 9 − x² &gt; x + 3. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(c) The finite region R is bounded by L and C. Points on C are included in R; points on L are not. Write down the two inequalities that define R. <span class="mk">[2 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) M1 A1 A1 · (b) M1 A1 · (c) B1 B1</p>
+        <div class="work">(a) 9 − x² = x + 3 → x² + x − 6 = 0 → (x + 3)(x − 2) = 0 → x = −3 or x = 2<br>
+        (b) C is above L between the two intersections<br>
+        (c) R is above L (dashed, not included) and below C (solid, included)</div>
+        <ul>
+          <li>(a) sets 9 − x² = x + 3 and solves the 3TQ x² + x − 6 = 0 <span class="m1">M1</span></li>
+          <li>(a) x = −3 and x = 2 <span class="m1">A1</span></li>
+          <li>(a) <b>(−3, 0)</b> and <b>(2, 5)</b> <span class="m1">A1</span></li>
+          <li>(b) chooses the <b>inside region</b> between their x-values <span class="m1">M1</span></li>
+          <li>(b) <b>−3 &lt; x &lt; 2</b> (accept {x : −3 &lt; x &lt; 2} or {x : x &gt; −3} ∩ {x : x &lt; 2}) <span class="m1">A1</span></li>
+          <li>(c) <b>y &gt; x + 3</b> (strict, because L is not included) <span class="m1">B1</span></li>
+          <li>(c) <b>y ≤ 9 − x²</b> (C is included) <span class="m1">B1</span></li>
+        </ul>
+      </details>
+    </li>
+  </ol></div>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+
+</div></main>
+</body>
+</html>
