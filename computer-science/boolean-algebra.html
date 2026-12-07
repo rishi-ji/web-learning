@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.4.3 Boolean algebra · OCR A Level CS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · OCR A Level Computer Science (H446) · Paper 1</p>
+<div class="paper" data-paper="1">
+<section class="topic" id="t1-4-3" data-code="1.4.3">
+  <div class="thead"><span class="code">1.4.3</span><h3>Boolean algebra</h3></div>
+  <p class="gist">Write problems as Boolean expressions, simplify them with Boolean rules and Karnaugh maps, draw logic gate diagrams and truth tables, and know the half adder, full adder and D-type flip-flop.</p>
+  <div class="pre"><ul>
+    <li><span class="gcse">GCSE</span> Logic gates: AND, OR and NOT gates, and truth tables that list every combination of inputs with the output for each. Gates can be joined so that one gate's output is another gate's input.</li>
+    <li><b>1.4.1 Data types</b>: binary addition: 0 + 1 = 1, 1 + 1 = 0 carry 1, 1 + 1 + 1 = 1 carry 1, and the carry moves into the next column to the left. Adders do exactly this.</li>
+  </ul></div>
+
+  <h4>Gates and notation <span class="sp">1.4.3(a)(d)</span></h4>
+  <div class="tw"><table>
+    <tr><th>Gate</th><th>OCR symbol</th><th>Output is 1 when…</th><th>Truth table (A B → Q)</th></tr>
+    <tr><td>AND (conjunction)</td><td class="m">A ∧ B</td><td>both inputs are 1</td><td class="m">00→0 01→0 10→0 11→1</td></tr>
+    <tr><td>OR (disjunction)</td><td class="m">A ∨ B</td><td>at least one input is 1</td><td class="m">00→0 01→1 10→1 11→1</td></tr>
+    <tr><td>NOT (negation)</td><td class="m">¬A</td><td>the input is 0</td><td class="m">0→1 1→0</td></tr>
+    <tr><td>XOR (exclusive or)</td><td class="m">A ⊻ B</td><td>exactly one input is 1</td><td class="m">00→0 01→1 10→1 11→0</td></tr>
+  </table></div>
+  <p><b>≡</b> means "is equivalent to". <mark>A truth table with <i>n</i> inputs has <b>2<sup>n</sup> rows</b></mark>; count in binary down the input columns. Tables may use 1/0 or T/F. XOR can also be written as (A ∧ ¬B) ∨ (¬A ∧ B): one or the other, but <u>not</u> both.</p>
+  <p><b>Other notation OCR accepts in your answers:</b> AND or A.B (for ∧); OR or A + B (for ∨); NOT A, ~A or a bar over A (for ¬); XOR or A ⊕ B (for ⊻); ↔ (for ≡). Questions use ∧ ∨ ¬ ⊻ ≡. Work out brackets first, then NOT, then AND, then OR; add brackets to make it clear.</p>
+  <p><b>Gate diagram shapes:</b> AND is D-shaped (flat back, round front); OR is a curved shield shape with a pointed front; NOT is a triangle with a small circle on its output; XOR is an OR shape with an extra curved line across its back.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 140" role="img" aria-label="Logic gate symbols: AND is D-shaped; OR is a curved shield with a pointed front; NOT is a triangle with a circle; XOR is an OR with an extra curved line at the back">
+      <path d="M40,30 H62 A18,18 0 0 1 62,66 H40 Z"/>
+      <text x="12" y="39" text-anchor="middle" dominant-baseline="middle" class="t-b">A</text>
+      <text x="12" y="57" text-anchor="middle" dominant-baseline="middle" class="t-b">B</text>
+      <line x1="20" y1="39" x2="40" y2="39" class="ln"/>
+      <line x1="20" y1="57" x2="40" y2="57" class="ln"/>
+      <line x1="80" y1="48" x2="102" y2="48" class="ln"/>
+      <text x="110" y="48" text-anchor="middle" dominant-baseline="middle" class="t-b">Q</text>
+      <text x="60" y="92" text-anchor="middle" dominant-baseline="middle" class="t-b">AND</text>
+      <text x="60" y="110" text-anchor="middle" dominant-baseline="middle">A ∧ B</text>
+      <text x="60" y="128" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1 if both are 1</text>
+      <path d="M158,30 Q184.4,30 202,48 Q184.4,66 158,66 Q170,48 158,30 Z"/>
+      <text x="132" y="39" text-anchor="middle" dominant-baseline="middle" class="t-b">A</text>
+      <text x="132" y="57" text-anchor="middle" dominant-baseline="middle" class="t-b">B</text>
+      <line x1="140" y1="39" x2="162.5" y2="39" class="ln"/>
+      <line x1="140" y1="57" x2="162.5" y2="57" class="ln"/>
+      <line x1="202" y1="48" x2="222" y2="48" class="ln"/>
+      <text x="230" y="48" text-anchor="middle" dominant-baseline="middle" class="t-b">Q</text>
+      <text x="180" y="92" text-anchor="middle" dominant-baseline="middle" class="t-b">OR</text>
+      <text x="180" y="110" text-anchor="middle" dominant-baseline="middle">A ∨ B</text>
+      <text x="180" y="128" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1 if either is 1</text>
+      <path d="M280,34 L308,48 L280,62 Z"/>
+      <circle cx="312" cy="48" r="4"/>
+      <text x="252" y="48" text-anchor="middle" dominant-baseline="middle" class="t-b">A</text>
+      <line x1="260" y1="48" x2="280" y2="48" class="ln"/>
+      <line x1="316" y1="48" x2="342" y2="48" class="ln"/>
+      <text x="350" y="48" text-anchor="middle" dominant-baseline="middle" class="t-b">Q</text>
+      <text x="300" y="92" text-anchor="middle" dominant-baseline="middle" class="t-b">NOT</text>
+      <text x="300" y="110" text-anchor="middle" dominant-baseline="middle">¬A</text>
+      <text x="300" y="128" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">flips the input</text>
+      <path d="M404,30 Q430.4,30 448,48 Q430.4,66 404,66 Q416,48 404,30 Z"/>
+      <path d="M398,30 Q410,48 398,66"/>
+      <text x="372" y="39" text-anchor="middle" dominant-baseline="middle" class="t-b">A</text>
+      <text x="372" y="57" text-anchor="middle" dominant-baseline="middle" class="t-b">B</text>
+      <line x1="380" y1="39" x2="402.5" y2="39" class="ln"/>
+      <line x1="380" y1="57" x2="402.5" y2="57" class="ln"/>
+      <line x1="448" y1="48" x2="462" y2="48" class="ln"/>
+      <text x="470" y="48" text-anchor="middle" dominant-baseline="middle" class="t-b">Q</text>
+      <text x="420" y="92" text-anchor="middle" dominant-baseline="middle" class="t-b">XOR</text>
+      <text x="420" y="110" text-anchor="middle" dominant-baseline="middle">A ⊻ B</text>
+      <text x="420" y="128" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1 if inputs differ</text>
+    </svg></div>
+    <figcaption>The four gates OCR uses. Look for: the flat back of AND, the curved back and point of OR, the circle on NOT, and the second curved line on XOR.</figcaption>
+  </figure>
+  <div class="extra"><b>NAND</b> (NOT AND) and <b>NOR</b> (NOT OR) are an AND or OR gate with a small circle (a NOT) on the output. Any circuit can be built from NAND gates alone, or from NOR gates alone.
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 140" role="img" aria-label="NAND is an AND gate with a circle on the output; NOR is an OR gate with a circle on the output">
+      <path d="M120,30 H142 A18,18 0 0 1 142,66 H120 Z"/>
+      <circle cx="164" cy="48" r="4"/>
+      <text x="92" y="39" text-anchor="middle" dominant-baseline="middle" class="t-b">A</text>
+      <text x="92" y="57" text-anchor="middle" dominant-baseline="middle" class="t-b">B</text>
+      <line x1="100" y1="39" x2="120" y2="39" class="ln"/>
+      <line x1="100" y1="57" x2="120" y2="57" class="ln"/>
+      <line x1="168" y1="48" x2="190" y2="48" class="ln"/>
+      <text x="198" y="48" text-anchor="middle" dominant-baseline="middle" class="t-b">Q</text>
+      <text x="144" y="92" text-anchor="middle" dominant-baseline="middle" class="t-b">NAND</text>
+      <text x="144" y="110" text-anchor="middle" dominant-baseline="middle">¬(A ∧ B)</text>
+      <text x="144" y="128" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">0 only if both are 1</text>
+      <path d="M308,30 Q334.4,30 352,48 Q334.4,66 308,66 Q320,48 308,30 Z"/>
+      <circle cx="356" cy="48" r="4"/>
+      <text x="282" y="39" text-anchor="middle" dominant-baseline="middle" class="t-b">A</text>
+      <text x="282" y="57" text-anchor="middle" dominant-baseline="middle" class="t-b">B</text>
+      <line x1="290" y1="39" x2="312.5" y2="39" class="ln"/>
+      <line x1="290" y1="57" x2="312.5" y2="57" class="ln"/>
+      <line x1="360" y1="48" x2="380" y2="48" class="ln"/>
+      <text x="388" y="48" text-anchor="middle" dominant-baseline="middle" class="t-b">Q</text>
+      <text x="334" y="92" text-anchor="middle" dominant-baseline="middle" class="t-b">NOR</text>
+      <text x="334" y="110" text-anchor="middle" dominant-baseline="middle">¬(A ∨ B)</text>
+      <text x="334" y="128" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1 only if both are 0</text>
+    </svg></div>
+    <figcaption>NAND and NOR: the small circle means NOT, so each is the gate followed by a NOT.</figcaption>
+  </figure>
+  </div>
+  <p><b>Defining a problem:</b> "The alarm (Q) sounds if the door is open (A) and the alarm is set (B), or if the panic button (C) is pressed" → <b>Q ≡ (A ∧ B) ∨ C</b>. Brackets matter.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 152" role="img" aria-label="Logic circuit: A and B go into an AND gate; its output and C go into an OR gate whose output is Q, so Q = (A AND B) OR C">
+      <path d="M180,32 H202 A18,18 0 0 1 202,68 H180 Z"/>
+      <path d="M320,72 Q346.4,72 364,90 Q346.4,108 320,108 Q332,90 320,72 Z"/>
+      <text x="20" y="41" dominant-baseline="middle" class="t-s">A  door open</text>
+      <line x1="106" y1="41" x2="180" y2="41" class="ln"/>
+      <text x="20" y="59" dominant-baseline="middle" class="t-s">B  alarm set</text>
+      <line x1="106" y1="59" x2="180" y2="59" class="ln"/>
+      <text x="20" y="99" dominant-baseline="middle" class="t-s">C  panic button</text>
+      <line x1="114" y1="99" x2="324.5" y2="99" class="ln"/>
+      <polyline points="220,50 280,50 280,81 324.5,81" class="ln"/>
+      <text x="250" y="40" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">A ∧ B</text>
+      <line x1="364" y1="90" x2="420" y2="90" class="ln"/>
+      <text x="428" y="90" dominant-baseline="middle" class="t-b">Q</text>
+      <text x="428" y="106" dominant-baseline="middle" class="t-s t-m">alarm</text>
+      <text x="240" y="140" text-anchor="middle" dominant-baseline="middle" class="t-b">Q ≡ (A ∧ B) ∨ C</text>
+    </svg></div>
+    <figcaption>The alarm problem as a circuit: write each gate’s output on its wire (A ∧ B), then combine at the next gate.</figcaption>
+  </figure>
+  <p><b>Circuit → expression:</b> work from the inputs to the output, writing each gate's output on its wire, as above. <b>Expression → circuit:</b> draw one gate per operator, starting with the innermost brackets.</p>
+  <p><b>Truth table → expression:</b> for each row where the output is 1, AND the inputs together (with ¬ on any input that is 0 in that row), then OR these terms and simplify. E.g. Q is 1 only when A = 0, B = 1 and when A = 1, B = 0 → Q ≡ (¬A ∧ B) ∨ (A ∧ ¬B), which is A ⊻ B.</p>
+
+  <h4>Boolean rules <span class="sp">1.4.3(c)</span></h4>
+  <div class="tw"><table>
+    <tr><th>Rule</th><th>Statement</th></tr>
+    <tr><td>De Morgan's laws</td><td class="m"><mark>¬(A ∧ B) ≡ ¬A ∨ ¬B</mark> &nbsp;&nbsp; <mark>¬(A ∨ B) ≡ ¬A ∧ ¬B</mark></td></tr>
+    <tr><td>Distribution</td><td class="m">A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) &nbsp;&nbsp; A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)</td></tr>
+    <tr><td>Association</td><td class="m">(A ∧ B) ∧ C ≡ A ∧ (B ∧ C) &nbsp;&nbsp; (A ∨ B) ∨ C ≡ A ∨ (B ∨ C)</td></tr>
+    <tr><td>Commutation</td><td class="m">A ∧ B ≡ B ∧ A &nbsp;&nbsp; A ∨ B ≡ B ∨ A</td></tr>
+    <tr><td>Double negation</td><td class="m">¬¬A ≡ A</td></tr>
+    <tr><td>Absorption (not named in the spec, but useful)</td><td class="m">A ∨ (A ∧ B) ≡ A &nbsp;&nbsp; A ∧ (A ∨ B) ≡ A</td></tr>
+    <tr><td>Useful identities</td><td class="m">A ∧ 1 ≡ A, A ∧ 0 ≡ 0, A ∨ 1 ≡ 1, A ∨ 0 ≡ A, A ∧ A ≡ A, A ∨ A ≡ A, A ∧ ¬A ≡ 0, A ∨ ¬A ≡ 1</td></tr>
+  </table></div>
+  <div class="hook">De Morgan's: <b>"break the bar, change the sign"</b>: split the NOT over each term and swap ∧ and ∨. Association and commutation only work when the operators are all the same.</div>
+  <p><b>Worked example:</b> simplify ¬(A ∧ B) ∧ (¬A ∨ B)</p>
+<pre class="code">¬(A ∧ B) ∧ (¬A ∨ B)
+≡ (¬A ∨ ¬B) ∧ (¬A ∨ B)     De Morgan's (keep the brackets!)
+≡ ¬A ∨ (¬B ∧ B)            distribution (¬A is common)
+≡ ¬A ∨ 0                   ¬B ∧ B ≡ 0
+≡ ¬A</pre>
+  <p><b>Worked example 2:</b> simplify ¬(¬A ∨ ¬B) ∨ (A ∧ ¬B)</p>
+<pre class="code">¬(¬A ∨ ¬B) ∨ (A ∧ ¬B)
+≡ (¬¬A ∧ ¬¬B) ∨ (A ∧ ¬B)   De Morgan's
+≡ (A ∧ B) ∨ (A ∧ ¬B)       double negation
+≡ A ∧ (B ∨ ¬B)             distribution (A is common)
+≡ A ∧ 1                    B ∨ ¬B ≡ 1
+≡ A</pre>
+  <p>To check a simplification, draw a truth table for both expressions: they are equivalent only if the outputs match in <u>every</u> row.</p>
+
+  <h4>Karnaugh maps <span class="sp">1.4.3(b)</span></h4>
+  <p>A grid version of a truth table that makes simplifying easy. Label rows and columns in <mark><b>Gray code order: 00, 01, 11, 10</b></mark>, so neighbouring cells differ by <u>only one</u> bit.</p>
+  <ol>
+    <li>Put a 1 in every cell where the output is 1.</li>
+    <li>Group the 1s in <b>rectangles of 1, 2, 4 or 8</b> cells (never 3, 5, 6). Only 1s, never 0s.</li>
+    <li>Make each group <b>as big as possible</b>, and use <b>as few groups as possible</b>.</li>
+    <li>Groups may <b>overlap</b>, and may <b>wrap around</b> the edges (the left and right columns are neighbours, as are top and bottom).</li>
+    <li>For each group, keep only the variables that <b>stay the same</b> across the whole group (1 → A, 0 → ¬A). Join the groups with ∨.</li>
+  </ol>
+  <p><b>Filling the map from an expression:</b> put a 1 in every cell where the expression is true, e.g. for A ∧ ¬C, every cell where A = 1 and C = 0. A <b>2-input</b> map is a 2 × 2 grid (A down the side, B across); 3 inputs give 2 × 4; 4 inputs give 4 × 4.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 186" role="img" aria-label="Three-input K-map for the carry: a vertical pair in column 11 gives A and B; a pair in row 1 columns 01 and 11 gives B and Cin; a pair in row 1 columns 11 and 10 gives A and Cin">
+      <text x="148" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-b">00</text>
+      <text x="204" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-b">01</text>
+      <text x="260" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-b">11</text>
+      <text x="316" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-b">10</text>
+      <text x="108" y="74" text-anchor="end" dominant-baseline="middle" class="t-s t-mono t-b">0</text>
+      <text x="108" y="122" text-anchor="end" dominant-baseline="middle" class="t-s t-mono t-b">1</text>
+      <rect x="120" y="50" width="56" height="48" rx="0" class="box"/>
+      <text x="148" y="74" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="176" y="50" width="56" height="48" rx="0" class="box"/>
+      <text x="204" y="74" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="232" y="50" width="56" height="48" rx="0" class="box"/>
+      <text x="260" y="74" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <rect x="288" y="50" width="56" height="48" rx="0" class="box"/>
+      <text x="316" y="74" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="120" y="98" width="56" height="48" rx="0" class="box"/>
+      <text x="148" y="122" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="176" y="98" width="56" height="48" rx="0" class="box"/>
+      <text x="204" y="122" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <rect x="232" y="98" width="56" height="48" rx="0" class="box"/>
+      <text x="260" y="122" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <rect x="288" y="98" width="56" height="48" rx="0" class="box"/>
+      <text x="316" y="122" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <text x="232" y="20" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">A B</text>
+      <text x="80" y="98" text-anchor="end" dominant-baseline="middle" class="t-s t-a">Cin</text>
+      <rect x="235" y="51" width="50" height="92" rx="14" class="ln-a"/>
+      <rect x="182" y="100" width="94" height="36" rx="12" class="ln-w"/>
+      <rect x="244" y="107" width="94" height="24" rx="10" class="ln-d"/>
+      <line x1="362" y1="66" x2="384" y2="66" class="ln-a"/>
+      <text x="392" y="66" dominant-baseline="middle" class="t-s">A ∧ B</text>
+      <line x1="362" y1="92" x2="384" y2="92" class="ln-w"/>
+      <text x="392" y="92" dominant-baseline="middle" class="t-s">B ∧ Cin</text>
+      <line x1="362" y1="118" x2="384" y2="118" class="ln-d"/>
+      <text x="392" y="118" dominant-baseline="middle" class="t-s">A ∧ Cin</text>
+      <text x="232" y="172" text-anchor="middle" dominant-baseline="middle" class="t-b">Q ≡ (A ∧ B) ∨ (B ∧ Cin) ∨ (A ∧ Cin)</text>
+    </svg></div>
+    <figcaption>Three overlapping pairs. Each pair keeps only the inputs that stay the same inside it, and the terms are joined with ∨.</figcaption>
+  </figure>
+  <p>Three overlapping pairs: column 11 → A ∧ B; row 1, columns 01–11 → B ∧ Cin; row 1, columns 11–10 → A ∧ Cin. So <b>Q ≡ (A ∧ B) ∨ (B ∧ Cin) ∨ (A ∧ Cin)</b>: this is the carry out of a full adder.</p>
+  <p><b>Four inputs:</b> rows AB and columns CD both use Gray code. The four corner cells are all neighbours, because the map wraps round both ways.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 232" role="img" aria-label="Four-input K-map: the four corner cells form one group that wraps round both edges, giving not B and not D; a pair in row 11 columns 01 and 11 gives A and B and D">
+      <text x="134" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-b">00</text>
+      <text x="182" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-b">01</text>
+      <text x="230" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-b">11</text>
+      <text x="278" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-b">10</text>
+      <text x="98" y="68" text-anchor="end" dominant-baseline="middle" class="t-s t-mono t-b">00</text>
+      <text x="98" y="104" text-anchor="end" dominant-baseline="middle" class="t-s t-mono t-b">01</text>
+      <text x="98" y="140" text-anchor="end" dominant-baseline="middle" class="t-s t-mono t-b">11</text>
+      <text x="98" y="176" text-anchor="end" dominant-baseline="middle" class="t-s t-mono t-b">10</text>
+      <rect x="110" y="50" width="48" height="36" rx="0" class="box"/>
+      <text x="134" y="68" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <rect x="158" y="50" width="48" height="36" rx="0" class="box"/>
+      <text x="182" y="68" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="206" y="50" width="48" height="36" rx="0" class="box"/>
+      <text x="230" y="68" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="254" y="50" width="48" height="36" rx="0" class="box"/>
+      <text x="278" y="68" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <rect x="110" y="86" width="48" height="36" rx="0" class="box"/>
+      <text x="134" y="104" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="158" y="86" width="48" height="36" rx="0" class="box"/>
+      <text x="182" y="104" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="206" y="86" width="48" height="36" rx="0" class="box"/>
+      <text x="230" y="104" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="254" y="86" width="48" height="36" rx="0" class="box"/>
+      <text x="278" y="104" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="110" y="122" width="48" height="36" rx="0" class="box"/>
+      <text x="134" y="140" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="158" y="122" width="48" height="36" rx="0" class="box"/>
+      <text x="182" y="140" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <rect x="206" y="122" width="48" height="36" rx="0" class="box"/>
+      <text x="230" y="140" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <rect x="254" y="122" width="48" height="36" rx="0" class="box"/>
+      <text x="278" y="140" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="110" y="158" width="48" height="36" rx="0" class="box"/>
+      <text x="134" y="176" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <rect x="158" y="158" width="48" height="36" rx="0" class="box"/>
+      <text x="182" y="176" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="206" y="158" width="48" height="36" rx="0" class="box"/>
+      <text x="230" y="176" text-anchor="middle" dominant-baseline="middle" class="t-m t-mono">0</text>
+      <rect x="254" y="158" width="48" height="36" rx="0" class="box"/>
+      <text x="278" y="176" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">1</text>
+      <text x="206" y="20" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">C D</text>
+      <text x="66" y="122" text-anchor="end" dominant-baseline="middle" class="t-s t-a">A B</text>
+      <path d="M104,81 H147 Q153,81 153,75 V44" class="ln-a"/>
+      <path d="M308,81 H265 Q259,81 259,75 V44" class="ln-a"/>
+      <path d="M104,163 H147 Q153,163 153,169 V200" class="ln-a"/>
+      <path d="M308,163 H265 Q259,163 259,169 V200" class="ln-a"/>
+      <rect x="163" y="126" width="86" height="28" rx="12" class="ln-w"/>
+      <line x1="326" y1="84" x2="348" y2="84" class="ln-a"/>
+      <text x="354" y="84" dominant-baseline="middle" class="t-s">¬B ∧ ¬D</text>
+      <text x="354" y="100" dominant-baseline="middle" class="t-s t-m">(the 4 corners)</text>
+      <line x1="326" y1="140" x2="348" y2="140" class="ln-w"/>
+      <text x="354" y="140" dominant-baseline="middle" class="t-s">A ∧ B ∧ D</text>
+      <text x="206" y="218" text-anchor="middle" dominant-baseline="middle" class="t-b">Q ≡ (¬B ∧ ¬D) ∨ (A ∧ B ∧ D)</text>
+    </svg></div>
+    <figcaption>Wrap-around: the four corner 1s are one group of 4, because the map wraps round left–right and top–bottom.</figcaption>
+  </figure>
+  <p>The four corners: B = 0 and D = 0 in all of them → ¬B ∧ ¬D. The pair in row 11, columns 01–11: A = 1, B = 1, D = 1 → A ∧ B ∧ D. So <b>Q ≡ (¬B ∧ ¬D) ∨ (A ∧ B ∧ D)</b>.</p>
+
+  <h4>Half adder, full adder and D-type flip-flop <span class="sp">1.4.3(e)</span></h4>
+  <p><b>Half adder:</b> adds two bits. <mark><b>S ≡ A ⊻ B</b> (an XOR gate), <b>C ≡ A ∧ B</b> (an AND gate)</mark>. It has no carry in, so on its own it can only add the rightmost (least significant) pair of bits.</p>
+  <div class="tw"><table>
+    <tr><th class="m">A</th><th class="m">B</th><th class="m">S</th><th class="m">C</th></tr>
+    <tr><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td></tr>
+    <tr><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td></tr>
+    <tr><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">0</td></tr>
+    <tr><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">1</td></tr>
+  </table></div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 160" role="img" aria-label="Half adder: inputs A and B each go to an XOR gate giving the sum S and an AND gate giving the carry C">
+      <path d="M220,30 Q246.4,30 264,48 Q246.4,66 220,66 Q232,48 220,30 Z"/>
+      <path d="M214,30 Q226,48 214,66"/>
+      <path d="M220,100 H242 A18,18 0 0 1 242,136 H220 Z"/>
+      <text x="30" y="39" text-anchor="middle" dominant-baseline="middle" class="t-b">A</text>
+      <text x="30" y="57" text-anchor="middle" dominant-baseline="middle" class="t-b">B</text>
+      <line x1="42" y1="39" x2="218.5" y2="39" class="ln"/>
+      <line x1="42" y1="57" x2="218.5" y2="57" class="ln"/>
+      <polyline points="110,39 110,109 220,109" class="ln"/>
+      <polyline points="150,57 150,127 220,127" class="ln"/>
+      <circle cx="110" cy="39" r="3.2" class="dot"/>
+      <circle cx="150" cy="57" r="3.2" class="dot"/>
+      <line x1="264" y1="48" x2="360" y2="48" class="ln"/>
+      <line x1="260" y1="118" x2="360" y2="118" class="ln"/>
+      <text x="368" y="48" dominant-baseline="middle" class="t-b">S (sum)</text>
+      <text x="368" y="118" dominant-baseline="middle" class="t-b">C (carry)</text>
+      <text x="314" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">A ⊻ B</text>
+      <text x="314" y="108" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">A ∧ B</text>
+      <text x="240" y="78" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">XOR</text>
+      <text x="238" y="148" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">AND</text>
+    </svg></div>
+    <figcaption>Half adder: both inputs go to both gates. XOR gives the sum bit, AND gives the carry bit (a dot marks where a wire splits).</figcaption>
+  </figure>
+  <p><b>Full adder:</b> adds two bits <b>plus a carry in</b>. Built from <b>two half adders and an OR gate</b>. <b>S ≡ A ⊻ B ⊻ Cin</b>, <b>Cout ≡ (A ∧ B) ∨ (Cin ∧ (A ⊻ B))</b>.</p>
+  <div class="tw"><table>
+    <tr><th class="m">A</th><th class="m">B</th><th class="m">Cin</th><th class="m">S</th><th class="m">Cout</th></tr>
+    <tr><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td></tr>
+    <tr><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td></tr>
+    <tr><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">0</td></tr>
+    <tr><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">1</td></tr>
+    <tr><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">0</td></tr>
+    <tr><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">1</td></tr>
+    <tr><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">1</td></tr>
+    <tr><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">1</td></tr>
+  </table></div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 244" role="img" aria-label="Full adder: A and B go into half adder 1 (XOR and AND); its XOR output and Cin go into half adder 2 (XOR gives S); the two AND outputs go into an OR gate giving Cout">
+      <path d="M130,20 Q156.4,20 174,38 Q156.4,56 130,56 Q142,38 130,20 Z"/>
+      <path d="M124,20 Q136,38 124,56"/>
+      <path d="M130,170 H152 A18,18 0 0 1 152,206 H130 Z"/>
+      <path d="M270,60 Q296.4,60 314,78 Q296.4,96 270,96 Q282,78 270,60 Z"/>
+      <path d="M264,60 Q276,78 264,96"/>
+      <path d="M270,110 H292 A18,18 0 0 1 292,146 H270 Z"/>
+      <path d="M362,140 Q388.4,140 406,158 Q388.4,176 362,176 Q374,158 362,140 Z"/>
+      <text x="22" y="29" text-anchor="middle" dominant-baseline="middle" class="t-b">A</text>
+      <text x="22" y="47" text-anchor="middle" dominant-baseline="middle" class="t-b">B</text>
+      <text x="22" y="87" text-anchor="middle" dominant-baseline="middle" class="t-b">Cin</text>
+      <line x1="36" y1="29" x2="128.5" y2="29" class="ln"/>
+      <line x1="36" y1="47" x2="128.5" y2="47" class="ln"/>
+      <line x1="40" y1="87" x2="268.5" y2="87" class="ln"/>
+      <polyline points="70,29 70,179 130,179" class="ln"/>
+      <polyline points="90,47 90,197 130,197" class="ln"/>
+      <circle cx="70" cy="29" r="3.2" class="dot"/>
+      <circle cx="90" cy="47" r="3.2" class="dot"/>
+      <polyline points="200,87 200,137 270,137" class="ln"/>
+      <circle cx="200" cy="87" r="3.2" class="dot"/>
+      <polyline points="174,38 222,38 222,119 270,119" class="ln"/>
+      <line x1="222" y1="69" x2="268.5" y2="69" class="ln"/>
+      <circle cx="222" cy="69" r="3.2" class="dot"/>
+      <text x="228" y="29" dominant-baseline="middle" class="t-s t-a">A ⊻ B</text>
+      <line x1="314" y1="78" x2="440" y2="78" class="ln"/>
+      <text x="448" y="78" dominant-baseline="middle" class="t-b">S</text>
+      <polyline points="310,128 332,128 332,149 366.5,149" class="ln"/>
+      <polyline points="170,188 346,188 346,167 366.5,167" class="ln"/>
+      <line x1="406" y1="158" x2="430" y2="158" class="ln"/>
+      <text x="436" y="158" dominant-baseline="middle" class="t-b">Cout</text>
+      <text x="384" y="188" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">OR</text>
+      <rect x="112" y="10" width="70" height="210" rx="8" class="ln-d"/>
+      <text x="147" y="232" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">half adder 1</text>
+      <rect x="252" y="52" width="74" height="102" rx="8" class="ln-d"/>
+      <text x="289" y="166" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">half adder 2</text>
+    </svg></div>
+    <figcaption>Full adder = two half adders + an OR gate. The first adds A and B; the second adds Cin to that sum; either half adder’s carry makes Cout.</figcaption>
+  </figure>
+  <p>To add two 4-bit numbers, chain <b>four full adders</b>: the <b>carry out of each feeds the carry in of the next</b>; the first carry in is 0. The last carry out is the 5th bit (overflow).</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 -1 480 175" role="img" aria-label="Four full adders in a chain adding 0111 and 0011: carries of 1, 1, 1 ripple from bit 0 to bit 3; first carry in is 0; result 01010">
+      <text x="93" y="12" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">bit 3</text>
+      <text x="79" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono" font-size="11">A=0</text>
+      <text x="107" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono" font-size="11">B=0</text>
+      <line x1="79" y1="38" x2="79" y2="53" class="ln"/>
+<polygon class="ah" points="79,57 76.5,52 81.5,52"/>
+      <line x1="107" y1="38" x2="107" y2="53" class="ln"/>
+<polygon class="ah" points="107,57 104.5,52 109.5,52"/>
+      <rect x="60" y="58" width="66" height="46" rx="6" class="box-a"/>
+      <text x="93" y="81" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">full adder</text>
+      <line x1="93" y1="104" x2="93" y2="118" class="ln"/>
+<polygon class="ah" points="93,122 90.5,117 95.5,117"/>
+      <text x="93" y="134" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-g">S=1</text>
+      <text x="201" y="12" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">bit 2</text>
+      <text x="187" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono" font-size="11">A=1</text>
+      <text x="215" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono" font-size="11">B=0</text>
+      <line x1="187" y1="38" x2="187" y2="53" class="ln"/>
+<polygon class="ah" points="187,57 184.5,52 189.5,52"/>
+      <line x1="215" y1="38" x2="215" y2="53" class="ln"/>
+<polygon class="ah" points="215,57 212.5,52 217.5,52"/>
+      <rect x="168" y="58" width="66" height="46" rx="6" class="box-a"/>
+      <text x="201" y="81" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">full adder</text>
+      <line x1="201" y1="104" x2="201" y2="118" class="ln"/>
+<polygon class="ah" points="201,122 198.5,117 203.5,117"/>
+      <text x="201" y="134" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-g">S=0</text>
+      <text x="309" y="12" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">bit 1</text>
+      <text x="295" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono" font-size="11">A=1</text>
+      <text x="323" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono" font-size="11">B=1</text>
+      <line x1="295" y1="38" x2="295" y2="53" class="ln"/>
+<polygon class="ah" points="295,57 292.5,52 297.5,52"/>
+      <line x1="323" y1="38" x2="323" y2="53" class="ln"/>
+<polygon class="ah" points="323,57 320.5,52 325.5,52"/>
+      <rect x="276" y="58" width="66" height="46" rx="6" class="box-a"/>
+      <text x="309" y="81" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">full adder</text>
+      <line x1="309" y1="104" x2="309" y2="118" class="ln"/>
+<polygon class="ah" points="309,122 306.5,117 311.5,117"/>
+      <text x="309" y="134" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-g">S=1</text>
+      <text x="417" y="12" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">bit 0</text>
+      <text x="403" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono" font-size="11">A=1</text>
+      <text x="431" y="30" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono" font-size="11">B=1</text>
+      <line x1="403" y1="38" x2="403" y2="53" class="ln"/>
+<polygon class="ah" points="403,57 400.5,52 405.5,52"/>
+      <line x1="431" y1="38" x2="431" y2="53" class="ln"/>
+<polygon class="ah" points="431,57 428.5,52 433.5,52"/>
+      <rect x="384" y="58" width="66" height="46" rx="6" class="box-a"/>
+      <text x="417" y="81" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">full adder</text>
+      <line x1="417" y1="104" x2="417" y2="118" class="ln"/>
+<polygon class="ah" points="417,122 414.5,117 419.5,117"/>
+      <text x="417" y="134" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono t-g">S=0</text>
+      <line x1="168" y1="81" x2="132" y2="81" class="ln-a"/>
+<polygon class="ah-a" points="127,81 133,78 133,84"/>
+      <text x="147" y="71" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <line x1="276" y1="81" x2="240" y2="81" class="ln-a"/>
+<polygon class="ah-a" points="235,81 241,78 241,84"/>
+      <text x="255" y="71" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <line x1="384" y1="81" x2="348" y2="81" class="ln-a"/>
+<polygon class="ah-a" points="343,81 349,78 349,84"/>
+      <text x="363" y="71" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <line x1="474" y1="81" x2="456" y2="81" class="ln-a"/>
+<polygon class="ah-a" points="451,81 457,78 457,84"/>
+      <text x="462" y="71" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">0</text>
+      <line x1="60" y1="81" x2="23" y2="81" class="ln-a"/>
+<polygon class="ah-a" points="18,81 24,78 24,84"/>
+      <text x="38" y="71" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">0</text>
+      <text x="36" y="95" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">Cout</text>
+      <text x="240" y="162" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">0111 + 0011 = 01010   (7 + 3 = 10)</text>
+    </svg></div>
+    <figcaption>Adding 4-bit numbers: each full adder’s carry out feeds the next adder’s carry in (right to left). The first carry in is 0; the last carry out is the 5th bit.</figcaption>
+  </figure>
+  <p><b>D-type flip-flop:</b> stores <b>one bit</b>. Inputs: <b>D</b> (data) and a <b>clock</b>. It is <b>positive edge-triggered</b>: <mark>only at the <b><u>rising</u> edge</b> of the clock does output <b>Q</b> take the value of D</mark>. At all other times Q <b>holds</b> its value, whatever D does: if D goes 0 → 1 → 0 between two rising edges, Q doesn't change at all. Q̄ is always the opposite of Q. Used to build <b>registers, memory and counters</b>: an 8-bit register is 8 D-type flip-flops sharing one clock.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 284" role="img" aria-label="D-type flip-flop symbol with inputs D and clock and outputs Q and not Q, and a timing diagram where Q only changes to match D at rising clock edges; a short D pulse between edges is ignored">
+      <rect x="160" y="14" width="80" height="64" rx="4" class="box-a"/>
+      <line x1="116" y1="30" x2="160" y2="30" class="ln"/>
+      <text x="108" y="30" text-anchor="end" dominant-baseline="middle" class="t-b">D</text>
+      <line x1="116" y1="62" x2="160" y2="62" class="ln"/>
+      <text x="108" y="62" text-anchor="end" dominant-baseline="middle" class="t-s">clock</text>
+      <polyline points="160,54 171,62 160,70" class="ln"/>
+      <text x="168" y="30" dominant-baseline="middle" class="t-s">D</text>
+      <text x="232" y="30" text-anchor="end" dominant-baseline="middle" class="t-s">Q</text>
+      <text x="232" y="62" text-anchor="end" dominant-baseline="middle" class="t-s">Q̄</text>
+      <line x1="240" y1="30" x2="280" y2="30" class="ln"/>
+      <text x="288" y="30" dominant-baseline="middle" class="t-s">Q  (stored bit)</text>
+      <line x1="240" y1="62" x2="280" y2="62" class="ln"/>
+      <text x="288" y="62" dominant-baseline="middle" class="t-s">Q̄  (always NOT Q)</text>
+      <line x1="120" y1="102" x2="120" y2="256" class="ln-d"/>
+      <line x1="180" y1="102" x2="180" y2="256" class="ln-d"/>
+      <line x1="240" y1="102" x2="240" y2="256" class="ln-d"/>
+      <line x1="300" y1="102" x2="300" y2="256" class="ln-d"/>
+      <line x1="360" y1="102" x2="360" y2="256" class="ln-d"/>
+      <line x1="420" y1="102" x2="420" y2="256" class="ln-d"/>
+      <polyline points="90,136 120,136 120,110 150,110 150,136 180,136 180,110 210,110 210,136 240,136 240,110 270,110 270,136 300,136 300,110 330,110 330,136 360,136 360,110 390,110 390,136 420,136 420,110 450,110" class="ln"/>
+      <polyline points="90,192 105,192 105,166 200,166 200,192 260,192 260,166 285,166 285,192 330,192 330,166 435,166 435,192 450,192" class="ln"/>
+      <polyline points="90,248 120,248 120,222 240,222 240,248 360,248 360,222 450,222" class="ln-a"/>
+      <polygon class="ah" points="120,119 123.5,126 116.5,126"/>
+      <polygon class="ah" points="180,119 183.5,126 176.5,126"/>
+      <polygon class="ah" points="240,119 243.5,126 236.5,126"/>
+      <polygon class="ah" points="300,119 303.5,126 296.5,126"/>
+      <polygon class="ah" points="360,119 363.5,126 356.5,126"/>
+      <polygon class="ah" points="420,119 423.5,126 416.5,126"/>
+      <text x="70" y="123" text-anchor="end" dominant-baseline="middle" class="t-b">Clock</text>
+      <text x="70" y="179" text-anchor="end" dominant-baseline="middle" class="t-b">D</text>
+      <text x="70" y="235" text-anchor="end" dominant-baseline="middle" class="t-b t-a">Q</text>
+      <text x="272" y="207" text-anchor="middle" dominant-baseline="middle" class="t-s t-w">ignored</text>
+      <text x="270" y="272" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">Q copies D at each rising edge (↑) and holds it until the next one</text>
+    </svg></div>
+    <figcaption>D-type flip-flop: Q only looks at D at a rising edge (dashed lines). Between edges Q holds its value, so the short pulse on D is ignored.</figcaption>
+  </figure>
+  <div class="extra">Flip-flops are <b>sequential</b> logic: the output depends on the value stored as well as the current inputs. Gates and adders are <b>combinational</b> logic: the output depends only on the current inputs.</div>
+  <div class="ms">
+    <p class="q">Complete the truth table for a given expression or circuit</p>
+    <ul>
+      <li><b>2<sup>n</sup> rows</b> for <i>n</i> inputs, with the inputs counting up in <b>binary</b></li>
+      <li>add an <b>intermediate column</b> for each gate or bracket before the final output</li>
+    </ul>
+    <p class="q">Write a Boolean expression for this logic circuit or scenario</p>
+    <ul>
+      <li>use <b>∧</b> for AND, <b>∨</b> for OR, <b>¬</b> for NOT, <b>⊻</b> for XOR</li>
+      <li>use <b>brackets</b> to show which part is worked out first</li>
+    </ul>
+    <p class="q">Write a Boolean expression for the output in this truth table</p>
+    <ul>
+      <li>take each row where the output is <b>1</b></li>
+      <li><b>AND</b> the inputs in that row, putting <b>¬</b> on any input that is 0</li>
+      <li><b>OR</b> these terms together, then <b>simplify</b></li>
+    </ul>
+    <p class="q">Simplify the expression using Boolean algebra</p>
+    <ul>
+      <li>one step per line, <b>naming the rule</b> used (e.g. De Morgan's, distribution)</li>
+      <li>De Morgan's: <b>negate each term</b> and <b>swap ∧ and ∨</b></li>
+      <li>a truth table can prove the answer is <b>equivalent</b> to the original</li>
+    </ul>
+    <p class="q">Use a Karnaugh map to simplify the expression</p>
+    <ul>
+      <li>label rows and columns in <b>Gray code</b> (00, 01, 11, 10)</li>
+      <li>group the 1s in rectangles of 1, 2, 4 or 8 cells (<b>powers of 2</b>)</li>
+      <li>groups <b>as large as possible</b> and <b>as few as possible</b>; they may <b>overlap</b> and <b>wrap around</b></li>
+      <li>each group gives one term made of the variables that <b>don't change</b>; join the terms with <b>∨</b></li>
+      <li class="no">Not credited: grouping 0s, or groups of 3 or 6 cells</li>
+    </ul>
+    <p class="q">Draw or describe a half adder</p>
+    <ul>
+      <li>inputs A and B; outputs <b>Sum</b> and <b>Carry</b></li>
+      <li>Sum comes from an <b>XOR</b> gate; Carry comes from an <b>AND</b> gate</li>
+    </ul>
+    <p class="q">Explain the difference between a half adder and a full adder</p>
+    <ul>
+      <li>a full adder has a third input: the <b>carry in</b></li>
+      <li>full adders can be <b>chained</b>: the <b>carry out</b> of one is the <b>carry in</b> of the next, to add multi-bit numbers</li>
+      <li>a full adder is made from <b>two half adders</b> and an <b>OR gate</b></li>
+    </ul>
+    <p class="q">Describe how a D-type flip-flop works</p>
+    <ul>
+      <li>it stores <b>one bit</b></li>
+      <li>output Q takes the value of <b>D</b> on the <b>rising edge</b> of the <b>clock</b> pulse</li>
+      <li>Q <b>keeps its value</b> between rising edges, even if D changes</li>
+      <li>used to build <b>registers</b> and memory</li>
+      <li class="no">Not credited: "Q changes whenever D changes"</li>
+    </ul>
+  </div>
+  <div class="tip">Timing diagram questions: mark every rising edge first, read D at each one, and draw Q at that level until the next rising edge. Q never changes between edges.</div>
+  <div class="exq" data-total="21"><ol>
+    <li>
+      <p class="eq">Simplify ¬(A ∨ ¬B) ∨ (A ∧ B) using Boolean algebra. Show your working and name the rules you use. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per correct step, max 4</p>
+<pre class="code">¬(A ∨ ¬B) ∨ (A ∧ B)
+≡ (¬A ∧ ¬¬B) ∨ (A ∧ B)     De Morgan's
+≡ (¬A ∧ B) ∨ (A ∧ B)       double negation
+≡ B ∧ (¬A ∨ A)             distribution (B is common)
+≡ B ∧ 1  ≡  B</pre>
+        <ul>
+          <li><b>De Morgan's</b> applied correctly: (¬A ∧ ¬¬B) <span class="m1">(1)</span></li>
+          <li><b>double negation</b>: ¬¬B ≡ B <span class="m1">(1)</span></li>
+          <li><b>distribution</b>: B ∧ (¬A ∨ A) <span class="m1">(1)</span></li>
+          <li>final answer: <b>B</b> <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Use the Karnaugh map below to write a simplified Boolean expression for Q. <span class="mk">[3 marks]</span></p>
+      <div class="tw"><table>
+        <tr><th>AB \ CD</th><th class="m">00</th><th class="m">01</th><th class="m">11</th><th class="m">10</th></tr>
+        <tr><th class="m">00</th><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td></tr>
+        <tr><th class="m">01</th><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">1</td></tr>
+        <tr><th class="m">11</th><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">1</td></tr>
+        <tr><th class="m">10</th><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td></tr>
+      </table></div>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 3</p>
+        <ul>
+          <li>group of four in rows 01 and 11, columns 00 and 10 (<b>wrapping round</b> the edges) → <b>B ∧ ¬D</b> <span class="m1">(1)</span></li>
+          <li>pair in row 10, columns 01 and 11 → <b>A ∧ ¬B ∧ D</b> <span class="m1">(1)</span></li>
+          <li>terms joined with ∨, no extra terms: <b>Q ≡ (B ∧ ¬D) ∨ (A ∧ ¬B ∧ D)</b> <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">In a logic circuit, inputs A and B go into an AND gate, and input C goes into a NOT gate. The outputs of these two gates go into an OR gate, whose output is Q.</p>
+      <p class="eq pt">(a) Write a Boolean expression for Q. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(b) Draw a truth table for the circuit, showing Q for every combination of inputs. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark; (b) 3 marks for all 8 outputs correct, 2 marks for 6–7, 1 mark for 4–5</p>
+        <ul>
+          <li>(a) <b>Q ≡ (A ∧ B) ∨ ¬C</b> <span class="m1">(1)</span></li>
+          <li>(b) outputs, top to bottom: <b>1 0 1 0 1 0 1 1</b> <span class="m1">(3)</span></li>
+        </ul>
+        <div class="tw"><table>
+          <tr><th class="m">A</th><th class="m">B</th><th class="m">C</th><th class="m">A ∧ B</th><th class="m">¬C</th><th class="m">Q</th></tr>
+          <tr><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">1</td></tr>
+          <tr><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td></tr>
+          <tr><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">1</td></tr>
+          <tr><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td></tr>
+          <tr><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">1</td></tr>
+          <tr><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td></tr>
+          <tr><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">1</td></tr>
+          <tr><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">1</td></tr>
+        </table></div>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A full adder adds two bits, A and B, and a carry in, Cin.</p>
+      <p class="eq pt">(a) State the outputs S and Cout when A = 1, B = 1 and Cin = 0. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(b) Explain how full adders can be connected to add two 4-bit binary numbers. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(c) State the 5-bit result when the circuit adds 1011 and 0110. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark; (b) 1 mark per point, max 2; (c) 1 mark</p>
+        <ul>
+          <li>(a) <b>S = 0</b> and <b>Cout = 1</b> (both needed) <span class="m1">(1)</span></li>
+          <li>(b) <b>four full adders</b>, one for each pair of bits <span class="m1">(1)</span></li>
+          <li>(b) the <b>carry out</b> of each adder is connected to the <b>carry in</b> of the next (more significant) one <span class="m1">(1)</span></li>
+          <li>(b) the first carry in is <b>0</b> (or a half adder is used); the last carry out is the <b>fifth bit</b> <span class="m1">(1)</span></li>
+          <li>(c) <b>10001</b> <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">The table shows the clock and the D input of a D-type flip-flop at eight moments in time. A rising edge happens whenever the clock changes from 0 to 1. Q is 0 at time 1.</p>
+      <div class="tw"><table>
+        <tr><th>Time</th><th class="m">1</th><th class="m">2</th><th class="m">3</th><th class="m">4</th><th class="m">5</th><th class="m">6</th><th class="m">7</th><th class="m">8</th></tr>
+        <tr><th>Clock</th><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">1</td></tr>
+        <tr><th>D</th><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">1</td></tr>
+        <tr><th>Q</th><td class="m">0</td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td><td class="m"></td></tr>
+      </table></div>
+      <p class="eq pt">(a) Describe the operation of a D-type flip-flop. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Complete the row for output Q. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark per point, max 2; (b) 1 mark per point, max 4</p>
+        <ul>
+          <li>(a) stores <b>one bit</b> <span class="m1">(1)</span></li>
+          <li>(a) Q takes the value of <b>D</b> on the <b>rising edge</b> of the clock <span class="m1">(1)</span></li>
+          <li>(a) Q <b>holds its value</b> at all other times, whatever D does <span class="m1">(1)</span></li>
+          <li>(b) Q = 1 from <b>time 2</b> (rising edge, D = 1) <span class="m1">(1)</span></li>
+          <li>(b) Q <b>stays 1</b> at times 3 and 4, even though D = 0 <span class="m1">(1)</span></li>
+          <li>(b) Q = 0 from <b>time 5</b> (rising edge, D = 0) <span class="m1">(1)</span></li>
+          <li>(b) Q stays 0 at times 6 and 7, then becomes 1 at <b>time 8</b> <span class="m1">(1)</span></li>
+        </ul>
+        <div class="tw"><table>
+          <tr><th>Time</th><th class="m">1</th><th class="m">2</th><th class="m">3</th><th class="m">4</th><th class="m">5</th><th class="m">6</th><th class="m">7</th><th class="m">8</th></tr>
+          <tr><th>Q</th><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">1</td></tr>
+        </table></div>
+      </details>
+    </li>
+  </ol></div>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+</div></main>
+</body>
+</html>
