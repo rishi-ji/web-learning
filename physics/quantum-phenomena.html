@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 3 Quantum phenomena · AQA A Level Physics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+<style>
+.m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .92em; line-height: 1.15; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+.sqrt { white-space: nowrap; }
+.sqrt > span { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
+.work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
+.work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · AQA A Level Physics (7408) · Year 1</p>
+<div class="paper" data-paper="2">
+<section class="topic" id="phys-ch3" data-code="Ch 3">
+  <div class="thead"><span class="code">Ch 3</span><h3>Quantum phenomena</h3></div>
+  <p class="gist">Light comes in packets of energy called photons, and electrons in atoms can only have certain fixed energies. These two ideas explain the photoelectric effect, how atoms give out and absorb light, and why particles such as electrons can also behave as waves.</p>
+  <div class="pre"><ul>
+    <li><a href="matter-and-radiation.html">Ch 1 Matter and radiation</a>: light is made of <b>photons</b>. Each photon carries energy <span class="m">E = hf = hc/λ</span>, where h = 6.63 × 10<sup>−34</sup> J s (the Planck constant). Higher frequency (shorter wavelength) means more energy per photon.</li>
+    <li><span class="gcse">GCSE</span> Waves: wave speed = frequency × wavelength, so for light <span class="m">c = fλ</span> with c = 3.00 × 10<sup>8</sup> m s<sup>−1</sup>. Waves spread out (<b>diffract</b>) when they pass through a gap about the same size as their wavelength.</li>
+    <li><span class="gcse">GCSE</span> Energy and motion: kinetic energy <span class="m">E<sub>k</sub> = ½mv²</span>; momentum <span class="m">p = mv</span>; the energy transferred when a charge Q moves through a potential difference V is <span class="m">E = QV</span>.</li>
+    <li><span class="gcse">GCSE</span> Atoms: electrons sit in shells (energy levels) around the nucleus. They move up a level when they absorb electromagnetic radiation, and give out radiation when they drop back down.</li>
+  </ul></div>
+
+  <h4>3.1 The photoelectric effect <span class="sp">3.2.2.1</span></h4>
+  <p>Metals contain <b>free electrons</b> (also called conduction electrons). They can move around inside the metal, but the attraction of the positive metal ions stops them leaving. When electromagnetic radiation of high enough frequency (often ultraviolet) shines on a clean metal surface, some of these electrons are knocked out. This is the <b>photoelectric effect</b>. The electrons that come out are called <b>photoelectrons</b>.</p>
+  <p><b>What experiments show:</b></p>
+  <ul>
+    <li>Electrons are emitted only if the frequency of the radiation is at or above a certain value, the <b>threshold frequency</b> f<sub>0</sub>. Below it, no electrons come out, however intense (bright) the radiation is and however long you wait.</li>
+    <li>Above f<sub>0</sub>, electrons come out <b>straight away</b>, even if the radiation is very weak.</li>
+    <li>Above f<sub>0</sub>, the <b>number</b> of electrons emitted per second is proportional to the <b>intensity</b> of the radiation.</li>
+    <li>The photoelectrons have a range of kinetic energies, up to a maximum. This maximum increases with frequency but does not depend on intensity (see 3.2).</li>
+    <li>Each metal has its own threshold frequency.</li>
+  </ul>
+  <p><b>Why the wave theory of light can't explain this.</b> In the wave model, a wave's energy is spread evenly over the whole wavefront and arrives continuously. Brighter light (a bigger amplitude) carries more energy. So the wave theory gets the photoelectric effect wrong:</p>
+  <div class="tw"><table>
+    <tr><th>Wave theory predicts</th><th>What actually happens</th></tr>
+    <tr><td>Any frequency should work if the light is bright enough, or if you wait long enough for the electrons to build up energy</td><td>Below f<sub>0</sub> there is <b>no</b> emission at all, however bright the light and however long you wait</td></tr>
+    <tr><td>With very dim light there should be a delay while the electrons gather energy</td><td>Emission starts <b>instantly</b></td></tr>
+    <tr><td>Brighter light should give faster electrons</td><td>Brightness only changes the <b>number</b> of electrons; their maximum kinetic energy depends on <b>frequency</b></td></tr>
+  </table></div>
+  <p><b>The photon explanation (Einstein, 1905).</b> The radiation is a stream of photons, each with energy <span class="m">E = hf</span>.</p>
+  <ul>
+    <li><mark>One photon is absorbed by one electron, and gives it <b>all</b> of its energy.</mark> It is all or nothing: a photon can't share its energy between several electrons.</li>
+    <li>To escape, an electron needs at least a certain amount of energy: the <b>work function</b> φ of the metal.</li>
+    <li>If <span class="m">hf ≥ φ</span>, the electron can escape. If <span class="m">hf &lt; φ</span>, it can't. It also can't "save up" energy from several photons: the energy it gained is passed on to the metal ions (as heat) almost at once.</li>
+    <li>So emission needs <span class="m">hf ≥ φ</span>. This gives the threshold frequency: <span class="m">f<sub>0</sub> = φ/h</span>.</li>
+    <li>Brighter light means <b>more photons per second</b>, not more energy per photon. So more electrons come out each second, but each one gets the same energy hf.</li>
+    <li>Emission is instant because each photon hands over its energy to one electron in a single event.</li>
+  </ul>
+  <dl class="terms">
+    <dt>Threshold frequency f<sub>0</sub></dt><dd>The minimum frequency of electromagnetic radiation that causes electrons to be emitted from the surface of a particular metal. The matching threshold wavelength <span class="m">λ<sub>0</sub> = c/f<sub>0</sub></span> is the <i>longest</i> wavelength that works.</dd>
+    <dt>Work function φ</dt><dd>The <u>minimum</u> energy an electron needs to escape from the surface of a metal. Each metal has its own value, and <span class="m">φ = hf<sub>0</sub></span>.</dd>
+    <dt>Photoelectron</dt><dd>An electron emitted from a surface by the photoelectric effect. It is an ordinary electron; the name only tells you how it was released.</dd>
+  </dl>
+  <p><b>The photoelectric equation.</b> Part of the photon's energy gets the electron out of the metal (φ). Whatever is left over becomes the electron's kinetic energy:</p>
+  <div class="work">hf = φ + E<sub>k(max)</sub><br><span class="why">photon energy = work function + maximum kinetic energy of a photoelectron</span></div>
+  <p><b>Why "maximum"?</b> An electron right at the surface needs only φ to escape, so it leaves with the most kinetic energy: <span class="m">E<sub>k(max)</sub> = hf − φ</span>. Electrons deeper in the metal lose some energy in collisions on the way out, so they leave with less. That is why photoelectrons have a <b>range</b> of kinetic energies, from zero up to E<sub>k(max)</sub>.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 222" role="img" aria-label="Photoelectric effect. Left: photons below the threshold frequency hit a metal surface and no electrons are emitted, however many photons arrive. Right: one photon above the threshold frequency is absorbed by one electron, which leaves the surface with kinetic energy up to hf minus phi.">
+      <line x1="240" y1="6" x2="240" y2="144" class="ln-d"/>
+      <text x="124" y="16" text-anchor="middle" dominant-baseline="middle" class="t-b t-w">Below f₀: hf &lt; φ</text>
+      <text x="124" y="34" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">each photon has too little energy</text>
+      <path d="M70,50 q6,5 0,10 t0,10 t0,10 t0,10 t0,10 t0,10 t0,10 t0,10" class="ln"/>
+      <line x1="70" y1="130" x2="70" y2="138" class="ln"/>
+      <polygon class="ah" points="70,146 66,137 74,137"/>
+      <path d="M124,50 q6,5 0,10 t0,10 t0,10 t0,10 t0,10 t0,10 t0,10 t0,10" class="ln"/>
+      <line x1="124" y1="130" x2="124" y2="138" class="ln"/>
+      <polygon class="ah" points="124,146 120,137 128,137"/>
+      <path d="M178,50 q6,5 0,10 t0,10 t0,10 t0,10 t0,10 t0,10 t0,10 t0,10" class="ln"/>
+      <line x1="178" y1="130" x2="178" y2="138" class="ln"/>
+      <polygon class="ah" points="178,146 174,137 182,137"/>
+      <text x="360" y="16" text-anchor="middle" dominant-baseline="middle" class="t-b t-g">Above f₀: hf &gt; φ</text>
+      <text x="360" y="34" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">one photon → one electron</text>
+      <path d="M280,50 q6,5 0,10 t0,10 t0,10 t0,10 t0,10 t0,10 t0,10 t0,10" class="ln-a"/>
+      <line x1="280" y1="130" x2="280" y2="138" class="ln-a"/>
+      <polygon class="ah-a" points="280,146 276,137 284,137"/>
+      <text x="292" y="66" dominant-baseline="middle" class="t-s t-a">photon (hf)</text>
+      <line x1="286" y1="142" x2="354.4" y2="90.2" class="ln"/>
+      <polygon class="ah" points="360.8,85.4 356.5,93 352.3,87.4"/>
+      <circle cx="368" cy="80" r="6" class="dot"/>
+      <text x="380" y="80" dominant-baseline="middle" class="t-s t-b">photoelectron</text>
+      <text x="334" y="118" dominant-baseline="middle" class="t-s">E<tspan dy="3" font-size="9">k(max)</tspan><tspan dy="-3"> = hf − φ</tspan></text>
+      <rect x="16" y="150" width="448" height="44" rx="4" class="box-m"/>
+      <circle cx="40" cy="161" r="2.5" class="dot"/>
+      <circle cx="96" cy="163" r="2.5" class="dot"/>
+      <circle cx="150" cy="161" r="2.5" class="dot"/>
+      <circle cx="208" cy="163" r="2.5" class="dot"/>
+      <circle cx="300" cy="161" r="2.5" class="dot"/>
+      <circle cx="352" cy="163" r="2.5" class="dot"/>
+      <circle cx="404" cy="161" r="2.5" class="dot"/>
+      <circle cx="446" cy="163" r="2.5" class="dot"/>
+      <text x="240" y="182" text-anchor="middle" dominant-baseline="middle" class="t-s">metal: an electron needs at least φ (the work function) to escape</text>
+      <text x="124" y="210" text-anchor="middle" dominant-baseline="middle" class="t-s t-w">no electrons, however bright</text>
+      <text x="360" y="210" text-anchor="middle" dominant-baseline="middle" class="t-s t-g">electron emitted instantly</text>
+    </svg></div>
+    <figcaption>Each electron absorbs one photon. Many weak photons can't add their energy together (left); one photon with hf &gt; φ releases one electron straight away (right).</figcaption>
+  </figure>
+  <p><b>Worked example:</b> light of wavelength 450 nm shines on a metal with work function 3.6 × 10<sup>−19</sup> J. Find (a) the photon energy, (b) the maximum kinetic energy of the photoelectrons, (c) the threshold frequency, (d) the speed of the fastest photoelectrons.</p>
+  <div class="work">(a) E = hc/λ = (6.63 × 10<sup>−34</sup> × 3.00 × 10<sup>8</sup>) ÷ (450 × 10<sup>−9</sup>) = 4.42 × 10<sup>−19</sup> J <span class="why">(nm to m: × 10<sup>−9</sup>)</span><br>
+  (b) E<sub>k(max)</sub> = hf − φ = 4.42 × 10<sup>−19</sup> − 3.6 × 10<sup>−19</sup> = 8.2 × 10<sup>−20</sup> J<br>
+  (c) f<sub>0</sub> = φ/h = 3.6 × 10<sup>−19</sup> ÷ 6.63 × 10<sup>−34</sup> = 5.4 × 10<sup>14</sup> Hz <span class="why">(the light has f = c/λ = 6.7 × 10<sup>14</sup> Hz, above f<sub>0</sub>, so electrons are emitted)</span><br>
+  (d) ½mv² = E<sub>k(max)</sub> → v = √(2 × 8.2 × 10<sup>−20</sup> ÷ 9.11 × 10<sup>−31</sup>) = 4.2 × 10<sup>5</sup> m s<sup>−1</sup></div>
+  <div class="tip">In "explain" questions, always write that <b>one photon is absorbed by one electron</b>, and compare the photon energy hf with the work function φ. "The electrons don't get enough energy" on its own gets no marks.</div>
+
+  <h4>3.2 More about photoelectricity <span class="sp">3.2.2.1</span></h4>
+  <p>In a <b>vacuum photocell</b>, light falls on a metal plate inside an evacuated tube, and a second electrode collects the photoelectrons. The flow of photoelectrons is a current, so an ammeter shows how many electrons are emitted each second: current = (number of electrons per second) × e.</p>
+  <div class="tw"><table>
+    <tr><th>Change</th><th>Electrons emitted per second</th><th>E<sub>k(max)</sub></th><th>Why</th></tr>
+    <tr><td>More intense, same frequency (above f<sub>0</sub>)</td><td>More (proportional to intensity)</td><td>No change</td><td>More photons per second, but each still has energy hf</td></tr>
+    <tr><td>Higher frequency, same intensity</td><td>Fewer</td><td>Increases</td><td>Each photon has more energy, so more is left after paying φ; but fewer photons per second carry the same power</td></tr>
+    <tr><td>Frequency below f<sub>0</sub>, any intensity</td><td>None</td><td>None</td><td>hf &lt; φ for every photon</td></tr>
+  </table></div>
+  <p><mark>Intensity controls <b>how many</b> electrons are emitted per second; frequency controls their <b>maximum kinetic energy</b>.</mark></p>
+  <p><b>Stopping potential.</b> If the metal plate is made positive compared with the collecting electrode, the photoelectrons are pulled back towards the plate. Increase this p.d. until even the fastest electrons are stopped and the current falls to zero. That p.d. is the stopping potential, V<sub>s</sub>. (You don't need the details of the experiment.)</p>
+  <dl class="terms">
+    <dt>Stopping potential V<sub>s</sub></dt><dd>The minimum potential difference needed to stop all the photoelectrons, even the fastest, so the photoelectric current becomes zero.</dd>
+  </dl>
+  <p>Stopping the fastest electron removes all its kinetic energy. The work done on a charge e by a p.d. V<sub>s</sub> is eV<sub>s</sub>, so:</p>
+  <div class="work">E<sub>k(max)</sub> = eV<sub>s</sub><br>hf = φ + eV<sub>s</sub></div>
+  <p><b>The E<sub>k(max)</sub> against frequency graph.</b> Rearrange the equation: <span class="m">E<sub>k(max)</sub> = hf − φ</span>. Compare it with <span class="m">y = mx + c</span>. It is a straight line with:</p>
+  <ul>
+    <li><b>gradient = h</b> (the Planck constant), the same for every metal;</li>
+    <li><b>x-intercept = f<sub>0</sub></b>, the threshold frequency (where E<sub>k(max)</sub> = 0);</li>
+    <li><b>y-intercept = −φ</b>, found by extending the line back (dashed) to f = 0.</li>
+  </ul>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 262" role="img" aria-label="Graph of maximum kinetic energy against frequency with straight lines for two metals. Each line meets the frequency axis at its threshold frequency; extended backwards as a dashed line it meets the energy axis at minus the work function. Both lines have the same gradient, h. Metal B has a larger work function so its line is parallel and further right.">
+      <line x1="70" y1="150" x2="446" y2="150" class="ln"/>
+      <polygon class="ah" points="454,150 445,146 445,154"/>
+      <line x1="70" y1="254" x2="70" y2="22" class="ln"/>
+      <polygon class="ah" points="70,14 66,23 74,23"/>
+      <text x="80" y="16" dominant-baseline="middle" class="t-b">E<tspan dy="4" font-size="10">k(max)</tspan></text>
+      <text x="454" y="168" text-anchor="end" dominant-baseline="middle" class="t-b">frequency f</text>
+      <text x="62" y="150" text-anchor="end" dominant-baseline="middle" class="t-m">0</text>
+      <text x="128" y="140" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">no emission below f₀</text>
+      <line x1="190" y1="150" x2="70" y2="210" class="ln-d"/>
+      <line x1="250" y1="150" x2="70" y2="240" class="ln-d"/>
+      <line x1="190" y1="150" x2="420" y2="35" class="ln-a"/>
+      <line x1="250" y1="150" x2="420" y2="65" class="ln"/>
+      <polyline points="230,130 230,100 290,100" class="ln"/>
+      <text x="224" y="115" text-anchor="end" dominant-baseline="middle" class="t-s">ΔE<tspan dy="3" font-size="9">k</tspan></text>
+      <text x="260" y="91" text-anchor="middle" dominant-baseline="middle" class="t-s">Δf</text>
+      <text x="260" y="75" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">gradient = h</text>
+      <circle cx="190" cy="150" r="3.5" class="dot-a"/>
+      <circle cx="70" cy="210" r="3.5" class="dot-a"/>
+      <text x="190" y="166" text-anchor="middle" dominant-baseline="middle" class="t-a">f₀</text>
+      <text x="62" y="210" text-anchor="end" dominant-baseline="middle" class="t-a">−φ</text>
+      <text x="426" y="35" dominant-baseline="middle" class="t-s t-a">metal A</text>
+      <text x="426" y="65" dominant-baseline="middle" class="t-s">metal B</text>
+    </svg></div>
+    <figcaption>E<sub>k(max)</sub> = hf − φ for metal A: gradient h, x-intercept f<sub>0</sub>, y-intercept −φ. Metal B has a bigger work function, so its line is parallel (same h) but further right.</figcaption>
+  </figure>
+  <div class="hook">Gradient <b>h</b>, x-intercept <b>f<sub>0</sub></b>, y-intercept <b>−φ</b>. Every metal gives a <b>parallel</b> line. If you plot V<sub>s</sub> against f instead, everything is divided by e: gradient h/e, y-intercept −φ/e.</div>
+  <p><b>Worked example:</b> ultraviolet radiation of frequency 1.5 × 10<sup>15</sup> Hz falls on a metal. The stopping potential is 2.1 V. Find the work function and the threshold frequency of the metal.</p>
+  <div class="work">E<sub>k(max)</sub> = eV<sub>s</sub> = 1.60 × 10<sup>−19</sup> × 2.1 = 3.36 × 10<sup>−19</sup> J<br>
+  hf = 6.63 × 10<sup>−34</sup> × 1.5 × 10<sup>15</sup> = 9.945 × 10<sup>−19</sup> J<br>
+  φ = hf − E<sub>k(max)</sub> = 9.945 × 10<sup>−19</sup> − 3.36 × 10<sup>−19</sup> = 6.6 × 10<sup>−19</sup> J<br>
+  f<sub>0</sub> = φ/h = 6.585 × 10<sup>−19</sup> ÷ 6.63 × 10<sup>−34</sup> = 9.9 × 10<sup>14</sup> Hz <span class="why">(use the unrounded φ)</span></div>
+
+  <h4>3.3 Collisions of electrons with atoms <span class="sp">3.2.2.2</span></h4>
+  <p>An atom's electrons are held in by the attraction of the positive nucleus. If a fast-moving electron hits the atom (or the atom absorbs a photon), energy can be passed to one of the atom's electrons. Two things can then happen:</p>
+  <dl class="terms">
+    <dt>Ionisation</dt><dd>An atom loses (or gains) an electron, so it becomes a charged <b>ion</b>. Knocking an electron out leaves a positive ion.</dd>
+    <dt>Excitation</dt><dd>An electron in the atom moves up to a <b>higher energy level</b> (a shell further out) but stays in the atom. The atom is now in an <b>excited state</b>.</dd>
+    <dt>Ionisation energy</dt><dd>The minimum energy needed to remove an electron completely from an atom in its <b>ground state</b> (its lowest energy state). For hydrogen it is 13.6 eV.</dd>
+    <dt>Excitation energy</dt><dd>The energy needed to move an electron from the ground state up to a particular higher level. Each element has its own set of excitation energies (mercury has one at 4.9 eV).</dd>
+  </dl>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 214" role="img" aria-label="Two atoms drawn as a nucleus with an inner and an outer shell. Excitation: energy is supplied and an electron jumps from the inner shell to the outer shell but stays in the atom. Ionisation: energy is supplied and an electron leaves the atom completely, leaving a positive ion.">
+      <line x1="240" y1="6" x2="240" y2="206" class="ln-d"/>
+      <text x="120" y="18" text-anchor="middle" dominant-baseline="middle" class="t-b t-a">Excitation</text>
+      <circle cx="120" cy="104" r="22" class="ln-d"/>
+      <circle cx="120" cy="104" r="60" class="ln-d"/>
+      <circle cx="120" cy="104" r="6" class="dot"/>
+      <circle cx="100.95" cy="93" r="5" class="ln-d"/>
+      <line x1="94.9" y1="89.5" x2="79.3" y2="80.5" class="ln-a"/>
+      <polygon class="ah-a" points="74.1,77.5 81.05,77.47 77.55,83.53"/>
+      <circle cx="68.04" cy="74" r="5" class="dot-a"/>
+      <line x1="10" y1="104" x2="48" y2="104" class="ln"/>
+      <polygon class="ah" points="56,104 47,100 47,108"/>
+      <text x="30" y="92" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">energy in</text>
+      <text x="120" y="182" text-anchor="middle" dominant-baseline="middle" class="t-s">electron moves up to a higher level</text>
+      <text x="120" y="198" text-anchor="middle" dominant-baseline="middle" class="t-s">and stays in the atom</text>
+      <text x="360" y="18" text-anchor="middle" dominant-baseline="middle" class="t-b t-w">Ionisation</text>
+      <circle cx="360" cy="104" r="22" class="ln-d"/>
+      <circle cx="360" cy="104" r="60" class="ln-d"/>
+      <circle cx="360" cy="104" r="6" class="dot"/>
+      <circle cx="379.05" cy="93" r="5" class="ln-d"/>
+      <line x1="385.1" y1="89.5" x2="431" y2="63" class="ln-w"/>
+      <polygon class="ah-w" points="436.2,60 432.75,66.03 429.25,59.97"/>
+      <circle cx="444" cy="55.5" r="5" class="dot-a"/>
+      <text x="440" y="38" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">free electron</text>
+      <line x1="250" y1="104" x2="288" y2="104" class="ln"/>
+      <polygon class="ah" points="296,104 287,100 287,108"/>
+      <text x="270" y="92" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">energy in</text>
+      <text x="360" y="182" text-anchor="middle" dominant-baseline="middle" class="t-s">electron leaves the atom completely</text>
+      <text x="360" y="198" text-anchor="middle" dominant-baseline="middle" class="t-s">the atom becomes a positive ion</text>
+    </svg></div>
+    <figcaption>Dashed circle: where the electron was. Excitation moves it to a higher level inside the atom; ionisation removes it altogether.</figcaption>
+  </figure>
+  <p><b>The electron volt (eV).</b> Energies of single electrons and atoms are tiny in joules, so a smaller unit is used.</p>
+  <dl class="terms">
+    <dt>Electron volt</dt><dd>The energy transferred when an electron moves through a potential difference of 1 volt. Using E = QV: 1 eV = e × 1 V, so <mark>1 eV = 1.60 × 10<sup>−19</sup> J</mark>.</dd>
+  </dl>
+  <p>So an electron accelerated from rest through a p.d. of V volts gains kinetic energy <span class="m">E<sub>k</sub> = eV</span> joules, which is simply V electron volts (e.g. 150 V gives 150 eV).</p>
+  <div class="tw"><table>
+    <tr><th>Convert</th><th>How</th><th>Example</th></tr>
+    <tr><td>eV → J</td><td>multiply by 1.60 × 10<sup>−19</sup></td><td>13.6 eV × 1.60 × 10<sup>−19</sup> = 2.18 × 10<sup>−18</sup> J</td></tr>
+    <tr><td>J → eV</td><td>divide by 1.60 × 10<sup>−19</sup></td><td>4.0 × 10<sup>−19</sup> J ÷ 1.60 × 10<sup>−19</sup> = 2.5 eV</td></tr>
+    <tr><td>keV, MeV → J</td><td>1 keV = 1.60 × 10<sup>−16</sup> J<br>1 MeV = 1.60 × 10<sup>−13</sup> J</td><td>k = 10<sup>3</sup>, M = 10<sup>6</sup></td></tr>
+  </table></div>
+  <p><b>Excitation by collision.</b> A colliding electron can give the atom <b>part</b> of its kinetic energy. If its kinetic energy is at least an excitation energy, it can excite the atom and carries on with the rest. If it has less than the lowest excitation energy, it just bounces off and keeps its kinetic energy.</p>
+  <p><b>Worked example:</b> an electron is accelerated from rest through a p.d. of 6.0 V. It collides with a mercury atom and excites it, giving it 4.9 eV. Find the electron's kinetic energy after the collision, in eV and in J.</p>
+  <div class="work">kinetic energy before = 6.0 eV <span class="why">(accelerated through 6.0 V)</span><br>
+  kinetic energy after = 6.0 − 4.9 = 1.1 eV<br>
+  in joules: 1.1 × 1.60 × 10<sup>−19</sup> = 1.8 × 10<sup>−19</sup> J</div>
+  <div class="hook">A colliding <b>electron</b> can hand over <b>part</b> of its energy, and keeps the rest. A <b>photon</b> is all or nothing: it is absorbed only if its energy exactly matches a jump between two levels (or is enough to ionise the atom).</div>
+  <div class="extra">Ionisation energies can be measured by accelerating electrons through a gas at low pressure and slowly raising the p.d. When eV reaches the ionisation energy, the current suddenly rises, because the collisions now make ions and release extra electrons.</div>
+
+  <h4>3.4 Energy levels in atoms <span class="sp">3.2.2.2 · 3.2.2.3</span></h4>
+  <p>The electrons in an atom can only have certain fixed energies, called <b>energy levels</b>. They can never have an energy in between two levels.</p>
+  <dl class="terms">
+    <dt>Ground state</dt><dd>The lowest energy level: the atom's normal, most stable state.</dd>
+    <dt>Excited state</dt><dd>Any level above the ground state. It is unstable, so the electron soon drops back down.</dd>
+    <dt>De-excitation</dt><dd>An electron moving down to a lower level. The atom loses that energy by emitting a photon.</dd>
+  </dl>
+  <p><b>Excitation by a photon.</b> <mark>An atom absorbs a photon only if the photon's energy is <u>exactly</u> equal to the difference between two of its energy levels.</mark> The electron jumps up and the photon disappears. A photon with any other energy (and too little to ionise the atom) is not absorbed.</p>
+  <p><b>De-excitation.</b> An excited atom quickly returns to the ground state, in one jump or in several smaller jumps. Each downward jump emits one photon, whose energy equals the energy lost: <span class="m">hf = E<sub>1</sub> − E<sub>2</sub></span>, where E<sub>1</sub> is the higher level and E<sub>2</sub> the lower.</p>
+  <p><b>Fluorescence:</b> an atom absorbs a high-energy photon (for example ultraviolet), then de-excites in several smaller steps. Each step emits a lower-energy photon (for example visible light).</p>
+  <p><b>The fluorescent tube</b> is a glass tube filled with <b>mercury vapour at low pressure</b>, with a <b>phosphor</b> coating on the inside of the glass. Step by step:</p>
+  <ol>
+    <li>A high p.d. across the tube <b>accelerates</b> free electrons through the mercury vapour.</li>
+    <li>The fast electrons <b>collide</b> with mercury atoms. Some atoms are <b>ionised</b>, releasing more free electrons, which keeps the current flowing. Many more atoms are <b>excited</b>: their electrons move up to higher energy levels.</li>
+    <li>The excited mercury atoms <b>de-excite</b> and emit photons, mostly <b>ultraviolet</b> (invisible, and harmful).</li>
+    <li>The phosphor coating <b>absorbs</b> the UV photons, so its atoms are excited to high energy levels.</li>
+    <li>The phosphor atoms de-excite in <b>several smaller steps</b>, so they emit lower-energy photons of <b>visible light</b>.</li>
+  </ol>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 308" role="img" aria-label="Fluorescent tube: a glass tube with an electrode at each end, connected to a high p.d., containing mercury vapour at low pressure, with a phosphor coating on the inside. Flow chart: high p.d. accelerates electrons; electrons hit mercury atoms, ionising some and exciting many; mercury atoms de-excite and emit UV; the phosphor absorbs the UV and is excited; the phosphor de-excites in smaller steps and emits visible light.">
+      <rect x="196" y="2" width="88" height="18" rx="4" class="box"/>
+      <text x="240" y="11" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">high p.d.</text>
+      <polyline points="46,48 46,11 196,11" class="ln"/>
+      <polyline points="284,11 434,11 434,48" class="ln"/>
+      <rect x="22" y="26" width="436" height="60" rx="30" class="box"/>
+      <rect x="28" y="32" width="424" height="48" rx="24" class="ln-d"/>
+      <rect x="40" y="48" width="12" height="16" rx="2" class="box-a"/>
+      <rect x="428" y="48" width="12" height="16" rx="2" class="box-a"/>
+      <circle cx="84" cy="62" r="2.5" class="dot"/>
+      <circle cx="112" cy="50" r="2.5" class="dot"/>
+      <circle cx="136" cy="66" r="2.5" class="dot"/>
+      <circle cx="344" cy="50" r="2.5" class="dot"/>
+      <circle cx="372" cy="66" r="2.5" class="dot"/>
+      <circle cx="400" cy="52" r="2.5" class="dot"/>
+      <text x="240" y="57" text-anchor="middle" dominant-baseline="middle" class="t-s">mercury vapour at low pressure</text>
+      <text x="46" y="100" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">electrode</text>
+      <line x1="300" y1="80" x2="300" y2="93" class="ln"/>
+      <text x="300" y="101" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">phosphor coating on inside of glass</text>
+      <rect x="40" y="116" width="400" height="26" rx="6" class="box"/>
+      <text x="240" y="129" text-anchor="middle" dominant-baseline="middle" class="t-s"><tspan class="t-b">1</tspan>  A high p.d. accelerates free electrons through the tube</text>
+      <line x1="240" y1="142" x2="240" y2="150" class="ln"/>
+      <polygon class="ah" points="240,156 236,149 244,149"/>
+      <rect x="40" y="156" width="400" height="26" rx="6" class="box"/>
+      <text x="240" y="169" text-anchor="middle" dominant-baseline="middle" class="t-s"><tspan class="t-b">2</tspan>  Electrons hit mercury atoms: some ionised, many excited</text>
+      <line x1="240" y1="182" x2="240" y2="190" class="ln"/>
+      <polygon class="ah" points="240,196 236,189 244,189"/>
+      <rect x="40" y="196" width="400" height="26" rx="6" class="box-w"/>
+      <text x="240" y="209" text-anchor="middle" dominant-baseline="middle" class="t-s"><tspan class="t-b">3</tspan>  Excited mercury atoms de-excite and emit UV photons</text>
+      <line x1="240" y1="222" x2="240" y2="230" class="ln"/>
+      <polygon class="ah" points="240,236 236,229 244,229"/>
+      <rect x="40" y="236" width="400" height="26" rx="6" class="box-w"/>
+      <text x="240" y="249" text-anchor="middle" dominant-baseline="middle" class="t-s"><tspan class="t-b">4</tspan>  The phosphor coating absorbs the UV: its atoms are excited</text>
+      <line x1="240" y1="262" x2="240" y2="270" class="ln"/>
+      <polygon class="ah" points="240,276 236,269 244,269"/>
+      <rect x="40" y="276" width="400" height="26" rx="6" class="box-g"/>
+      <text x="240" y="289" text-anchor="middle" dominant-baseline="middle" class="t-s"><tspan class="t-b">5</tspan>  Phosphor atoms de-excite in smaller steps: visible light</text>
+    </svg></div>
+    <figcaption>Inside a fluorescent tube: mercury turns the electrons' kinetic energy into UV, and the phosphor turns the UV into visible light.</figcaption>
+  </figure>
+
+  <h4>3.5 Energy levels and spectra <span class="sp">3.2.2.3</span></h4>
+  <p>Light can be split into its separate wavelengths (a <b>spectrum</b>) with a prism or a diffraction grating.</p>
+  <ul>
+    <li>A hot solid, such as a lamp filament, gives a <b>continuous spectrum</b>: all colours, with no gaps.</li>
+    <li>A glowing gas, such as hydrogen in a discharge tube, gives a <b>line emission spectrum</b>: a few sharp, bright lines of particular wavelengths on a dark background.</li>
+    <li>White light passed through a cool gas gives a <b>line absorption spectrum</b>: a continuous spectrum with dark lines at <b>exactly the same wavelengths</b> as that gas's emission lines.</li>
+  </ul>
+  <p><b>Why line spectra are evidence for energy levels.</b> Each line is light of one wavelength, so each line is one photon energy. A photon is emitted when an electron drops from a higher level to a lower one, so <span class="m">hf = E<sub>1</sub> − E<sub>2</sub></span>. <mark>Only certain photon energies are emitted, so electrons in atoms can only have certain <b>discrete</b> energies.</mark> If an electron could have any energy, a glowing gas would give a continuous spectrum. Each element has its own energy levels, so its own pattern of lines, like a fingerprint. This is how elements are identified, even in distant stars.</p>
+  <p><b>Absorption lines:</b> the atoms of the cool gas absorb only the photons whose energy exactly matches a jump between two of their levels. The excited atoms then re-emit photons, but in all directions, so much less light of those wavelengths carries on forward, and dark lines appear.</p>
+  <p><b>Energy-level diagrams.</b> Each level is a horizontal line, drawn to scale. The energy of an electron that has just been freed from the atom is taken as <b>zero</b> (the ionisation level), so every level inside the atom is <b>negative</b>. The ground state is the most negative, and its size is the ionisation energy: hydrogen's ground state is −13.6 eV, so its ionisation energy is 13.6 eV. The levels get closer together near zero. In questions, levels may be given in eV or in J.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 406" role="img" aria-label="Energy-level diagram for hydrogen drawn to scale: n = 1 at minus 13.6 eV, n = 2 at minus 3.40 eV, n = 3 at minus 1.51 eV, n = 4 at minus 0.85 eV, and the ionisation level at 0 at the top. Downward emission arrows: 2 to 1 is 10.2 eV ultraviolet, 3 to 1 is 12.1 eV ultraviolet, 3 to 2 is 1.89 eV red, 4 to 2 is 2.55 eV blue-green. An upward arrow from n = 1 to 0 shows the ionisation energy of 13.6 eV. Below, the visible emission spectrum shows bright lines at 410, 434, 486 and 656 nm, and the absorption spectrum shows dark lines at the same wavelengths.">
+      <line x1="96" y1="40" x2="330" y2="40" class="ln-d"/>
+      <line x1="96" y1="55.3" x2="330" y2="55.3" class="ln"/>
+      <line x1="96" y1="67.2" x2="330" y2="67.2" class="ln"/>
+      <line x1="96" y1="101.2" x2="330" y2="101.2" class="ln"/>
+      <line x1="96" y1="284.8" x2="330" y2="284.8" class="ln"/>
+      <text x="88" y="40" text-anchor="end" dominant-baseline="middle" class="t-s">n = ∞</text>
+      <text x="88" y="55.3" text-anchor="end" dominant-baseline="middle" class="t-s">n = 4</text>
+      <text x="88" y="67.2" text-anchor="end" dominant-baseline="middle" class="t-s">n = 3</text>
+      <text x="88" y="101.2" text-anchor="end" dominant-baseline="middle" class="t-s">n = 2</text>
+      <text x="88" y="284.8" text-anchor="end" dominant-baseline="middle" class="t-s">n = 1</text>
+      <text x="336" y="40" dominant-baseline="middle" class="t-s">0  ionisation level</text>
+      <text x="336" y="55.3" dominant-baseline="middle" class="t-s">−0.85 eV</text>
+      <text x="336" y="67.2" dominant-baseline="middle" class="t-s">−1.51 eV</text>
+      <text x="336" y="101.2" dominant-baseline="middle" class="t-s">−3.40 eV</text>
+      <text x="336" y="284.8" dominant-baseline="middle" class="t-s">−13.6 eV  ground state</text>
+      <line x1="118" y1="101.2" x2="118" y2="277" class="ln"/>
+      <polygon class="ah" points="118,284.8 114.5,276 121.5,276"/>
+      <text x="112" y="190" text-anchor="end" dominant-baseline="middle" class="t-s">10.2 eV</text>
+      <text x="112" y="204" text-anchor="end" dominant-baseline="middle" class="t-s t-m">UV</text>
+      <line x1="148" y1="67.2" x2="148" y2="277" class="ln"/>
+      <polygon class="ah" points="148,284.8 144.5,276 151.5,276"/>
+      <text x="154" y="190" dominant-baseline="middle" class="t-s">12.1 eV</text>
+      <text x="154" y="204" dominant-baseline="middle" class="t-s t-m">UV</text>
+      <line x1="200" y1="67.2" x2="200" y2="93" class="ln-a"/>
+      <polygon class="ah-a" points="200,101.2 196.5,92.4 203.5,92.4"/>
+      <text x="200" y="114" text-anchor="middle" dominant-baseline="middle" class="t-s">1.89 eV</text>
+      <text x="200" y="128" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">red</text>
+      <line x1="256" y1="55.3" x2="256" y2="93" class="ln-a"/>
+      <polygon class="ah-a" points="256,101.2 252.5,92.4 259.5,92.4"/>
+      <text x="256" y="114" text-anchor="middle" dominant-baseline="middle" class="t-s">2.55 eV</text>
+      <text x="256" y="128" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">blue-green</text>
+      <line x1="306" y1="284.8" x2="306" y2="49" class="ln-w"/>
+      <polygon class="ah-w" points="306,40 302.5,48.8 309.5,48.8"/>
+      <text x="314" y="190" dominant-baseline="middle" class="t-s t-w">ionisation</text>
+      <text x="314" y="204" dominant-baseline="middle" class="t-s t-w">13.6 eV</text>
+      <text x="260" y="314" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">Visible lines of hydrogen (all are drops to n = 2)</text>
+      <rect x="110" y="324" width="300" height="20" class="box-m"/>
+      <line x1="120" y1="324" x2="120" y2="344" class="ln-a"/>
+      <line x1="144" y1="324" x2="144" y2="344" class="ln-a"/>
+      <line x1="196" y1="324" x2="196" y2="344" class="ln-a"/>
+      <line x1="366" y1="324" x2="366" y2="344" class="ln-a"/>
+      <text x="102" y="334" text-anchor="end" dominant-baseline="middle" class="t-s">emission</text>
+      <text x="102" y="356" text-anchor="end" dominant-baseline="middle" class="t-s t-m">λ / nm</text>
+      <text x="120" y="356" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono">410</text>
+      <text x="144" y="356" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono">434</text>
+      <text x="196" y="356" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono">486</text>
+      <text x="366" y="356" text-anchor="middle" dominant-baseline="middle" class="t-s t-mono">656</text>
+      <rect x="110" y="366" width="300" height="20" class="box-a"/>
+      <line x1="120" y1="366" x2="120" y2="386" class="ln"/>
+      <line x1="144" y1="366" x2="144" y2="386" class="ln"/>
+      <line x1="196" y1="366" x2="196" y2="386" class="ln"/>
+      <line x1="366" y1="366" x2="366" y2="386" class="ln"/>
+      <text x="102" y="376" text-anchor="end" dominant-baseline="middle" class="t-s">absorption</text>
+      <text x="110" y="398" dominant-baseline="middle" class="t-s t-m">400 nm</text>
+      <text x="410" y="398" text-anchor="end" dominant-baseline="middle" class="t-s t-m">700 nm</text>
+    </svg></div>
+    <figcaption>Hydrogen's energy levels to scale, with 0 (the ionisation level) at the top. Each downward arrow emits one photon with hf = E<sub>1</sub> − E<sub>2</sub>. The 656 nm and 486 nm lines come from the red and blue-green drops shown; the 434 nm and 410 nm lines come from n = 5 and n = 6 dropping to n = 2. The absorption lines sit at exactly the same wavelengths.</figcaption>
+  </figure>
+  <p>The bigger the drop, the higher the frequency and the shorter the wavelength: <span class="m">λ = hc/(E<sub>1</sub> − E<sub>2</sub>)</span>. In hydrogen, drops to n = 1 give ultraviolet, drops to n = 2 give mostly visible light, and drops to n = 3 give infrared.</p>
+  <p><b>Worked example:</b> calculate the wavelength of the photon emitted when the electron in a hydrogen atom drops from n = 3 (−1.51 eV) to n = 2 (−3.40 eV).</p>
+  <div class="work">E<sub>1</sub> − E<sub>2</sub> = −1.51 − (−3.40) = 1.89 eV<br>
+  in joules: 1.89 × 1.60 × 10<sup>−19</sup> = 3.02 × 10<sup>−19</sup> J <span class="why">(convert to J before using h)</span><br>
+  f = (E<sub>1</sub> − E<sub>2</sub>)/h = 3.02 × 10<sup>−19</sup> ÷ 6.63 × 10<sup>−34</sup> = 4.56 × 10<sup>14</sup> Hz<br>
+  λ = c/f = 3.00 × 10<sup>8</sup> ÷ 4.56 × 10<sup>14</sup> = 6.58 × 10<sup>−7</sup> m = 658 nm <span class="why">(red; the measured value is 656 nm, the small difference comes from rounding)</span></div>
+  <div class="tip">"How many different photon energies can be emitted?" Count every possible downward jump, including the steps of a multi-step drop. From level n there are n(n − 1)/2: atoms excited to n = 4 can emit 6 different lines (4→3, 4→2, 4→1, 3→2, 3→1, 2→1).</div>
+
+  <h4>3.6 Wave–particle duality <span class="sp">3.2.2.4</span></h4>
+  <p>Light behaves as a <b>wave</b> in diffraction and interference, but as a stream of <b>particles</b> (photons) in the photoelectric effect. Neither model explains everything on its own, so light has a <b>dual nature</b>.</p>
+  <p>In 1924, de Broglie suggested the reverse: particles of matter, such as electrons, should also behave as waves. Every moving particle has a <b>de Broglie wavelength</b>:</p>
+  <div class="work">λ = h/p = h/mv<br><span class="why">λ = de Broglie wavelength (m), h = Planck constant (J s), p = mv = momentum (kg m s<sup>−1</sup>)</span></div>
+  <p><b>Evidence: electron diffraction.</b> A beam of electrons is fired through a thin film of graphite. The gaps between the carbon atoms (about 10<sup>−10</sup> m) are similar in size to the electrons' wavelength, so the electrons diffract and make a pattern of <b>rings</b> on a fluorescent screen. <mark>Diffraction is a wave property, so electron diffraction shows that particles can behave as waves.</mark> You don't need to know the details of the apparatus.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 216" role="img" aria-label="Electron diffraction tube: an electron gun accelerates a beam of electrons through a thin graphite film; the diffracted electrons spread out and hit a fluorescent screen. Front views of the screen show concentric rings: a lower accelerating p.d. gives a longer wavelength and bigger rings; a higher p.d. gives a shorter wavelength and smaller rings.">
+      <rect x="10" y="34" width="272" height="110" rx="14" class="box"/>
+      <rect x="24" y="80" width="8" height="20" rx="1" class="box-m"/>
+      <rect x="62" y="60" width="6" height="24" class="box-a"/>
+      <rect x="62" y="96" width="6" height="24" class="box-a"/>
+      <line x1="34" y1="90" x2="140" y2="90" class="ln-a"/>
+      <polygon class="ah-a" points="146,90 138,86.5 138,93.5"/>
+      <text x="106" y="78" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">electrons</text>
+      <rect x="148" y="68" width="5" height="44" class="box-a"/>
+      <line x1="153" y1="90" x2="268" y2="90" class="ln-a"/>
+      <line x1="153" y1="90" x2="268" y2="52" class="ln-d"/>
+      <line x1="153" y1="90" x2="268" y2="68" class="ln-d"/>
+      <line x1="153" y1="90" x2="268" y2="112" class="ln-d"/>
+      <line x1="153" y1="90" x2="268" y2="128" class="ln-d"/>
+      <rect x="268" y="42" width="4" height="96" class="box-m"/>
+      <text x="46" y="160" text-anchor="middle" dominant-baseline="middle" class="t-s">electron gun</text>
+      <text x="150" y="160" text-anchor="middle" dominant-baseline="middle" class="t-s">graphite film</text>
+      <text x="270" y="160" text-anchor="middle" dominant-baseline="middle" class="t-s">screen</text>
+      <text x="12" y="176" dominant-baseline="middle" class="t-s t-m">accelerating p.d. V</text>
+      <text x="380" y="16" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">screen seen from the front</text>
+      <circle cx="336" cy="64" r="30" class="box-m"/>
+      <circle cx="336" cy="64" r="10" class="ln-a"/>
+      <circle cx="336" cy="64" r="21" class="ln-a"/>
+      <circle cx="336" cy="64" r="3" class="dot-a"/>
+      <text x="376" y="50" dominant-baseline="middle" class="t-s t-b">lower p.d.</text>
+      <text x="376" y="64" dominant-baseline="middle" class="t-s">longer λ</text>
+      <text x="376" y="78" dominant-baseline="middle" class="t-s">bigger rings</text>
+      <circle cx="336" cy="140" r="30" class="box-m"/>
+      <circle cx="336" cy="140" r="6" class="ln-a"/>
+      <circle cx="336" cy="140" r="13" class="ln-a"/>
+      <circle cx="336" cy="140" r="3" class="dot-a"/>
+      <text x="376" y="126" dominant-baseline="middle" class="t-s t-b">higher p.d.</text>
+      <text x="376" y="140" dominant-baseline="middle" class="t-s">shorter λ</text>
+      <text x="376" y="154" dominant-baseline="middle" class="t-s">smaller rings</text>
+      <text x="240" y="204" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">rings = diffraction, a wave property, so electrons behave as waves</text>
+    </svg></div>
+    <figcaption>Faster electrons have more momentum, so a shorter de Broglie wavelength. They diffract less, so the rings are smaller.</figcaption>
+  </figure>
+  <p><b>How the amount of diffraction depends on momentum.</b> Diffraction is strongest when the wavelength is about the same size as the gap. If the accelerating p.d. is <b>increased</b>:</p>
+  <ul>
+    <li>the electrons move faster, so their <b>momentum</b> mv increases;</li>
+    <li>their de Broglie wavelength λ = h/mv gets <b>shorter</b>;</li>
+    <li>they diffract <b>less</b>, so the rings get <b>smaller</b> (closer to the centre and to each other).</li>
+  </ul>
+  <p>Lowering the p.d. does the opposite: lower momentum, longer wavelength, more diffraction, bigger rings.</p>
+  <p><b>Worked example:</b> find the de Broglie wavelength of an electron accelerated from rest through a p.d. of 150 V.</p>
+  <div class="work">E<sub>k</sub> = eV = 1.60 × 10<sup>−19</sup> × 150 = 2.40 × 10<sup>−17</sup> J <span class="why">(the electron gains 150 eV)</span><br>
+  v = √(2E<sub>k</sub>/m) = √(2 × 2.40 × 10<sup>−17</sup> ÷ 9.11 × 10<sup>−31</sup>) = 7.26 × 10<sup>6</sup> m s<sup>−1</sup><br>
+  p = mv = 9.11 × 10<sup>−31</sup> × 7.26 × 10<sup>6</sup> = 6.61 × 10<sup>−24</sup> kg m s<sup>−1</sup><br>
+  λ = h/p = 6.63 × 10<sup>−34</sup> ÷ 6.61 × 10<sup>−24</sup> = 1.0 × 10<sup>−10</sup> m <span class="why">(about the spacing of atoms, so strong diffraction)</span></div>
+  <p>Shortcut: <span class="m">p = √(2mE<sub>k</sub>)</span>, so <span class="m">λ = h/√(2meV)</span>. Compare an everyday object: a 0.16 kg ball at 30 m s<sup>−1</sup> has λ = 6.63 × 10<sup>−34</sup> ÷ (0.16 × 30) = 1.4 × 10<sup>−34</sup> m, far smaller than any gap, so it never shows noticeable diffraction.</p>
+  <div class="hook">Bigger momentum, shorter wavelength, less diffraction. At the <b>same speed</b>, a proton has about 1840 times the momentum of an electron (it has that much more mass), so a much shorter wavelength. At the <b>same kinetic energy</b>, p = √(2mE<sub>k</sub>), so the heavier particle still has more momentum and the shorter wavelength.</div>
+  <div class="tw"><table>
+    <tr><th></th><th>Wave behaviour</th><th>Particle behaviour</th></tr>
+    <tr><td>Light</td><td>diffraction and interference</td><td>photoelectric effect (photons)</td></tr>
+    <tr><td>Electrons</td><td>electron diffraction</td><td>have mass and charge; deflected by electric and magnetic fields; hit the screen as separate spots</td></tr>
+  </table></div>
+  <div class="extra">Electron microscopes use the short wavelength of fast electrons to see much smaller detail than light microscopes can. The graphite film gives rings (not spots) because it is made of many tiny crystals pointing in all directions.</div>
+  <p><b>How scientific ideas change over time.</b> Our model of light and matter has changed several times, and each change was accepted only after careful checking.</p>
+  <div class="tw"><table>
+    <tr><th>When</th><th>Idea</th><th>Why</th></tr>
+    <tr><td>Late 1600s</td><td>Newton: light is a stream of tiny particles. Huygens: light is a wave.</td><td>Both could explain reflection and refraction. Newton's reputation made the particle idea more popular.</td></tr>
+    <tr><td>Early 1800s</td><td>Light is a wave</td><td>Young's double-slit experiment showed interference, which only waves can do.</td></tr>
+    <tr><td>1860s</td><td>Light is an electromagnetic wave</td><td>Maxwell's theory predicted electromagnetic waves travelling at the speed of light.</td></tr>
+    <tr><td>1905</td><td>Light is made of photons</td><td>The wave theory could not explain the photoelectric effect. Einstein used photons, building on Planck's 1900 idea that energy comes in packets (quanta).</td></tr>
+    <tr><td>1914–1916</td><td>Photon theory confirmed</td><td>Millikan's careful experiments agreed with Einstein's equation and gave a value for h.</td></tr>
+    <tr><td>1924–1927</td><td>Particles behave as waves</td><td>de Broglie's prediction (1924) was confirmed by electron diffraction experiments in 1927.</td></tr>
+  </table></div>
+  <p>A new idea is <b>published</b> in a scientific journal only after other experts have checked it (<b>peer review</b>). Its predictions are then <b>tested</b> by experiment, and the results are <b>repeated</b> independently by other scientists. Only when the evidence agrees does the <b>scientific community</b> accept (validate) the idea. Even then, it can change again if new evidence disagrees with it.</p>
+
+  <div class="ms">
+    <p class="q">State what is meant by the threshold frequency and the work function</p>
+    <ul>
+      <li>threshold frequency: the <b>minimum frequency</b> of (electromagnetic) radiation that causes electrons to be <b>emitted</b> from the surface of a metal</li>
+      <li>work function: the <b>minimum energy</b> needed for an electron to <b>escape</b> from the <b>surface</b> of a metal</li>
+      <li class="no">Not credited: "the energy needed to remove an electron" (no "minimum", no "surface")</li>
+    </ul>
+    <p class="q">Use the photon model to explain why there is a threshold frequency</p>
+    <ul>
+      <li>radiation consists of <b>photons</b>, each of energy <b>E = hf</b></li>
+      <li><b>one photon</b> is absorbed by <b>one electron</b>, transferring <b>all</b> its energy</li>
+      <li>an electron can escape only if <b>hf ≥ φ</b>, so the frequency must be at least <b>f<sub>0</sub> = φ/h</b></li>
+      <li class="no">Not credited: "the electrons need enough energy", with no mention of photons or φ</li>
+    </ul>
+    <p class="q">Explain why the wave theory of light cannot explain the photoelectric effect</p>
+    <ul>
+      <li>in wave theory, energy is <b>spread out</b> and arrives <b>continuously</b>; it depends on <b>intensity</b></li>
+      <li>so emission should happen at <b>any frequency</b> if the radiation is intense enough, or after enough time</li>
+      <li>weak radiation would cause a <b>time delay</b></li>
+      <li>but observed: a <b>threshold frequency</b> and <b>instant</b> emission</li>
+    </ul>
+    <p class="q">Explain the effect of increasing the intensity of the radiation (above f<sub>0</sub>)</p>
+    <ul>
+      <li>more <b>photons per second</b></li>
+      <li><b>more electrons</b> emitted per second (bigger photoelectric current)</li>
+      <li>E<sub>k(max)</sub> is <b>unchanged</b>, because the <b>energy of each photon</b> (hf) is unchanged</li>
+      <li class="no">Not credited: "the electrons gain more energy"</li>
+    </ul>
+    <p class="q">What can be found from a graph of E<sub>k(max)</sub> against frequency?</p>
+    <ul>
+      <li><b>gradient = h</b> (the Planck constant)</li>
+      <li><b>intercept on the frequency axis = f<sub>0</sub></b> (threshold frequency)</li>
+      <li><b>intercept on the E<sub>k</sub> axis = −φ</b> (minus the work function)</li>
+    </ul>
+    <p class="q">Explain the difference between excitation and ionisation</p>
+    <ul>
+      <li>excitation: an electron moves to a <b>higher energy level</b> and <b>stays in the atom</b></li>
+      <li>ionisation: an electron is <b>removed</b> from the atom, which becomes an <b>ion</b></li>
+      <li class="no">Not credited: "the electron gains energy" (true for both)</li>
+    </ul>
+    <p class="q">Explain how a fluorescent tube produces visible light</p>
+    <ul>
+      <li>electrons <b>collide</b> with mercury atoms, <b>exciting</b> them (and <b>ionising</b> some)</li>
+      <li>mercury atoms <b>de-excite</b> and emit <b>UV photons</b></li>
+      <li>the <b>phosphor coating absorbs</b> the UV; its atoms are excited</li>
+      <li>the phosphor de-excites in <b>smaller steps</b>, emitting <b>visible</b> photons</li>
+      <li class="no">Not credited: "the UV hits the coating and turns into light"</li>
+    </ul>
+    <p class="q">Explain how line spectra provide evidence for discrete energy levels</p>
+    <ul>
+      <li>each line has a <b>specific wavelength/frequency</b>, so a <b>specific photon energy</b></li>
+      <li>a photon is emitted when an electron moves to a <b>lower energy level</b>: <b>hf = E<sub>1</sub> − E<sub>2</sub></b></li>
+      <li>only certain energy differences occur, so electrons can only have <b>discrete</b> energies</li>
+      <li class="no">Not credited: "electrons orbit in shells", with no link to photon energies</li>
+    </ul>
+    <p class="q">Explain what electron diffraction shows, and how the pattern changes when the electrons' speed increases</p>
+    <ul>
+      <li><b>diffraction</b> is a <b>wave property</b>, so particles have a wave nature</li>
+      <li>greater speed: greater <b>momentum</b>, so a shorter <b>de Broglie wavelength</b> (λ = h/mv)</li>
+      <li><b>less diffraction</b>: the rings get <b>smaller</b> / closer together</li>
+    </ul>
+    <p class="q">Describe how a new theory, such as de Broglie's, becomes accepted</p>
+    <ul>
+      <li>it is published and checked by <b>peer review</b></li>
+      <li>its predictions are <b>tested</b> by experiment, and the results <b>repeated</b> independently</li>
+      <li>it is accepted once <b>validated</b> by the <b>scientific community</b></li>
+    </ul>
+  </div>
+  <div class="tip">Most lost marks in this chapter are unit slips. Before you use h = 6.63 × 10<sup>−34</sup> J s, turn every energy in eV into joules (× 1.60 × 10<sup>−19</sup>) and every wavelength in nm into metres (× 10<sup>−9</sup>). Then check that your answer is a sensible size.</div>
+  <div class="exq" data-total="31"><ol>
+    <li>
+      <p class="eq">Explain why no electrons are emitted from a metal surface when it is lit by radiation below the threshold frequency, however intense the radiation is. Explain why the wave theory of light cannot account for this. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 4</p>
+        <ul>
+          <li>radiation consists of <b>photons</b>, each of energy <b>E = hf</b> <span class="m1">(1)</span></li>
+          <li>each electron absorbs <b>one photon</b>, gaining all of its energy <span class="m1">(1)</span></li>
+          <li>below f<sub>0</sub>, <b>hf &lt; φ</b>, so no electron gains enough energy to escape <span class="m1">(1)</span></li>
+          <li>greater intensity means <b>more photons per second</b>, but the energy of <b>each photon is unchanged</b> <span class="m1">(1)</span></li>
+          <li>wave theory: energy arrives <b>continuously</b> and increases with <b>intensity</b>, so electrons should eventually gain enough energy at <b>any frequency</b> <span class="m1">(1)</span></li>
+          <li class="no">Not credited: "the light doesn't have enough energy" (no reference to individual photons)</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Ultraviolet radiation of wavelength 220 nm is directed at a metal surface with a work function of 4.3 eV.</p>
+      <p class="eq pt">(a) Show that the energy of each photon is about 5.7 eV. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Calculate the maximum kinetic energy of the photoelectrons, in J. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(c) State the stopping potential. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(d) Calculate the threshold frequency of the metal. <span class="mk">[2 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 2 marks; (b) 2 marks; (c) 1 mark; (d) 2 marks</p>
+        <ul>
+          <li>(a) E = hc/λ = 6.63 × 10<sup>−34</sup> × 3.00 × 10<sup>8</sup> ÷ 220 × 10<sup>−9</sup> = <b>9.04 × 10<sup>−19</sup> J</b> <span class="m1">(1)</span></li>
+          <li>(a) ÷ 1.60 × 10<sup>−19</sup> = <b>5.65 eV</b> (≈ 5.7 eV) <span class="m1">(1)</span></li>
+          <li>(b) E<sub>k(max)</sub> = hf − φ = 5.65 − 4.3 = <b>1.35 eV</b> <span class="m1">(1)</span></li>
+          <li>(b) × 1.60 × 10<sup>−19</sup> = <b>2.2 × 10<sup>−19</sup> J</b> (allow 2.24 × 10<sup>−19</sup> J from 5.7 eV) <span class="m1">(1)</span></li>
+          <li>(c) V<sub>s</sub> = E<sub>k(max)</sub>/e = <b>1.35 V</b> (allow 1.3–1.4 V) <span class="m1">(1)</span></li>
+          <li>(d) φ = 4.3 × 1.60 × 10<sup>−19</sup> = <b>6.88 × 10<sup>−19</sup> J</b> <span class="m1">(1)</span></li>
+          <li>(d) f<sub>0</sub> = φ/h = 6.88 × 10<sup>−19</sup> ÷ 6.63 × 10<sup>−34</sup> = <b>1.0 × 10<sup>15</sup> Hz</b> <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A fluorescent tube contains mercury vapour at low pressure and has a phosphor coating on the inside of the glass. Explain how the tube produces visible light. Refer to ionisation, excitation and de-excitation in your answer. <span class="mk">[6 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 6</p>
+        <ul>
+          <li>a high p.d. <b>accelerates electrons</b> through the tube <span class="m1">(1)</span></li>
+          <li>the electrons <b>collide</b> with mercury atoms <span class="m1">(1)</span></li>
+          <li>some mercury atoms are <b>ionised</b>, releasing more free electrons, which keeps the current flowing <span class="m1">(1)</span></li>
+          <li>mercury atoms are <b>excited</b>: their electrons move to <b>higher energy levels</b> <span class="m1">(1)</span></li>
+          <li>the mercury atoms <b>de-excite</b>, emitting <b>UV photons</b> <span class="m1">(1)</span></li>
+          <li>the UV photons are <b>absorbed</b> by the <b>phosphor</b>, exciting its atoms <span class="m1">(1)</span></li>
+          <li>the phosphor atoms de-excite in <b>several smaller steps</b>, emitting <b>visible</b> photons <span class="m1">(1)</span></li>
+          <li class="no">Not credited: "the mercury glows" or "the UV turns into visible light" with no absorption or de-excitation</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Some energy levels of the hydrogen atom are shown in the table.</p>
+      <div class="tw"><table>
+        <tr><th>Level</th><th class="m">n = 1</th><th class="m">n = 2</th><th class="m">n = 3</th><th class="m">n = 4</th></tr>
+        <tr><th>Energy / eV</th><td class="m">−13.6</td><td class="m">−3.40</td><td class="m">−1.51</td><td class="m">−0.85</td></tr>
+      </table></div>
+      <p class="eq pt">(a) Calculate the wavelength of the photon emitted when an electron drops from n = 3 to n = 1. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) State how many different photon energies can be emitted by atoms that have been excited to n = 4. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(c) A photon of energy 11.0 eV and an electron with kinetic energy 11.0 eV each strike a hydrogen atom in its ground state. Explain why the photon is not absorbed but the electron can excite the atom, and state the kinetic energy of the electron afterwards. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark per step, max 3; (b) 1 mark; (c) 1 mark per point, max 3</p>
+        <ul>
+          <li>(a) energy difference = −1.51 − (−13.6) = <b>12.09 eV</b> (12.1 eV) <span class="m1">(1)</span></li>
+          <li>(a) × 1.60 × 10<sup>−19</sup> = <b>1.93 × 10<sup>−18</sup> J</b> <span class="m1">(1)</span></li>
+          <li>(a) λ = hc/ΔE = 6.63 × 10<sup>−34</sup> × 3.00 × 10<sup>8</sup> ÷ 1.93 × 10<sup>−18</sup> = <b>1.03 × 10<sup>−7</sup> m</b> <span class="m1">(1)</span></li>
+          <li>(b) <b>6</b> <span class="m1">(1)</span></li>
+          <li>(c) a photon is absorbed only if its energy <b>exactly equals</b> the difference between two levels (it gives all or nothing) <span class="m1">(1)</span></li>
+          <li>(c) 11.0 eV matches no jump from the ground state (<b>10.2 eV</b> to n = 2, 12.1 eV to n = 3) and is less than the ionisation energy of 13.6 eV <span class="m1">(1)</span></li>
+          <li>(c) the electron can give <b>part</b> of its energy: 10.2 eV excites the atom to n = 2, leaving it <b>0.8 eV</b> of kinetic energy <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">In an electron diffraction tube, electrons are accelerated from rest through a p.d. of 3.0 kV and then pass through a thin graphite film. A pattern of rings appears on the screen.</p>
+      <p class="eq pt">(a) Explain what the rings show about the nature of electrons. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(b) Calculate the de Broglie wavelength of the electrons. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(c) The accelerating p.d. is increased. Explain how and why the ring pattern changes. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark; (b) 1 mark per step, max 3; (c) 1 mark per point, max 3</p>
+        <ul>
+          <li>(a) the rings are a <b>diffraction</b> pattern; diffraction is a <b>wave</b> property, so electrons have a wave nature <span class="m1">(1)</span></li>
+          <li>(b) E<sub>k</sub> = eV = 1.60 × 10<sup>−19</sup> × 3.0 × 10<sup>3</sup> = <b>4.8 × 10<sup>−16</sup> J</b> <span class="m1">(1)</span></li>
+          <li>(b) p = √(2mE<sub>k</sub>) = √(2 × 9.11 × 10<sup>−31</sup> × 4.8 × 10<sup>−16</sup>) = <b>2.96 × 10<sup>−23</sup> kg m s<sup>−1</sup></b> (or v = 3.25 × 10<sup>7</sup> m s<sup>−1</sup>) <span class="m1">(1)</span></li>
+          <li>(b) λ = h/p = 6.63 × 10<sup>−34</sup> ÷ 2.96 × 10<sup>−23</sup> = <b>2.2 × 10<sup>−11</sup> m</b> <span class="m1">(1)</span></li>
+          <li>(c) the electrons are faster, so they have greater <b>momentum</b> <span class="m1">(1)</span></li>
+          <li>(c) their de Broglie wavelength <b>decreases</b> (λ = h/mv) <span class="m1">(1)</span></li>
+          <li>(c) <b>less diffraction</b>, so the rings get <b>smaller</b> (smaller radius, closer together) <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+  </ol></div>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+
+</div></main>
+</body>
+</html>
