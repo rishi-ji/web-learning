@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 2 Quadratics · Edexcel A Level Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+<style>
+.m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .92em; line-height: 1.15; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+.sqrt { white-space: nowrap; }
+.sqrt > span { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
+.work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
+.work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · Edexcel A Level Maths (9MA0) · Pure Year 1</p>
+<div class="paper" data-paper="1">
+<section class="topic" id="maths-ch2" data-code="Ch 2">
+  <div class="thead"><span class="code">Ch 2</span><h3>Quadratics</h3></div>
+  <p class="gist">A quadratic is an expression like ax² + bx + c. You will solve quadratic equations in several ways, sketch their ∪ and ∩ shaped graphs, use the discriminant b² − 4ac to count the roots, and use quadratics to model real situations.</p>
+  <div class="pre"><ul>
+    <li><span class="gcse">GCSE</span> Solving a quadratic equation by factorising and with the quadratic formula, and plotting a curve from a table of values. This chapter takes both further.</li>
+    <li><a href="algebraic-expressions.html">Ch 1 Algebraic expressions</a>: factorising ax² + bx + c (find two numbers that multiply to ac and add to b) and the difference of two squares. Simplifying surds (√40 = √4 × √10 = 2√10) and index laws such as x<sup>1/2</sup> = √x.</li>
+  </ul></div>
+
+  <h4>Solving quadratic equations <span class="sp">§2.1 · spec 2.3</span></h4>
+  <dl class="terms">
+    <dt>Quadratic equation</dt><dd>An equation that can be written as <span class="m">ax² + bx + c = 0</span>, where a, b and c are numbers and <span class="m">a ≠ 0</span>. The highest power of x is 2.</dd>
+    <dt>Coefficient</dt><dd>The number in front of a term. In 3x² − 5x + 2, a = 3, b = −5 and c = 2: keep the sign with the number.</dd>
+    <dt>Root (solution)</dt><dd>A value of x that makes the equation true. A quadratic equation has <b>two, one or no</b> real roots.</dd>
+  </dl>
+  <p><b>Method 1: factorising.</b> Rearrange so that one side is 0, factorise, then set each bracket equal to 0. This works because if two things multiply to give 0, one of them must be 0.</p>
+  <div class="work">x² + 3x − 10 = 0<br>(x + 5)(x − 2) = 0 <span class="why">(+5 and −2 multiply to −10 and add to +3)</span><br>x + 5 = 0 or x − 2 = 0<br>x = −5 or x = 2</div>
+  <div class="work">6x² + 7x − 3 = 0 <span class="why">(ac = 6 × −3 = −18: use +9 and −2, which add to +7)</span><br>6x² + 9x − 2x − 3 = 0<br>3x(2x + 3) − 1(2x + 3) = 0<br>(3x − 1)(2x + 3) = 0<br>x = <span class="frac"><span>1</span><span>3</span></span> or x = −<span class="frac"><span>3</span><span>2</span></span></div>
+  <p>Never divide both sides by x: you lose the root x = 0. Instead: <span class="m">x² = 4x</span> → <span class="m">x² − 4x = 0</span> → <span class="m">x(x − 4) = 0</span> → x = 0 or x = 4.</p>
+  <p><b>Method 2: square roots.</b> If the equation is (something)² = number, square root both sides and write <b>±</b>, because every positive number has <u>two</u> square roots.</p>
+  <div class="work">(2x − 3)² = 25<br>2x − 3 = ±5 <span class="why">(+5 and −5)</span><br>2x = 8 or 2x = −2<br>x = 4 or x = −1</div>
+  <p><b>Method 3: the quadratic formula.</b> It works for every quadratic, including ones that don't factorise. The solutions of ax² + bx + c = 0 are:</p>
+  <p><mark><span class="m">x = <span class="frac"><span>−b ± <span class="sqrt">√<span>b² − 4ac</span></span></span><span>2a</span></span></span></mark></p>
+  <div class="work">Solve 2x² − 4x − 3 = 0, giving exact answers.<br>a = 2, b = −4, c = −3 <span class="why">(write these down first: signs matter)</span><br>x = <span class="frac"><span>4 ± √((−4)² − 4 × 2 × (−3))</span><span>2 × 2</span></span> = <span class="frac"><span>4 ± √40</span><span>4</span></span><br>= <span class="frac"><span>4 ± 2√10</span><span>4</span></span> <span class="why">(√40 = √4 × √10 = 2√10)</span><br>x = 1 ± <span class="frac"><span>√10</span><span>2</span></span> <span class="why">(exact form)</span><br>x = 2.58 or x = −0.581 <span class="why">(3 s.f., only if decimals are asked for)</span></div>
+  <p><b>Using a calculator:</b> your calculator can solve quadratics, which is a good way to check. But when a question asks for exact answers, says "show that", or says solutions relying on calculator technology are not acceptable, you must write the algebra.</p>
+  <p><b>Equations in a function of x ("hidden quadratics").</b> Some equations are quadratics in disguise: one power is double the other. Replace the smaller power with a new letter u, solve the quadratic in u, then turn each u back into x.</p>
+  <div class="tw"><table>
+    <tr><th>Equation contains</th><th>Let</th><th>Then</th></tr>
+    <tr><td>x⁴ and x²</td><td>u = x²</td><td>x⁴ = u²</td></tr>
+    <tr><td>x⁶ and x³</td><td>u = x³</td><td>x⁶ = u²</td></tr>
+    <tr><td>x and x<sup>1/2</sup> (= √x)</td><td>u = x<sup>1/2</sup></td><td>x = u²</td></tr>
+    <tr><td>x<sup>2/3</sup> and x<sup>1/3</sup></td><td>u = x<sup>1/3</sup></td><td>x<sup>2/3</sup> = u²</td></tr>
+    <tr><td>(x + 1)² and (x + 1)</td><td>u = x + 1</td><td>(x + 1)² = u²</td></tr>
+  </table></div>
+  <div class="work">x⁴ − 5x² + 4 = 0<br>Let u = x²: u² − 5u + 4 = 0<br>(u − 1)(u − 4) = 0 → u = 1 or u = 4<br>x² = 1 or x² = 4 <span class="why">(go back to x)</span><br>x = ±1 or x = ±2 <span class="why">(four solutions: −2, −1, 1, 2)</span></div>
+  <div class="work">x − 5x<sup>1/2</sup> + 6 = 0<br>Let u = x<sup>1/2</sup>, so x = u²: u² − 5u + 6 = 0<br>(u − 2)(u − 3) = 0 → u = 2 or u = 3<br>x<sup>1/2</sup> = 2 → x = 4; x<sup>1/2</sup> = 3 → x = 9 <span class="why">(square both sides)</span></div>
+  <p>Check that each value of u is possible. √x can't be negative, so in x + 2√x − 8 = 0, (u + 4)(u − 2) = 0 gives u = −4 (<b>reject</b>, because √x ≥ 0) or u = 2, so x = 4 only. In the same way, x² = −3 has no real solutions.</p>
+  <div class="tip">How Edexcel marks: <b>M1</b> is a method mark; <b>A1</b> is an accuracy mark that needs the M mark before it; <b>B1</b> is a mark on its own; <b>dM1</b> is a method mark that needs the previous M mark. "ft" (follow through) lets you score using your own earlier wrong answer, "oe" means "or equivalent" and "cso" means "correct solution only". The M1 for solving a 3-term quadratic is for brackets whose numbers multiply to give c, the correct formula with your a, b and c, or completing the square. If you quote the formula, it must be right.</div>
+
+  <h4>Completing the square <span class="sp">§2.2 · spec 2.3</span></h4>
+  <p><b>Completing the square</b> rewrites a quadratic as a squared bracket plus a number. This is called <b>completed square form</b>. It is used to solve equations, find turning points and find the range of a function.</p>
+  <p><mark><span class="m">x² + bx = (x + <span class="frac"><span>b</span><span>2</span></span>)² − (<span class="frac"><span>b</span><span>2</span></span>)²</span></mark></p>
+  <div class="hook">"Halve it, square it, take it away": half of b goes in the bracket, then take away (b ÷ 2)², because expanding the bracket adds that extra number.</div>
+  <div class="work">x² + 8x + 3<br>= (x + 4)² − 4² + 3 <span class="why">(half of 8 is 4; take away 4² = 16)</span><br>= (x + 4)² − 13</div>
+  <div class="work">x² − 3x + 1<br>= (x − <span class="frac"><span>3</span><span>2</span></span>)² − <span class="frac"><span>9</span><span>4</span></span> + 1 <span class="why">(half of −3 is −3/2; (3/2)² = 9/4)</span><br>= (x − <span class="frac"><span>3</span><span>2</span></span>)² − <span class="frac"><span>5</span><span>4</span></span></div>
+  <p><b>When a ≠ 1:</b> take a out as a factor of the x² and x terms <u>only</u>, complete the square inside the bracket, then multiply back. In general, <span class="m">ax² + bx + c = a(x + <span class="frac"><span>b</span><span>2a</span></span>)² + c − <span class="frac"><span>b²</span><span>4a</span></span></span>.</p>
+  <div class="work">2x² − 12x + 7<br>= 2(x² − 6x) + 7 <span class="why">(factor 2 out of the first two terms)</span><br>= 2[(x − 3)² − 9] + 7 <span class="why">(complete the square inside)</span><br>= 2(x − 3)² − 18 + 7 <span class="why">(the 2 multiplies the −9 too)</span><br>= 2(x − 3)² − 11</div>
+  <div class="work">−x² + 6x − 2<br>= −(x² − 6x) − 2 <span class="why">(take out −1: the sign of 6x flips)</span><br>= −[(x − 3)² − 9] − 2<br>= −(x − 3)² + 9 − 2 = 7 − (x − 3)²</div>
+  <p><b>Solving by completing the square:</b> complete the square, move the number to the other side, square root (±), then rearrange. Leave answers in <b>exact form</b> (with surds) unless told otherwise.</p>
+  <div class="work">x² − 6x + 2 = 0<br>(x − 3)² − 9 + 2 = 0<br>(x − 3)² = 7<br>x − 3 = ±√7<br>x = 3 ± √7</div>
+  <div class="work">2x² + 8x − 5 = 0<br>2(x² + 4x) − 5 = 0<br>2[(x + 2)² − 4] − 5 = 0 → 2(x + 2)² − 13 = 0<br>(x + 2)² = <span class="frac"><span>13</span><span>2</span></span><br>x + 2 = ±<span class="sqrt">√<span><span class="frac"><span>13</span><span>2</span></span></span></span> = ±<span class="frac"><span>√26</span><span>2</span></span> <span class="why">(multiply top and bottom by √2)</span><br>x = −2 ± <span class="frac"><span>√26</span><span>2</span></span></div>
+  <p><b>Where the quadratic formula comes from:</b> complete the square on ax² + bx + c = 0.</p>
+  <div class="work">ax² + bx + c = 0<br>x² + <span class="frac"><span>b</span><span>a</span></span>x + <span class="frac"><span>c</span><span>a</span></span> = 0 <span class="why">(divide by a)</span><br>(x + <span class="frac"><span>b</span><span>2a</span></span>)² − <span class="frac"><span>b²</span><span>4a²</span></span> + <span class="frac"><span>c</span><span>a</span></span> = 0 <span class="why">(complete the square)</span><br>(x + <span class="frac"><span>b</span><span>2a</span></span>)² = <span class="frac"><span>b² − 4ac</span><span>4a²</span></span> <span class="why">(common denominator 4a²)</span><br>x + <span class="frac"><span>b</span><span>2a</span></span> = <span class="frac"><span>±√(b² − 4ac)</span><span>2a</span></span><br>x = <span class="frac"><span>−b ± √(b² − 4ac)</span><span>2a</span></span></div>
+
+  <h4>Functions <span class="sp">§2.3 · spec 2.3</span></h4>
+  <dl class="terms">
+    <dt>Function</dt><dd>A rule that turns each input into exactly <u>one</u> output. It is written f(x), said "f of x", e.g. f(x) = x² − 3x.</dd>
+    <dt>f(4)</dt><dd>The output when the input is 4: replace every x with 4. f(4) = 16 − 12 = 4.</dd>
+    <dt>Domain</dt><dd>The set of inputs (x values) the function is allowed to take. "x ∈ ℝ" means x can be any real number.</dd>
+    <dt>Range</dt><dd>The set of outputs (f(x) values) the function can give.</dd>
+    <dt>Roots of a function</dt><dd><mark>The roots of a function are the values of x for which f(x) = 0</mark>. On the graph of y = f(x), they are where the curve meets the x-axis.</dd>
+  </dl>
+  <div class="work">f(x) = x² − 3x. Find f(−2).<br>f(−2) = (−2)² − 3(−2) <span class="why">(put negative inputs in brackets)</span><br>= 4 + 6 = 10</div>
+  <div class="work">f(x) = 3 − 2x, with domain −2 ≤ x ≤ 3. Find the range.<br>f(−2) = 3 + 4 = 7 and f(3) = 3 − 6 = −3 <span class="why">(a straight line: the ends give the extremes)</span><br>Range: −3 ≤ f(x) ≤ 7</div>
+  <div class="work">Find the roots of f(x) = x⁶ + 7x³ − 8.<br>x⁶ + 7x³ − 8 = 0. Let u = x³: u² + 7u − 8 = 0<br>(u + 8)(u − 1) = 0 → u = −8 or u = 1<br>x³ = −8 → x = −2; x³ = 1 → x = 1 <span class="why">(a cube root of a negative number is fine)</span></div>
+  <p><b>Range of a quadratic:</b> complete the square. A squared bracket is never negative, so the smallest value of (x − p)² + q is q, when the bracket is 0.</p>
+  <div class="work">f(x) = x² − 6x + 10, x ∈ ℝ. Find the range.<br>f(x) = (x − 3)² − 9 + 10 = (x − 3)² + 1<br>(x − 3)² ≥ 0, so f(x) ≥ 1 <span class="why">(minimum value 1, when x = 3)</span><br>Range: f(x) ≥ 1. Since f(x) is never 0, f has no roots.</div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 282" role="img" aria-label="Graph of f(x) equals (x minus 3) squared plus 1: a U-shaped curve with minimum point (3, 1) and y-intercept (0, 10). The outputs start at 1 and go upwards, so the range is f(x) greater than or equal to 1">
+      <line x1="70" y1="239.3" x2="439" y2="239.3" class="ln"/>
+      <polygon class="ah" points="440,239.3 433,235.8 433,242.8"/>
+      <text x="445" y="239.3" dominant-baseline="middle" class="t-s t-b">x</text>
+      <line x1="135.8" y1="262" x2="135.8" y2="27" class="ln"/>
+      <polygon class="ah" points="135.8,26 132.3,33 139.3,33"/>
+      <text x="135.8" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">y</text>
+      <text x="128.8" y="249.3" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">O</text>
+      <line x1="135.8" y1="221.8" x2="259.1" y2="221.8" class="ln-d"/>
+      <line x1="135.8" y1="221.8" x2="135.8" y2="36.5" class="ln-w"/>
+      <polyline points="127.9,43.7 131.2,52.5 134.5,61.1 137.7,69.4 141,77.6 144.3,85.5 147.6,93.1 150.9,100.6 154.1,107.8 157.4,114.8 160.7,121.6 164,128.2 167.3,134.5 170.5,140.7 173.8,146.6 177.1,152.2 180.4,157.7 183.7,162.9 187,167.9 190.2,172.7 193.5,177.3 196.8,181.6 200.1,185.7 203.4,189.6 206.6,193.3 209.9,196.8 213.2,200 216.5,203 219.8,205.8 223,208.3 226.3,210.7 229.6,212.8 232.9,214.7 236.2,216.3 239.4,217.8 242.7,219 246,220 249.3,220.8 252.6,221.3 255.8,221.7 259.1,221.8 262.4,221.7 265.7,221.3 269,220.8 272.2,220 275.5,219 278.8,217.8 282.1,216.3 285.4,214.7 288.6,212.8 291.9,210.7 295.2,208.3 298.5,205.8 301.8,203 305,200 308.3,196.7 311.6,193.3 314.9,189.6 318.2,185.7 321.4,181.6 324.7,177.3 328,172.7 331.3,167.9 334.6,162.9 337.8,157.7 341.1,152.2 344.4,146.5 347.7,140.6 351,134.5 354.2,128.2 357.5,121.6 360.8,114.8 364.1,107.8 367.4,100.6 370.6,93.1 373.9,85.4 377.2,77.5 380.5,69.4 383.8,61.1 387,52.5 390.3,43.7" class="ln-a"/>
+      <circle cx="259.1" cy="221.8" r="3.4" class="dot-a"/>
+      <circle cx="135.8" cy="64.5" r="3.4" class="dot-a"/>
+      <circle cx="135.8" cy="221.8" r="3" class="dot"/>
+      <text x="127.8" y="76.5" text-anchor="end" dominant-baseline="middle" class="t-s t-b">(0, 10)</text>
+      <text x="259.1" y="205.8" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">(3, 1)</text>
+      <text x="127.8" y="221.8" text-anchor="end" dominant-baseline="middle" class="t-s">1</text>
+      <text x="125.8" y="134.4" text-anchor="end" dominant-baseline="middle" class="t-s t-w">range:</text>
+      <text x="125.8" y="152.4" text-anchor="end" dominant-baseline="middle" class="t-w">f(x) ≥ 1</text>
+      <text x="259.1" y="59.2" text-anchor="middle" dominant-baseline="middle" class="t-a">f(x) = (x − 3)² + 1</text>
+    </svg></div>
+    <figcaption>f(x) = x² − 6x + 10 = (x − 3)² + 1. The lowest output is 1, at the minimum point (3, 1), so the range is f(x) ≥ 1 (the outputs marked on the y-axis).</figcaption>
+  </figure>
+  <div class="tip">Write a range using f(x) or y, never x: "f(x) ≥ 1", not "x ≥ 1". The domain is about the inputs x; the range is about the outputs f(x). You meet both again in Year 2.</div>
+
+  <h4>Quadratic graphs <span class="sp">§2.4 · spec 2.3, 2.7</span></h4>
+  <p>The graph of y = ax² + bx + c is a smooth, symmetrical curve called a <b>parabola</b>. To sketch it, find these features and label them with coordinates:</p>
+  <div class="tw"><table>
+    <tr><th>Feature</th><th>How to find it</th><th>For y = x² − 4x − 5</th></tr>
+    <tr><td>Shape</td><td>a &gt; 0 → ∪ (minimum point); a &lt; 0 → ∩ (maximum point)</td><td>a = 1 &gt; 0 → ∪</td></tr>
+    <tr><td>y-intercept</td><td>put x = 0 → the point (0, c)</td><td>(0, −5)</td></tr>
+    <tr><td>x-intercepts (roots)</td><td>solve ax² + bx + c = 0</td><td>(x + 1)(x − 5) = 0 → (−1, 0) and (5, 0)</td></tr>
+    <tr><td>Turning point (vertex)</td><td>complete the square: y = a(x + p)² + q → (−p, q)</td><td>(x − 2)² − 9 → (2, −9)</td></tr>
+    <tr><td>Line of symmetry</td><td>the vertical line through the turning point, x = −p (also x = −b ÷ 2a)</td><td>x = 2</td></tr>
+  </table></div>
+  <p><mark>If y = a(x + p)² + q, the turning point is (−p, q)</mark>. Watch the sign: (x − 2)² gives x = +2, the <u>opposite</u> sign to the one in the bracket, because that is the x value that makes the bracket 0.</p>
+  <div class="work">Sketch y = x² − 4x − 5.<br>a = 1 &gt; 0, so ∪ shape<br>x = 0: y = −5 → (0, −5)<br>(x + 1)(x − 5) = 0 → (−1, 0) and (5, 0)<br>x² − 4x − 5 = (x − 2)² − 4 − 5 = (x − 2)² − 9 → minimum point (2, −9)</div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 316" role="img" aria-label="Graph of y equals x squared minus 4x minus 5: a U-shaped parabola crossing the x-axis at minus 1 and 5, the y-axis at minus 5, with minimum turning point at (2, minus 9) on the line of symmetry x equals 2">
+      <line x1="40" y1="141.9" x2="449" y2="141.9" class="ln"/>
+      <polygon class="ah" points="450,141.9 443,138.4 443,145.4"/>
+      <text x="455" y="141.9" dominant-baseline="middle" class="t-s t-b">x</text>
+      <line x1="158.3" y1="286" x2="158.3" y2="25" class="ln"/>
+      <polygon class="ah" points="158.3,24 154.8,31 161.8,31"/>
+      <text x="158.3" y="16" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">y</text>
+      <text x="151.3" y="151.9" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">O</text>
+      <line x1="237.1" y1="29.2" x2="237.1" y2="259.8" class="ln-d"/>
+      <text x="243.1" y="31.9" text-anchor="start" dominant-baseline="middle" class="t-s t-m">x = 2</text>
+      <polyline points="73.6,34.5 77.7,45.6 81.8,56.5 85.9,67 90,77.3 94.1,87.3 98.1,97 102.2,106.4 106.3,115.6 110.4,124.5 114.5,133.1 118.6,141.4 122.7,149.4 126.8,157.1 130.8,164.6 134.9,171.8 139,178.7 143.1,185.3 147.2,191.6 151.3,197.7 155.4,203.5 159.5,209 163.5,214.2 167.6,219.1 171.7,223.7 175.8,228.1 179.9,232.2 184,236 188.1,239.5 192.1,242.8 196.2,245.7 200.3,248.4 204.4,250.8 208.5,252.9 212.6,254.7 216.7,256.3 220.8,257.5 224.8,258.5 228.9,259.2 233,259.7 237.1,259.8 241.2,259.7 245.3,259.2 249.4,258.5 253.5,257.5 257.5,256.3 261.6,254.7 265.7,252.9 269.8,250.8 273.9,248.4 278,245.7 282.1,242.8 286.2,239.5 290.2,236 294.3,232.2 298.4,228.1 302.5,223.8 306.6,219.1 310.7,214.2 314.8,209 318.9,203.5 322.9,197.7 327,191.7 331.1,185.3 335.2,178.7 339.3,171.8 343.4,164.6 347.5,157.2 351.5,149.4 355.6,141.4 359.7,133.1 363.8,124.5 367.9,115.6 372,106.5 376.1,97 380.2,87.3 384.2,77.3 388.3,67.1 392.4,56.5 396.5,45.7 400.6,34.5" class="ln-a"/>
+      <circle cx="118.8" cy="141.9" r="3.4" class="dot-a"/>
+      <circle cx="355.4" cy="141.9" r="3.4" class="dot-a"/>
+      <circle cx="158.3" cy="207.4" r="3.4" class="dot-a"/>
+      <circle cx="237.1" cy="259.8" r="3.4" class="dot-a"/>
+      <text x="112.8" y="154.9" text-anchor="end" dominant-baseline="middle" class="t-s t-b">(−1, 0)</text>
+      <text x="361.4" y="154.9" text-anchor="start" dominant-baseline="middle" class="t-s t-b">(5, 0)</text>
+      <text x="150.3" y="219.4" text-anchor="end" dominant-baseline="middle" class="t-s t-b">(0, −5)</text>
+      <text x="237.1" y="275.8" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">turning point (2, −9)</text>
+      <text x="327.8" y="225.7" text-anchor="start" dominant-baseline="middle" class="t-a">y = x² − 4x − 5</text>
+      <text x="327.8" y="244.7" text-anchor="start" dominant-baseline="middle" class="t-a">= (x − 2)² − 9</text>
+    </svg></div>
+    <figcaption>Sketch of y = x² − 4x − 5. Factorising gives the roots −1 and 5; x = 0 gives (0, −5); the completed square form (x − 2)² − 9 gives the turning point (2, −9), on the line of symmetry x = 2.</figcaption>
+  </figure>
+  <p><b>A ∩ example:</b> y = −x² + 2x + 3 = −[(x − 1)² − 1] + 3 = 4 − (x − 1)², so the <b>maximum</b> point is (1, 4). Roots: −(x + 1)(x − 3) = 0 → x = −1 or 3. y-intercept (0, 3).</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 258" role="img" aria-label="Two parabolas. Left: y equals x squared minus 2x minus 3, U-shaped because a is positive, with a minimum point at (1, minus 4). Right: y equals minus x squared plus 2x plus 3, n-shaped because a is negative, with a maximum point at (1, 4). Both cross the x-axis at minus 1 and 3">
+      <text x="117" y="12" text-anchor="middle" dominant-baseline="middle" class="t-b">a &gt; 0: ∪ shape</text>
+      <line x1="18" y1="132" x2="215" y2="132" class="ln"/>
+      <polygon class="ah" points="216,132 209,128.5 209,135.5"/>
+      <text x="221" y="132" dominant-baseline="middle" class="t-s t-b">x</text>
+      <line x1="89.5" y1="224" x2="89.5" y2="41" class="ln"/>
+      <polygon class="ah" points="89.5,40 86,47 93,47"/>
+      <text x="89.5" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">y</text>
+      <text x="82.5" y="142" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">O</text>
+      <polyline points="33.6,46.6 35.7,54 37.8,61.3 39.8,68.4 41.9,75.3 44,82 46.1,88.5 48.2,94.9 50.3,101 52.4,106.9 54.4,112.7 56.5,118.3 58.6,123.7 60.7,128.9 62.8,133.9 64.9,138.7 67,143.3 69,147.7 71.1,152 73.2,156.1 75.3,159.9 77.4,163.6 79.5,167.1 81.6,170.4 83.6,173.5 85.7,176.5 87.8,179.2 89.9,181.8 92,184.1 94.1,186.3 96.1,188.3 98.2,190.1 100.3,191.7 102.4,193.1 104.5,194.3 106.6,195.4 108.7,196.2 110.7,196.9 112.8,197.3 114.9,197.6 117,197.7 119.1,197.6 121.2,197.3 123.3,196.9 125.3,196.2 127.4,195.4 129.5,194.3 131.6,193.1 133.7,191.7 135.8,190.1 137.9,188.3 139.9,186.3 142,184.1 144.1,181.8 146.2,179.2 148.3,176.5 150.4,173.5 152.4,170.4 154.5,167.1 156.6,163.6 158.7,159.9 160.8,156.1 162.9,152 165,147.7 167,143.3 169.1,138.7 171.2,133.9 173.3,128.9 175.4,123.7 177.5,118.3 179.6,112.7 181.6,106.9 183.7,101 185.8,94.9 187.9,88.5 190,82 192.1,75.3 194.2,68.4 196.2,61.3 198.3,54 200.4,46.6" class="ln-a"/>
+      <circle cx="62" cy="132" r="3.4" class="dot-a"/>
+      <circle cx="172" cy="132" r="3.4" class="dot-a"/>
+      <circle cx="89.5" cy="181.3" r="3.4" class="dot-a"/>
+      <circle cx="117" cy="197.7" r="3.4" class="dot-a"/>
+      <text x="57" y="143" text-anchor="end" dominant-baseline="middle" class="t-s">−1</text>
+      <text x="177" y="143" text-anchor="start" dominant-baseline="middle" class="t-s">3</text>
+      <text x="83.5" y="190.3" text-anchor="end" dominant-baseline="middle" class="t-s">−3</text>
+      <text x="124" y="210.7" text-anchor="start" dominant-baseline="middle" class="t-s t-b">(1, −4) minimum</text>
+      <text x="117" y="246" text-anchor="middle" dominant-baseline="middle" class="t-a">y = x² − 2x − 3</text>
+      <text x="359" y="12" text-anchor="middle" dominant-baseline="middle" class="t-b">a &lt; 0: ∩ shape</text>
+      <line x1="260" y1="132" x2="457" y2="132" class="ln"/>
+      <polygon class="ah" points="458,132 451,128.5 451,135.5"/>
+      <text x="463" y="132" dominant-baseline="middle" class="t-s t-b">x</text>
+      <line x1="331.5" y1="224" x2="331.5" y2="41" class="ln"/>
+      <polygon class="ah" points="331.5,40 328,47 335,47"/>
+      <text x="331.5" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">y</text>
+      <text x="324.5" y="142" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">O</text>
+      <polyline points="275.6,217.4 277.7,210 279.8,202.7 281.8,195.6 283.9,188.7 286,182 288.1,175.5 290.2,169.1 292.3,163 294.4,157.1 296.4,151.3 298.5,145.7 300.6,140.3 302.7,135.1 304.8,130.1 306.9,125.3 309,120.7 311,116.3 313.1,112 315.2,107.9 317.3,104.1 319.4,100.4 321.5,96.9 323.6,93.6 325.6,90.5 327.7,87.5 329.8,84.8 331.9,82.2 334,79.9 336.1,77.7 338.1,75.7 340.2,73.9 342.3,72.3 344.4,70.9 346.5,69.7 348.6,68.6 350.7,67.8 352.7,67.1 354.8,66.7 356.9,66.4 359,66.3 361.1,66.4 363.2,66.7 365.3,67.1 367.3,67.8 369.4,68.6 371.5,69.7 373.6,70.9 375.7,72.3 377.8,73.9 379.9,75.7 381.9,77.7 384,79.9 386.1,82.2 388.2,84.8 390.3,87.5 392.4,90.5 394.4,93.6 396.5,96.9 398.6,100.4 400.7,104.1 402.8,107.9 404.9,112 407,116.3 409,120.7 411.1,125.3 413.2,130.1 415.3,135.1 417.4,140.3 419.5,145.7 421.6,151.3 423.6,157.1 425.7,163 427.8,169.1 429.9,175.5 432,182 434.1,188.7 436.2,195.6 438.2,202.7 440.3,210 442.4,217.4" class="ln-a"/>
+      <circle cx="304" cy="132" r="3.4" class="dot-a"/>
+      <circle cx="414" cy="132" r="3.4" class="dot-a"/>
+      <circle cx="331.5" cy="82.7" r="3.4" class="dot-a"/>
+      <circle cx="359" cy="66.3" r="3.4" class="dot-a"/>
+      <text x="299" y="121" text-anchor="end" dominant-baseline="middle" class="t-s">−1</text>
+      <text x="419" y="121" text-anchor="start" dominant-baseline="middle" class="t-s">3</text>
+      <text x="325.5" y="73.7" text-anchor="end" dominant-baseline="middle" class="t-s">3</text>
+      <text x="366" y="53.3" text-anchor="start" dominant-baseline="middle" class="t-s t-b">(1, 4) maximum</text>
+      <text x="359" y="246" text-anchor="middle" dominant-baseline="middle" class="t-a">y = −x² + 2x + 3</text>
+    </svg></div>
+    <figcaption>The sign of a sets the shape: a positive x² coefficient gives a ∪ with a minimum point; a negative one gives a ∩ with a maximum point. These two curves have the same roots, −1 and 3.</figcaption>
+  </figure>
+  <p><b>No roots:</b> y = 2x² + 4x + 5 = 2(x + 1)² + 3. The minimum point (−1, 3) is above the x-axis and the curve is ∪, so it never meets the x-axis. Label the turning point (−1, 3) and the y-intercept (0, 5).</p>
+  <p><b>Finding the equation from a graph:</b> if the roots are p and q, write y = a(x − p)(x − q), then use one more point to find a.</p>
+  <div class="work">A ∪ curve crosses the x-axis at 1 and 4, and the y-axis at (0, 8).<br>y = a(x − 1)(x − 4)<br>At (0, 8): 8 = a(−1)(−4) = 4a → a = 2<br>y = 2(x − 1)(x − 4) = 2x² − 10x + 8</div>
+
+  <h4>The discriminant <span class="sp">§2.5 · spec 2.3</span></h4>
+  <p>The <b>discriminant</b> of ax² + bx + c is <b>b² − 4ac</b>. It is the part under the square root in the quadratic formula, so it decides how many real roots there are: you can't square root a negative number, and ±√0 gives the same answer twice.</p>
+  <div class="tw"><table>
+    <tr><th>Discriminant</th><th>Roots of ax² + bx + c = 0</th><th>Graph of y = ax² + bx + c</th></tr>
+    <tr><td>b² − 4ac &gt; 0</td><td>two distinct (different) real roots</td><td>crosses the x-axis twice</td></tr>
+    <tr><td>b² − 4ac = 0</td><td>one repeated root ("equal roots")</td><td>touches the x-axis once: the turning point is on the axis</td></tr>
+    <tr><td>b² − 4ac &lt; 0</td><td>no real roots</td><td>doesn't meet the x-axis</td></tr>
+  </table></div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 244" role="img" aria-label="Three parabolas side by side. y equals x squared minus 4x plus 3 has discriminant 4, greater than 0, and crosses the x-axis twice at 1 and 3. y equals x squared minus 4x plus 4 has discriminant 0 and touches the x-axis once at 2. y equals x squared minus 4x plus 6 has discriminant minus 8, less than 0, and does not meet the x-axis; its minimum is (2, 2)">
+      <line x1="10" y1="132" x2="139" y2="132" class="ln"/>
+      <polygon class="ah" points="140,132 133,128.5 133,135.5"/>
+      <text x="145" y="132" dominant-baseline="middle" class="t-s t-b">x</text>
+      <line x1="30.2" y1="162" x2="30.2" y2="23" class="ln"/>
+      <polygon class="ah" points="30.2,22 26.7,29 33.7,29"/>
+      <text x="30.2" y="14" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">y</text>
+      <polyline points="15.3,30.4 16.8,36.3 18.3,41.9 19.8,47.5 21.3,52.9 22.8,58.1 24.3,63.2 25.7,68.2 27.2,73 28.7,77.6 30.2,82.2 31.7,86.5 33.2,90.7 34.7,94.8 36.2,98.7 37.7,102.5 39.2,106.1 40.7,109.6 42.2,112.9 43.7,116.1 45.1,119.1 46.6,122 48.1,124.7 49.6,127.3 51.1,129.7 52.6,132 54.1,134.2 55.6,136.2 57.1,138 58.6,139.7 60.1,141.3 61.6,142.7 63.1,143.9 64.6,145 66,146 67.5,146.8 69,147.5 70.5,148 72,148.4 73.5,148.6 75,148.7 76.5,148.6 78,148.4 79.5,148 81,147.5 82.5,146.8 84,146 85.4,145 86.9,143.9 88.4,142.7 89.9,141.3 91.4,139.7 92.9,138 94.4,136.2 95.9,134.2 97.4,132 98.9,129.7 100.4,127.3 101.9,124.7 103.4,122 104.9,119.1 106.3,116.1 107.8,112.9 109.3,109.6 110.8,106.1 112.3,102.5 113.8,98.7 115.3,94.8 116.8,90.7 118.3,86.5 119.8,82.2 121.3,77.6 122.8,73 124.3,68.2 125.7,63.2 127.2,58.1 128.7,52.9 130.2,47.5 131.7,41.9 133.2,36.3 134.7,30.4" class="ln-a"/>
+      <circle cx="52.6" cy="132" r="3.4" class="dot-a"/>
+      <circle cx="97.4" cy="132" r="3.4" class="dot-a"/>
+      <text x="48.6" y="143" text-anchor="end" dominant-baseline="middle" class="t-s">1</text>
+      <text x="101.4" y="143" text-anchor="start" dominant-baseline="middle" class="t-s">3</text>
+      <text x="75" y="182" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">b² − 4ac &gt; 0</text>
+      <text x="75" y="198" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">two distinct real roots</text>
+      <text x="75" y="216" text-anchor="middle" dominant-baseline="middle" class="t-s">y = x² − 4x + 3</text>
+      <text x="75" y="232" text-anchor="middle" dominant-baseline="middle" class="t-s t-m t-mono">16 − 12 = 4</text>
+      <line x1="169" y1="132" x2="298" y2="132" class="ln"/>
+      <polygon class="ah" points="299,132 292,128.5 292,135.5"/>
+      <text x="304" y="132" dominant-baseline="middle" class="t-s t-b">x</text>
+      <line x1="189.2" y1="162" x2="189.2" y2="23" class="ln"/>
+      <polygon class="ah" points="189.2,22 185.7,29 192.7,29"/>
+      <text x="189.2" y="14" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">y</text>
+      <polyline points="178.7,30.4 180,35.4 181.4,40.3 182.8,45 184.2,49.7 185.6,54.2 187,58.6 188.3,62.8 189.7,67 191.1,71 192.5,74.8 193.9,78.6 195.3,82.2 196.6,85.7 198,89.1 199.4,92.3 200.8,95.4 202.2,98.4 203.6,101.3 204.9,104 206.3,106.6 207.7,109.1 209.1,111.4 210.5,113.6 211.9,115.7 213.2,117.7 214.6,119.6 216,121.3 217.4,122.9 218.8,124.3 220.2,125.6 221.5,126.9 222.9,127.9 224.3,128.9 225.7,129.7 227.1,130.4 228.5,131 229.8,131.4 231.2,131.7 232.6,131.9 234,132 235.4,131.9 236.8,131.7 238.2,131.4 239.5,131 240.9,130.4 242.3,129.7 243.7,128.9 245.1,127.9 246.5,126.9 247.8,125.6 249.2,124.3 250.6,122.9 252,121.3 253.4,119.6 254.8,117.7 256.1,115.7 257.5,113.6 258.9,111.4 260.3,109.1 261.7,106.6 263.1,104 264.4,101.3 265.8,98.4 267.2,95.4 268.6,92.3 270,89.1 271.4,85.7 272.7,82.2 274.1,78.6 275.5,74.8 276.9,71 278.3,67 279.7,62.8 281,58.6 282.4,54.2 283.8,49.7 285.2,45 286.6,40.3 288,35.4 289.3,30.4" class="ln-a"/>
+      <circle cx="234" cy="132" r="3.4" class="dot-a"/>
+      <text x="234" y="144" text-anchor="middle" dominant-baseline="middle" class="t-s">2</text>
+      <text x="234" y="182" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">b² − 4ac = 0</text>
+      <text x="234" y="198" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">one repeated root</text>
+      <text x="234" y="216" text-anchor="middle" dominant-baseline="middle" class="t-s">y = x² − 4x + 4</text>
+      <text x="234" y="232" text-anchor="middle" dominant-baseline="middle" class="t-s t-m t-mono">16 − 16 = 0</text>
+      <line x1="328" y1="132" x2="457" y2="132" class="ln"/>
+      <polygon class="ah" points="458,132 451,128.5 451,135.5"/>
+      <text x="463" y="132" dominant-baseline="middle" class="t-s t-b">x</text>
+      <line x1="348.2" y1="162" x2="348.2" y2="23" class="ln"/>
+      <polygon class="ah" points="348.2,22 344.7,29 351.7,29"/>
+      <text x="348.2" y="14" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">y</text>
+      <polyline points="347.6,30.4 348.8,33.7 349.9,37 351,40.2 352.2,43.4 353.3,46.4 354.4,49.3 355.6,52.2 356.7,55 357.8,57.7 359,60.3 360.1,62.8 361.2,65.2 362.4,67.6 363.5,69.8 364.6,72 365.8,74.1 366.9,76.1 368,78 369.2,79.8 370.3,81.6 371.4,83.3 372.6,84.8 373.7,86.3 374.9,87.7 376,89.1 377.1,90.3 378.3,91.5 379.4,92.5 380.5,93.5 381.7,94.4 382.8,95.2 383.9,95.9 385.1,96.6 386.2,97.1 387.3,97.6 388.5,98 389.6,98.3 390.7,98.5 391.9,98.6 393,98.7 394.1,98.6 395.3,98.5 396.4,98.3 397.5,98 398.7,97.6 399.8,97.1 400.9,96.6 402.1,95.9 403.2,95.2 404.3,94.4 405.5,93.5 406.6,92.5 407.7,91.5 408.9,90.3 410,89.1 411.1,87.7 412.3,86.3 413.4,84.8 414.6,83.3 415.7,81.6 416.8,79.8 418,78 419.1,76.1 420.2,74.1 421.4,72 422.5,69.8 423.6,67.6 424.8,65.2 425.9,62.8 427,60.3 428.2,57.7 429.3,55 430.4,52.2 431.6,49.3 432.7,46.4 433.8,43.4 435,40.2 436.1,37 437.2,33.7 438.4,30.4" class="ln-a"/>
+      <circle cx="393" cy="98.7" r="3.4" class="dot"/>
+      <text x="393" y="110.7" text-anchor="middle" dominant-baseline="middle" class="t-s">(2, 2)</text>
+      <text x="393" y="182" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">b² − 4ac &lt; 0</text>
+      <text x="393" y="198" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">no real roots</text>
+      <text x="393" y="216" text-anchor="middle" dominant-baseline="middle" class="t-s">y = x² − 4x + 6</text>
+      <text x="393" y="232" text-anchor="middle" dominant-baseline="middle" class="t-s t-m t-mono">16 − 24 = −8</text>
+    </svg></div>
+    <figcaption>Only c changes, so the curve moves up. The discriminant goes from positive (crosses the x-axis twice) to zero (touches it once) to negative (misses it).</figcaption>
+  </figure>
+  <p><mark>b² − 4ac &gt; 0: two distinct real roots; b² − 4ac = 0: equal roots; b² − 4ac &lt; 0: no real roots</mark>. Read the wording carefully: "two <u>distinct</u> real roots" needs &gt; 0, but just "real roots" means b² − 4ac ≥ 0 (two different roots or one repeated root both count).</p>
+  <div class="work">x² + kx + 9 = 0 has equal roots. Find k.<br>a = 1, b = k, c = 9<br>b² − 4ac = 0 → k² − 36 = 0 <span class="why">(equal roots: = 0)</span><br>k² = 36 → k = ±6</div>
+  <div class="work">x² + 4x + k = 0 has two distinct real roots. Find the range of values of k.<br>b² − 4ac &gt; 0 → 16 − 4k &gt; 0<br>16 &gt; 4k → k &lt; 4</div>
+  <div class="work">2x² + 3x + k = 0 has real roots. Find the range of values of k.<br>b² − 4ac ≥ 0 → 9 − 8k ≥ 0 <span class="why">(real roots: ≥)</span><br>k ≤ <span class="frac"><span>9</span><span>8</span></span></div>
+  <div class="work">x² + kx + (k + 3) = 0 has no real roots. Find the range of values of k.<br>b² − 4ac &lt; 0 → k² − 4(k + 3) &lt; 0<br>k² − 4k − 12 &lt; 0<br>(k − 6)(k + 2) &lt; 0 <span class="why">(critical values −2 and 6)</span><br>−2 &lt; k &lt; 6 <span class="why">(a ∪ curve is below the axis between its roots)</span></div>
+  <p>The last step solves a <b>quadratic inequality</b>: see <a href="equations-and-inequalities.html">Ch 3 Equations and inequalities</a>. Sketch y = (k − 6)(k + 2): it is negative between its roots, −2 and 6.</p>
+  <p><b>"Show that … for all values of k":</b> find the discriminant, complete the square on it, then explain why it is always positive (or always negative).</p>
+  <div class="work">Prove that x² − 2kx + (k − 2) = 0 has two distinct real roots for all real k.<br>b² − 4ac = (−2k)² − 4(1)(k − 2) = 4k² − 4k + 8<br>= 4(k² − k + 2) = 4[(k − <span class="frac"><span>1</span><span>2</span></span>)² + <span class="frac"><span>7</span><span>4</span></span>] <span class="why">(complete the square)</span><br>(k − ½)² ≥ 0, so b² − 4ac ≥ 4 × <span class="frac"><span>7</span><span>4</span></span> = 7 &gt; 0<br>b² − 4ac &gt; 0 for all k, so there are always two distinct real roots.</div>
+  <p>If k multiplies x² (e.g. kx² + 8x + k = 0), the equation is only a quadratic when k ≠ 0, so questions often say "k is a non-zero constant".</p>
+
+  <h4>Modelling with quadratics <span class="sp">§2.6 · spec 2.3, 2.11</span></h4>
+  <p>A <b>mathematical model</b> is an equation that describes a real situation, such as the height of a ball or the money a business makes. Quadratics are good models when something rises to a single maximum (or falls to a single minimum).</p>
+  <ul>
+    <li><b>Starting value:</b> put t = 0 (or x = 0).</li>
+    <li><b>Maximum or minimum:</b> complete the square. The turning point gives the largest or smallest value and when it happens.</li>
+    <li><b>When it reaches a value</b> (e.g. hits the ground): set the model equal to that value and solve. Reject answers that make no sense, such as a negative time.</li>
+    <li><b>Valid domain:</b> the inputs for which the model makes sense, e.g. from t = 0 until the moment it lands.</li>
+    <li><b>Limitations:</b> what the model ignores, or where it gives silly answers.</li>
+  </ul>
+  <div class="work">A ball is thrown upwards. Its height h metres after t seconds is modelled by h = 2 + 12t − 5t².<br>(a) Starting height: t = 0 → h = 2 m<br>(b) h = −5(t² − 2.4t) + 2 <span class="why">(take out −5)</span><br>= −5[(t − 1.2)² − 1.44] + 2<br>= −5(t − 1.2)² + 7.2 + 2 = 9.2 − 5(t − 1.2)²<br>Maximum height 9.2 m, after 1.2 s <span class="why">(when the bracket is 0)</span><br>(c) Lands when h = 0: 5(t − 1.2)² = 9.2 → (t − 1.2)² = 1.84<br>t = 1.2 ± √1.84 → t = 2.56 or t = −0.156<br>t ≥ 0, so the ball lands after 2.56 s (3 s.f.)</div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 288" role="img" aria-label="Graph of height h against time t for h equals 2 plus 12t minus 5t squared. The curve starts at (0, 2), rises to a maximum at (1.2, 9.2) and reaches the ground at about t equals 2.56. Dashed parts before t equals 0 and after landing are outside the valid domain">
+      <line x1="60" y1="199.2" x2="439" y2="199.2" class="ln"/>
+      <polygon class="ah" points="440,199.2 433,195.7 433,202.7"/>
+      <text x="445" y="199.2" dominant-baseline="middle" class="t-s t-b">t (s)</text>
+      <line x1="116.5" y1="270" x2="116.5" y2="31" class="ln"/>
+      <polygon class="ah" points="116.5,30 113,37 120,37"/>
+      <text x="116.5" y="22" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">h (m)</text>
+      <line x1="219.2" y1="196.2" x2="219.2" y2="202.2" class="ln"/>
+      <text x="219.2" y="211.2" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <line x1="321.9" y1="196.2" x2="321.9" y2="202.2" class="ln"/>
+      <text x="321.9" y="211.2" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2</text>
+      <line x1="424.6" y1="196.2" x2="424.6" y2="202.2" class="ln"/>
+      <text x="424.6" y="211.2" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">3</text>
+      <line x1="113.5" y1="122.3" x2="119.5" y2="122.3" class="ln"/>
+      <text x="109.5" y="122.3" text-anchor="end" dominant-baseline="middle" class="t-s t-m">5</text>
+      <line x1="113.5" y1="45.4" x2="119.5" y2="45.4" class="ln"/>
+      <text x="109.5" y="45.4" text-anchor="end" dominant-baseline="middle" class="t-s t-m">10</text>
+      <text x="110.5" y="210.2" text-anchor="end" dominant-baseline="middle" class="t-s t-m">0</text>
+      <polyline points="73.4,259.6 76.9,250.9 80.5,242.5 84.1,234.2 87.7,226.2 91.3,218.3 94.9,210.6 98.5,203.1 102.1,195.8 105.7,188.7 109.3,181.8 112.9,175 116.5,168.5" class="ln-d"/>
+      <polyline points="379,199.2 381,203.1 382.9,207.1 384.8,211.1 386.7,215.2 388.6,219.3 390.5,223.5 392.4,227.8 394.3,232 396.3,236.4 398.2,240.8 400.1,245.2 402,249.7" class="ln-d"/>
+      <polyline points="116.5,168.5 119.8,162.6 123.1,157 126.3,151.5 129.6,146.1 132.9,140.9 136.2,135.9 139.5,131 142.7,126.3 146,121.7 149.3,117.3 152.6,113.1 155.9,109 159.2,105 162.4,101.3 165.7,97.6 169,94.2 172.3,90.9 175.6,87.7 178.8,84.7 182.1,81.9 185.4,79.2 188.7,76.7 192,74.3 195.3,72.1 198.5,70.1 201.8,68.2 205.1,66.4 208.4,64.9 211.7,63.4 214.9,62.2 218.2,61.1 221.5,60.1 224.8,59.3 228.1,58.7 231.4,58.2 234.6,57.9 237.9,57.7 241.2,57.7 244.5,57.9 247.8,58.2 251,58.6 254.3,59.2 257.6,60 260.9,61 264.2,62 267.5,63.3 270.7,64.7 274,66.3 277.3,68 280.6,69.9 283.9,71.9 287.1,74.1 290.4,76.4 293.7,78.9 297,81.6 300.3,84.4 303.6,87.4 306.8,90.5 310.1,93.8 313.4,97.3 316.7,100.9 320,104.6 323.2,108.6 326.5,112.6 329.8,116.9 333.1,121.3 336.4,125.8 339.7,130.5 342.9,135.4 346.2,140.4 349.5,145.6 352.8,150.9 356.1,156.4 359.4,162 362.6,167.9 365.9,173.8 369.2,179.9 372.5,186.2 375.8,192.6 379,199.2" class="ln-a"/>
+      <line x1="239.7" y1="57.7" x2="239.7" y2="199.2" class="ln-d"/>
+      <circle cx="116.5" cy="168.5" r="3.4" class="dot-a"/>
+      <circle cx="239.7" cy="57.7" r="3.4" class="dot-a"/>
+      <circle cx="379" cy="199.2" r="3.4" class="dot-a"/>
+      <text x="124.5" y="180.5" text-anchor="start" dominant-baseline="middle" class="t-s t-b">(0, 2) start</text>
+      <text x="239.7" y="42.7" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">maximum (1.2, 9.2)</text>
+      <text x="387" y="167.2" text-anchor="start" dominant-baseline="middle" class="t-s t-b">lands</text>
+      <text x="387" y="183.2" text-anchor="start" dominant-baseline="middle" class="t-s t-b">t ≈ 2.56</text>
+      <text x="245.7" y="189.2" text-anchor="start" dominant-baseline="middle" class="t-s t-m">t = 1.2</text>
+      <text x="342.4" y="54.6" text-anchor="start" dominant-baseline="middle" class="t-a">h = 2 + 12t − 5t²</text>
+      <text x="342.4" y="73.6" text-anchor="start" dominant-baseline="middle" class="t-a">= 9.2 − 5(t − 1.2)²</text>
+      <text x="408.2" y="259.2" text-anchor="start" dominant-baseline="middle" class="t-s t-m">not valid</text>
+    </svg></div>
+    <figcaption>Ball model h = 2 + 12t − 5t². The solid part is the valid domain, 0 ≤ t ≤ 2.56. The dashed parts (before it is thrown and after it lands) are where the model does not apply.</figcaption>
+  </figure>
+  <p><mark>The maximum or minimum of a quadratic model comes from its completed square form</mark>: the number outside the bracket is the largest (or smallest) value, and it happens when the bracket is 0. Always answer <b>in context</b> with <b>units</b>: "maximum height 9.2 m after 1.2 s".</p>
+  <div class="work">A theatre charges £x per ticket and sells 600 − 20x tickets. Revenue R = x(600 − 20x).<br>R = 600x − 20x² = −20(x² − 30x)<br>= −20[(x − 15)² − 225] = 4500 − 20(x − 15)²<br>Maximum revenue £4500, when tickets cost £15<br>Valid domain: 0 ≤ x ≤ 30 <span class="why">(for x &gt; 30 the model gives a negative number of tickets)</span></div>
+  <div class="work">An arch is 40 m wide and 10 m high. Model it as y = a(x − 20)² + 10, with its feet at x = 0 and x = 40.<br>The top of the arch, (20, 10), is the turning point<br>(0, 0) is on the arch: 0 = a(0 − 20)² + 10 = 400a + 10 → a = −<span class="frac"><span>1</span><span>40</span></span><br>y = 10 − <span class="frac"><span>1</span><span>40</span></span>(x − 20)²</div>
+  <p><b>Typical limitations</b> (give one that fits the context):</p>
+  <ul>
+    <li>Projectiles: <b>air resistance</b> is ignored; the ball is treated as a particle (a single point); the ground is assumed flat; after landing the model gives negative heights.</li>
+    <li>Money and sales: the number sold may not really fall in a straight line as the price rises; there may be a limited number of seats; ticket numbers must be whole numbers.</li>
+  </ul>
+  <p><b>Refining a model</b> means changing it to deal with a limitation, e.g. restricting the domain, or including air resistance.</p>
+
+  <div class="ms">
+    <p class="q">Solve …, giving your answers in exact (simplest surd) form</p>
+    <ul>
+      <li>rearrange to <b>= 0</b> and write down <b>a, b and c</b> with their signs</li>
+      <li><b>correct formula</b> used with your a, b and c (or completing the square)</li>
+      <li>simplify the surd (<b>√40 = 2√10</b>) and divide fully; leave in <b>exact form</b></li>
+      <li class="no">Not credited: calculator decimals when exact answers are asked for</li>
+    </ul>
+    <p class="q">Solve x⁴ − 5x² + 4 = 0 (or an equation in x<sup>1/2</sup>, x³ or x<sup>1/3</sup>)</p>
+    <ul>
+      <li><b>substitute</b> u = x² (or u = x<sup>1/2</sup>, …) and solve the <b>quadratic in u</b></li>
+      <li>go back to <b>x</b> and find every value, with <b>±</b> for square roots</li>
+      <li><b>reject</b> impossible values (x² &lt; 0, or √x &lt; 0) with a reason</li>
+      <li class="no">Not credited: stopping at u = 1, u = 4 without finding x</li>
+    </ul>
+    <p class="q">Write … in the form a(x + b)² + c</p>
+    <ul>
+      <li>take <b>a</b> out of the x² and x terms only</li>
+      <li><b>halve the coefficient of x</b> for the bracket and subtract its square</li>
+      <li>multiply back by a and give the <b>completed square form</b> with the values of a, b and c</li>
+    </ul>
+    <p class="q">Sketch the graph, showing the coordinates of the turning point and any points where it meets the axes</p>
+    <ul>
+      <li>correct shape: <b>∪ if a &gt; 0</b>, <b>∩ if a &lt; 0</b></li>
+      <li><b>y-intercept (0, c)</b> and the roots marked as coordinates or values on the axes</li>
+      <li><b>coordinates of the turning point</b> (−p, q) from the completed square form</li>
+      <li class="no">Not credited: a curve with no labelled points, or a turning point in the wrong quadrant</li>
+    </ul>
+    <p class="q">Find the values of k for which the equation has equal roots</p>
+    <ul>
+      <li><b>use of the discriminant</b>: b² − 4ac with the correct a, b and c in terms of k</li>
+      <li>set <b>b² − 4ac = 0</b> and solve for k</li>
+    </ul>
+    <p class="q">Find the range of values of k for which the equation has no real roots</p>
+    <ul>
+      <li><b>b² − 4ac &lt; 0</b> (two distinct real roots: <b>&gt; 0</b>; real roots: <b>≥ 0</b>)</li>
+      <li>find the <b>critical values</b> of k, then choose the correct region</li>
+      <li>answer as an <b>inequality</b>, e.g. −2 &lt; k &lt; 6</li>
+      <li class="no">Not credited: k = −2, k = 6 as the final answer</li>
+    </ul>
+    <p class="q">Show that the equation has two distinct real roots for all values of k</p>
+    <ul>
+      <li>b² − 4ac in terms of k, written in <b>completed square form</b>, e.g. (k + 1)² + 8</li>
+      <li>a square is <b>≥ 0</b>, so <b>b² − 4ac &gt; 0</b> for all k</li>
+      <li>a <b>conclusion</b> in words: "so two distinct real roots for all k"</li>
+      <li class="no">Not credited: trying a few values of k</li>
+    </ul>
+    <p class="q">State the range of f</p>
+    <ul>
+      <li>use the <b>minimum (or maximum) value</b> from the completed square</li>
+      <li>write it in terms of <b>f(x)</b>, e.g. <b>f(x) ≥ 1</b></li>
+      <li class="no">Not credited: x ≥ 1</li>
+    </ul>
+    <p class="q">Use the model to find the maximum height / give a limitation of the model</p>
+    <ul>
+      <li>maximum from the <b>completed square form</b>: the value <b>and</b> when it happens, with <b>units</b></li>
+      <li><b>reject</b> a negative time, with a reason</li>
+      <li>a limitation linked to the context, e.g. <b>air resistance</b> is ignored, or <b>negative heights</b> after it lands</li>
+      <li class="no">Not credited: "it isn't accurate" or "it's only a model"</li>
+    </ul>
+  </div>
+  <div class="tip">When a question says "Solutions relying entirely on calculator technology are not acceptable", or asks for exact answers, a correct answer with no working can score 0. Use the calculator's equation solver to check your roots, but write the factorising, formula or completed square on the page: the M marks are for that working.</div>
+  <div class="exq" data-total="33"><ol>
+    <li>
+      <p class="eq">In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable.</p>
+      <p class="eq pt">(a) Solve 3x² + 6x − 2 = 0, giving your answers in the form p ± q√15, where p and q are rational numbers. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) Solve x⁴ − 7x² − 18 = 0. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) M1 A1 A1; (b) M1 A1 dM1 A1</p>
+        <div class="work">(a) x = <span class="frac"><span>−6 ± √(36 + 24)</span><span>6</span></span> = <span class="frac"><span>−6 ± √60</span><span>6</span></span> = <span class="frac"><span>−6 ± 2√15</span><span>6</span></span> = −1 ± <span class="frac"><span>1</span><span>3</span></span>√15<br>(b) (x² − 9)(x² + 2) = 0 → x² = 9 or x² = −2 → x = ±3</div>
+        <ul>
+          <li>(a) correct method: the formula with a = 3, b = 6, c = −2, or completing the square to reach (x + 1)² = <span class="frac"><span>5</span><span>3</span></span> <span class="m1">M1</span></li>
+          <li>(a) correct unsimplified roots, e.g. <span class="frac"><span>−6 ± √60</span><span>6</span></span> or −1 ± √(5/3) <span class="m1">A1</span></li>
+          <li>(a) <b>x = −1 ± <span class="frac"><span>1</span><span>3</span></span>√15</b>, i.e. p = −1, q = <span class="frac"><span>1</span><span>3</span></span> <span class="m1">A1</span></li>
+          <li>(b) treats it as a <b>quadratic in x²</b> and solves, e.g. (x² − 9)(x² + 2) = 0 <span class="m1">M1</span></li>
+          <li>(b) x² = 9 and x² = −2 <span class="m1">A1</span></li>
+          <li>(b) square roots a positive value of x² <span class="m1">dM1</span></li>
+          <li>(b) <b>x = ±3</b> only, with x² = −2 rejected (no real roots) <span class="m1">A1</span></li>
+          <li class="no">Not credited: x = ±√−2, or giving only x = 3</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">f(x) = 2x² − 12x + 23, x ∈ ℝ</p>
+      <p class="eq pt">(a) Write f(x) in the form a(x + b)² + c, where a, b and c are integers to be found. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) Sketch the graph of y = f(x), showing the coordinates of the turning point and of any points where the graph meets the coordinate axes. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(c) State the range of f. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) B1 M1 A1; (b) B1 B1ft B1; (c) B1ft</p>
+        <div class="work">2x² − 12x + 23 = 2(x² − 6x) + 23 = 2[(x − 3)² − 9] + 23 = 2(x − 3)² + 5</div>
+        <ul>
+          <li>(a) a = 2 <span class="m1">B1</span></li>
+          <li>(a) attempts to complete the square: 2(x − 3)² ± k <span class="m1">M1</span></li>
+          <li>(a) <b>2(x − 3)² + 5</b>, so a = 2, b = −3, c = 5 <span class="m1">A1</span></li>
+          <li>(b) <b>∪ shape</b> entirely above the x-axis (b² − 4ac = 144 − 184 = −40 &lt; 0, so no roots) <span class="m1">B1</span></li>
+          <li>(b) <b>turning point (3, 5)</b> (ft their b and c) <span class="m1">B1ft</span></li>
+          <li>(b) <b>y-intercept (0, 23)</b> <span class="m1">B1</span></li>
+          <li>(c) <b>f(x) ≥ 5</b> (ft their c) <span class="m1">B1ft</span></li>
+          <li class="no">Not credited: x ≥ 5, or f(x) &gt; 5</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">The equation x² + 2kx + (3k + 4) = 0, where k is a constant, has equal roots. Find the possible values of k. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">M1 A1 M1 A1</p>
+        <ul>
+          <li><b>use of the discriminant</b> with a = 1, b = 2k, c = 3k + 4 <span class="m1">M1</span></li>
+          <li>(2k)² − 4(3k + 4) = 0, i.e. <b>4k² − 12k − 16 = 0</b> (oe) <span class="m1">A1</span></li>
+          <li>solves their 3-term quadratic in k, e.g. 4(k − 4)(k + 1) = 0 <span class="m1">M1</span></li>
+          <li><b>k = 4 or k = −1</b> <span class="m1">A1</span></li>
+          <li class="no">Not credited: b² − 4ac &gt; 0 or b² − 4ac &lt; 0 used for equal roots</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">The equation kx² + (k + 3)x + 1 = 0 is given, where k is a non-zero constant.</p>
+      <p class="eq pt">(a) Show that the discriminant of the equation is k² + 2k + 9. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Prove that the equation has two distinct real roots for all non-zero values of k. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) M1 A1; (b) M1 A1 A1</p>
+        <div class="work">(a) (k + 3)² − 4(k)(1) = k² + 6k + 9 − 4k = k² + 2k + 9<br>(b) k² + 2k + 9 = (k + 1)² + 8; (k + 1)² ≥ 0, so (k + 1)² + 8 ≥ 8 &gt; 0</div>
+        <ul>
+          <li>(a) b² − 4ac with a = k, b = k + 3, c = 1 <span class="m1">M1</span></li>
+          <li>(a) <b>k² + 2k + 9</b> with no errors (cso) <span class="m1">A1</span></li>
+          <li>(b) attempts to complete the square: (k + 1)² ± … <span class="m1">M1</span></li>
+          <li>(b) <b>(k + 1)² + 8</b> <span class="m1">A1</span></li>
+          <li>(b) (k + 1)² ≥ 0, so <b>b² − 4ac &gt; 0</b> for all k, hence <b>two distinct real roots</b> (cso, with conclusion) <span class="m1">A1</span></li>
+          <li class="no">Not credited: substituting a few values of k</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A stone is thrown upwards from the top of a cliff. Its height above the sea, h metres, t seconds after it is thrown is modelled by h = 24 + 10t − 5t².</p>
+      <p class="eq pt">(a) State the height of the cliff according to the model. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(b) Write h in the form A − B(t − C)², where A, B and C are constants to be found. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(c) Using your answer to (b), state the maximum height of the stone above the sea and the time at which it is reached. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(d) Find the time at which the stone hits the sea, giving your answer to 3 significant figures. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(e) Give one limitation of the model. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) B1; (b) M1 A1 A1; (c) B1ft B1ft; (d) M1 A1 A1; (e) B1</p>
+        <div class="work">h = −5(t² − 2t) + 24 = −5[(t − 1)² − 1] + 24 = 29 − 5(t − 1)²<br>h = 0: 5(t − 1)² = 29 → (t − 1)² = 5.8 → t = 1 ± √5.8 → t = 3.41 or t = −1.41</div>
+        <ul>
+          <li>(a) <b>24 m</b> <span class="m1">B1</span></li>
+          <li>(b) takes out −5 and attempts to complete the square: −5[(t − 1)² …] <span class="m1">M1</span></li>
+          <li>(b) B = 5 and C = 1 <span class="m1">A1</span></li>
+          <li>(b) A = 29, so <b>h = 29 − 5(t − 1)²</b> <span class="m1">A1</span></li>
+          <li>(c) maximum height <b>29 m</b> (ft their A) <span class="m1">B1ft</span></li>
+          <li>(c) reached at <b>t = 1 s</b> (ft their C) <span class="m1">B1ft</span></li>
+          <li>(d) sets h = 0 and solves with a correct method <span class="m1">M1</span></li>
+          <li>(d) t = 1 ± √5.8 or t = <span class="frac"><span>10 ± √580</span><span>10</span></span> (oe) <span class="m1">A1</span></li>
+          <li>(d) <b>t = 3.41 s</b> only, with the negative value rejected <span class="m1">A1</span></li>
+          <li>(e) e.g. it ignores <b>air resistance</b>; the stone is treated as a particle; the stone might hit the cliff; it is only valid for 0 ≤ t ≤ 3.41 <span class="m1">B1</span></li>
+          <li class="no">Not credited: "the model is not accurate"</li>
+        </ul>
+      </details>
+    </li>
+  </ol></div>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+
+</div></main>
+</body>
+</html>
