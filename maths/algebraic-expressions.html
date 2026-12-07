@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 1 Algebraic expressions · Edexcel A Level Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+<style>
+.m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .92em; line-height: 1.15; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+.sqrt { white-space: nowrap; }
+.sqrt > span { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
+.work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
+.work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · Edexcel A Level Maths (9MA0) · Pure Year 1</p>
+<div class="paper" data-paper="1">
+<section class="topic" id="maths-ch1" data-code="Ch 1">
+  <div class="thead"><span class="code">Ch 1</span><h3>Algebraic expressions</h3></div>
+  <p class="gist">Use the laws of indices (including zero, negative and fractional powers), expand and factorise expressions, and simplify surds, including rationalising the denominator. You will use these skills in almost every later chapter.</p>
+  <div class="pre"><ul>
+    <li><span class="gcse">GCSE</span> Expanding and simplifying: multiply out brackets and collect like terms, e.g. (x + 2)(x + 5) = x<sup>2</sup> + 7x + 10. Like terms have exactly the same letters and powers.</li>
+    <li><span class="gcse">GCSE</span> Factorising x<sup>2</sup> + bx + c into two brackets, and the index laws for whole-number powers: x<sup>3</sup> × x<sup>2</sup> = x<sup>5</sup> and x<sup>6</sup> ÷ x<sup>2</sup> = x<sup>4</sup>.</li>
+    <li><span class="gcse">GCSE</span> Square numbers up to 15<sup>2</sup> = 225 and the cubes 8, 27, 64, 125. You need them to spot square factors in surds and to work out powers like 27<sup>2/3</sup>.</li>
+    <li><span class="gcse">GCSE</span> Reciprocals: the reciprocal of <span class="frac"><span>4</span><span>9</span></span> is <span class="frac"><span>9</span><span>4</span></span> (turn the fraction upside down). Negative powers use this.</li>
+  </ul></div>
+
+  <h4>Index laws <span class="sp">§1.1 · spec 2.1</span></h4>
+  <dl class="terms">
+    <dt>Index (power)</dt><dd>The small raised number. In a<sup>5</sup> the index is 5: it tells you how many a's are multiplied, a<sup>5</sup> = a × a × a × a × a. The plural is <b>indices</b>.</dd>
+    <dt>Base</dt><dd>The number or letter being raised to the power: a in a<sup>5</sup>.</dd>
+    <dt>Coefficient</dt><dd>The number in front of the letters: 7 in 7x<sup>3</sup>.</dd>
+    <dt>Like terms</dt><dd>Terms with exactly the same letters and powers, e.g. 3x<sup>2</sup>y and −5x<sup>2</sup>y. Only like terms can be added or subtracted.</dd>
+  </dl>
+  <div class="tw"><table>
+    <tr><th>Law</th><th>Why it works</th><th>Example</th></tr>
+    <tr><td>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></td><td>a<sup>3</sup> × a<sup>2</sup> = (a × a × a) × (a × a) = a<sup>5</sup></td><td>x<sup>2</sup> × x<sup>5</sup> = x<sup>7</sup></td></tr>
+    <tr><td>a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></td><td>a<sup>5</sup> ÷ a<sup>2</sup>: two a's cancel, leaving a<sup>3</sup></td><td>x<sup>9</sup> ÷ x<sup>4</sup> = x<sup>5</sup></td></tr>
+    <tr><td>(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></td><td>(a<sup>2</sup>)<sup>3</sup> = a<sup>2</sup> × a<sup>2</sup> × a<sup>2</sup> = a<sup>6</sup></td><td>(x<sup>4</sup>)<sup>3</sup> = x<sup>12</sup></td></tr>
+    <tr><td>(ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup></td><td>(ab)<sup>2</sup> = ab × ab = a<sup>2</sup>b<sup>2</sup></td><td>(2x)<sup>3</sup> = 8x<sup>3</sup></td></tr>
+  </table></div>
+  <p><mark>Multiplying: <b>add</b> the indices. Dividing: <b>subtract</b> them. Power of a power: <b>multiply</b> them.</mark> These laws only work when the base is the <u>same</u>: x<sup>3</sup> × y<sup>2</sup> cannot be simplified. Deal with the numbers (coefficients) and each letter separately. A letter on its own has index 1: a = a<sup>1</sup>.</p>
+  <p><b>Example 1:</b> simplify 4x<sup>3</sup> × 2x<sup>5</sup>.</p>
+  <div class="work">4 × 2 = 8 <span class="why">(multiply the numbers)</span><br>x<sup>3</sup> × x<sup>5</sup> = x<sup>3+5</sup> = x<sup>8</sup> <span class="why">(add the indices)</span><br>Answer: 8x<sup>8</sup></div>
+  <p><b>Example 2:</b> simplify (3x<sup>2</sup>)<sup>3</sup>.</p>
+  <div class="work">(3x<sup>2</sup>)<sup>3</sup> = 3<sup>3</sup> × (x<sup>2</sup>)<sup>3</sup> <span class="why">(the power applies to every factor in the bracket)</span><br>= 27 × x<sup>6</sup> <span class="why">(3<sup>3</sup> = 27; 2 × 3 = 6)</span><br>= 27x<sup>6</sup></div>
+  <p><b>Example 3:</b> simplify (2a<sup>3</sup>b)<sup>2</sup> × 3ab<sup>4</sup>.</p>
+  <div class="work">(2a<sup>3</sup>b)<sup>2</sup> = 4a<sup>6</sup>b<sup>2</sup> <span class="why">(square each factor: 2<sup>2</sup> = 4, (a<sup>3</sup>)<sup>2</sup> = a<sup>6</sup>, b<sup>2</sup>)</span><br>4a<sup>6</sup>b<sup>2</sup> × 3ab<sup>4</sup> = 12a<sup>6+1</sup>b<sup>2+4</sup> <span class="why">(a = a<sup>1</sup>)</span><br>= 12a<sup>7</sup>b<sup>6</sup></div>
+  <p><b>Example 4:</b> expand and simplify 2x<sup>2</sup>(3x<sup>3</sup> − 4x).</p>
+  <div class="work">= 2x<sup>2</sup> × 3x<sup>3</sup> − 2x<sup>2</sup> × 4x <span class="why">(multiply each term in the bracket)</span><br>= 6x<sup>5</sup> − 8x<sup>3</sup> <span class="why">(add the indices: 2 + 3, 2 + 1)</span></div>
+  <p><b>Example 5:</b> simplify <span class="frac"><span>6x<sup>5</sup> + 4x<sup>2</sup></span><span>2x</span></span>.</p>
+  <div class="work"><p>= <span class="frac"><span>6x<sup>5</sup></span><span>2x</span></span> + <span class="frac"><span>4x<sup>2</sup></span><span>2x</span></span> <span class="why">(divide <i>each</i> term on top by the bottom)</span></p>= 3x<sup>4</sup> + 2x <span class="why">(6 ÷ 2 = 3, 5 − 1 = 4; 4 ÷ 2 = 2, 2 − 1 = 1)</span></div>
+  <div class="tw"><table>
+    <tr><th>Common mistake</th><th>Correct</th><th>Why</th></tr>
+    <tr><td>x<sup>3</sup> × x<sup>4</sup> = x<sup>12</sup></td><td>x<sup>7</sup></td><td>Multiplying means <b>add</b> the indices.</td></tr>
+    <tr><td>(3x<sup>2</sup>)<sup>3</sup> = 3x<sup>6</sup></td><td>27x<sup>6</sup></td><td>The 3 is inside the bracket, so it is cubed too.</td></tr>
+    <tr><td>x<sup>2</sup> + x<sup>3</sup> = x<sup>5</sup></td><td>cannot be simplified</td><td>Index laws are for × and ÷. x<sup>2</sup> and x<sup>3</sup> are not like terms.</td></tr>
+    <tr><td>2<sup>3</sup> × 2<sup>4</sup> = 4<sup>7</sup></td><td>2<sup>7</sup></td><td>The base stays the same; only the indices change.</td></tr>
+  </table></div>
+
+  <h4>Expanding brackets <span class="sp">§1.2 · spec 2.6</span></h4>
+  <p>To <b>expand</b> means to multiply out the brackets. Then <b>simplify</b> by collecting like terms.</p>
+  <p><b>One bracket:</b> multiply each term inside by the term outside. A minus sign outside changes the sign of every term inside.</p>
+  <div class="work">−3x(2x − 5) = −6x<sup>2</sup> + 15x <span class="why">(−3x × −5 = +15x)</span><br>3(x + 2) − 2(x − 4) = 3x + 6 − 2x + 8 <span class="why">(−2 × −4 = +8)</span><br>= x + 14</div>
+  <p><b>Two brackets:</b> <mark>multiply <u>every</u> term in the first bracket by every term in the second, then collect like terms.</mark> Two terms × two terms gives 4 products; two terms × three terms gives 6.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 214" role="img" aria-label="Area model: a rectangle x plus 2 wide and x plus 3 tall is split into four parts, x squared, 2x, 3x and 6, so (x + 3)(x + 2) equals x squared plus 5x plus 6">
+      <text x="110" y="20" text-anchor="middle" dominant-baseline="middle" class="t-b">x</text>
+      <text x="180" y="20" text-anchor="middle" dominant-baseline="middle" class="t-b">+ 2</text>
+      <text x="48" y="84" text-anchor="end" dominant-baseline="middle" class="t-b">x</text>
+      <text x="48" y="164" text-anchor="end" dominant-baseline="middle" class="t-b">+ 3</text>
+      <rect x="60" y="34" width="100" height="100" class="box-a"/>
+      <rect x="160" y="34" width="40" height="100" class="box"/>
+      <rect x="60" y="134" width="100" height="60" class="box"/>
+      <rect x="160" y="134" width="40" height="60" class="box-w"/>
+      <text x="110" y="84" text-anchor="middle" dominant-baseline="middle" class="t-b">x²</text>
+      <text x="180" y="84" text-anchor="middle" dominant-baseline="middle">2x</text>
+      <text x="110" y="164" text-anchor="middle" dominant-baseline="middle">3x</text>
+      <text x="180" y="164" text-anchor="middle" dominant-baseline="middle">6</text>
+      <text x="236" y="50" dominant-baseline="middle" class="t-b">(x + 3)(x + 2)</text>
+      <text x="236" y="76" dominant-baseline="middle">= x² + 2x + 3x + 6</text>
+      <text x="236" y="102" dominant-baseline="middle" class="t-a">= x² + 5x + 6</text>
+      <text x="236" y="138" dominant-baseline="middle" class="t-s t-m">Each part is one term × one term:</text>
+      <text x="236" y="156" dominant-baseline="middle" class="t-s t-m">4 parts, so 4 terms before collecting.</text>
+      <text x="236" y="184" dominant-baseline="middle" class="t-s t-b">(a + b)(c + d) = ac + ad + bc + bd</text>
+    </svg></div>
+    <figcaption>Area model: the rectangle's sides are the two brackets. Its area is the sum of the four parts, so every term meets every other term once.</figcaption>
+  </figure>
+  <p><b>Example 1:</b> expand and simplify (2x − 3)(x + 4).</p>
+  <div class="work">= 2x × x + 2x × 4 − 3 × x − 3 × 4<br>= 2x<sup>2</sup> + 8x − 3x − 12<br>= 2x<sup>2</sup> + 5x − 12 <span class="why">(collect like terms: 8x − 3x)</span></div>
+  <p><b>Example 2:</b> expand and simplify (x + 5)(4x − 2y − 3).</p>
+  <div class="work">= 4x<sup>2</sup> − 2xy − 3x + 20x − 10y − 15 <span class="why">(2 × 3 = 6 products)</span><br>= 4x<sup>2</sup> − 2xy + 17x − 10y − 15 <span class="why">(−3x + 20x = 17x)</span></div>
+  <p><b>Three brackets:</b> expand any two of them, then multiply the answer by the third.</p>
+  <p><b>Example 3:</b> expand and simplify (x + 3)(x − 2)(x + 1).</p>
+  <div class="work">(x + 3)(x − 2) = x<sup>2</sup> − 2x + 3x − 6 = x<sup>2</sup> + x − 6 <span class="why">(first two brackets)</span><br>(x<sup>2</sup> + x − 6)(x + 1) = x<sup>3</sup> + x<sup>2</sup> + x<sup>2</sup> + x − 6x − 6 <span class="why">(3 × 2 = 6 products)</span><br>= x<sup>3</sup> + 2x<sup>2</sup> − 5x − 6</div>
+  <p><b>Quick check:</b> put x = 1 into both sides. Start: (4)(−1)(2) = −8. Answer: 1 + 2 − 5 − 6 = −8. They match.</p>
+  <p><b>Squaring a bracket:</b> write it out twice. (2x − 1)<sup>2</sup> = (2x − 1)(2x − 1) = 4x<sup>2</sup> − 2x − 2x + 1 = 4x<sup>2</sup> − 4x + 1.</p>
+  <div class="tw"><table>
+    <tr><th>Common mistake</th><th>Correct</th><th>Why</th></tr>
+    <tr><td>(x + 3)<sup>2</sup> = x<sup>2</sup> + 9</td><td>x<sup>2</sup> + 6x + 9</td><td>Two middle terms (3x and 3x) are missing.</td></tr>
+    <tr><td>−2(x − 4) = −2x − 8</td><td>−2x + 8</td><td>Negative × negative = positive.</td></tr>
+    <tr><td>Only 4 products for (x + 5)(4x − 2y − 3)</td><td>6 products</td><td>2 terms × 3 terms = 6. Count them before collecting.</td></tr>
+  </table></div>
+  <p>Expanding brackets is used all the time, e.g. when you substitute one equation into another in <a href="equations-and-inequalities.html">Ch 3 Equations and inequalities</a>.</p>
+
+  <h4>Factorising <span class="sp">§1.3 · spec 2.6</span></h4>
+  <p><b>Factorising</b> means writing an expression as a product, using brackets. It is the reverse of expanding. "<b>Factorise completely</b>" (or "fully") means keep going until no bracket can be factorised again.</p>
+  <p><b>Common factors.</b> Take out the highest common factor (HCF) of the numbers and the lowest power of each letter that is in <i>every</i> term.</p>
+  <div class="work">3x<sup>2</sup> + 9x = 3x(x + 3) <span class="why">(3 and x are in both terms)</span><br>8x<sup>4</sup>y − 12x<sup>2</sup>y<sup>3</sup> = 4x<sup>2</sup>y(2x<sup>2</sup> − 3y<sup>2</sup>) <span class="why">(HCF of 8 and 12 is 4; lowest powers x<sup>2</sup>, y)</span></div>
+  <p><b>Quadratics x<sup>2</sup> + bx + c.</b> Find two numbers that <b>multiply to c</b> and <b>add to b</b>. If they are p and q, the answer is (x + p)(x + q).</p>
+  <p><b>Example 1:</b> factorise x<sup>2</sup> − 5x − 24.</p>
+  <div class="work">× to −24, + to −5: the numbers are −8 and 3<br>x<sup>2</sup> − 5x − 24 = (x − 8)(x + 3)</div>
+  <div class="hook">Signs: if c is <b>positive</b>, both numbers have the same sign as b. If c is <b>negative</b>, the numbers have different signs, and the one that is bigger in size has the sign of b.</div>
+  <p><b>Quadratics ax<sup>2</sup> + bx + c (a ≠ 1).</b> Find two numbers that <b>multiply to ac</b> and <b>add to b</b>. Use them to split the middle term into two terms, then factorise the four terms in pairs.</p>
+  <p><b>Example 2:</b> factorise 6x<sup>2</sup> + 7x − 3.</p>
+  <div class="work">ac = 6 × −3 = −18. × to −18, + to 7: the numbers are 9 and −2<br>6x<sup>2</sup> + 9x − 2x − 3 <span class="why">(split 7x into 9x − 2x)</span><br>= 3x(2x + 3) − 1(2x + 3) <span class="why">(factorise each pair; the brackets must match)</span><br>= (3x − 1)(2x + 3) <span class="why">(take out the common bracket)</span></div>
+  <p><b>Difference of two squares.</b> Two square terms with a minus sign between them: <mark>x<sup>2</sup> − y<sup>2</sup> = (x + y)(x − y)</mark>. Expanding shows why: the middle terms +xy and −xy cancel.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 220" role="img" aria-label="Difference of two squares: a square of side a with a square of side b cut from its corner leaves an L-shape of area a squared minus b squared; moving piece 2 makes a rectangle a plus b long and a minus b wide">
+      <rect x="40" y="30" width="120" height="72" class="box-a"/>
+      <rect x="40" y="102" width="72" height="48" class="box-w"/>
+      <rect x="112" y="102" width="48" height="48" class="ln-d"/>
+      <text x="100" y="66" text-anchor="middle" dominant-baseline="middle" class="t-b">1</text>
+      <text x="76" y="126" text-anchor="middle" dominant-baseline="middle" class="t-b">2</text>
+      <text x="136" y="126" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">b²</text>
+      <text x="100" y="20" text-anchor="middle" dominant-baseline="middle" class="t-s">a</text>
+      <text x="32" y="90" text-anchor="end" dominant-baseline="middle" class="t-s">a</text>
+      <text x="166" y="66" dominant-baseline="middle" class="t-s">a − b</text>
+      <text x="166" y="126" dominant-baseline="middle" class="t-s">b</text>
+      <text x="76" y="162" text-anchor="middle" dominant-baseline="middle" class="t-s">a − b</text>
+      <text x="136" y="162" text-anchor="middle" dominant-baseline="middle" class="t-s">b</text>
+      <text x="100" y="190" text-anchor="middle" dominant-baseline="middle" class="t-b">a² − b²</text>
+      <text x="100" y="208" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">square with corner cut out</text>
+      <line x1="206" y1="90" x2="240" y2="90" class="ln"/>
+      <polygon class="ah" points="248,90 240,86 240,94"/>
+      <text x="226" y="76" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">move 2</text>
+      <rect x="262" y="54" width="120" height="72" class="box-a"/>
+      <rect x="382" y="54" width="48" height="72" class="box-w"/>
+      <text x="322" y="90" text-anchor="middle" dominant-baseline="middle" class="t-b">1</text>
+      <text x="406" y="90" text-anchor="middle" dominant-baseline="middle" class="t-b">2</text>
+      <text x="322" y="44" text-anchor="middle" dominant-baseline="middle" class="t-s">a</text>
+      <text x="406" y="44" text-anchor="middle" dominant-baseline="middle" class="t-s">b</text>
+      <text x="438" y="90" dominant-baseline="middle" class="t-s">a − b</text>
+      <line x1="262" y1="140" x2="430" y2="140" class="ln-d"/>
+      <line x1="262" y1="135" x2="262" y2="145" class="ln"/>
+      <line x1="430" y1="135" x2="430" y2="145" class="ln"/>
+      <text x="346" y="154" text-anchor="middle" dominant-baseline="middle" class="t-s">a + b</text>
+      <text x="346" y="190" text-anchor="middle" dominant-baseline="middle" class="t-b">(a + b)(a − b)</text>
+      <text x="346" y="208" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">same area, now a rectangle</text>
+    </svg></div>
+    <figcaption>Why a<sup>2</sup> − b<sup>2</sup> = (a + b)(a − b): cut the b × b corner out of an a × a square, then turn piece 2 and move it to the side. The area has not changed.</figcaption>
+  </figure>
+  <div class="work">4x<sup>2</sup> − 25 = (2x)<sup>2</sup> − 5<sup>2</sup> = (2x + 5)(2x − 5)<br>2x<sup>2</sup> − 50 = 2(x<sup>2</sup> − 25) <span class="why">(common factor first)</span><br>= 2(x + 5)(x − 5)</div>
+  <p>A <b>sum</b> of two squares, such as x<sup>2</sup> + 25, does <u>not</u> factorise.</p>
+  <p><b>Cubics.</b> If every term contains x, take out x first. What is left is a quadratic: factorise it as above.</p>
+  <div class="work">x<sup>3</sup> − 2x<sup>2</sup> − 15x = x(x<sup>2</sup> − 2x − 15) <span class="why">(take out x)</span><br>= x(x − 5)(x + 3) <span class="why">(× to −15, + to −2: −5 and 3)</span><br>x<sup>3</sup> − 9x = x(x<sup>2</sup> − 9) = x(x + 3)(x − 3) <span class="why">(then difference of two squares)</span></div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 330" role="img" aria-label="Flow chart for factorising: 1, take out any common factor; 2, count the terms in the bracket: two square terms with a minus between use the difference of two squares, three terms with a equal to 1 use two numbers that multiply to c and add to b, three terms with a not equal to 1 use two numbers that multiply to ac and add to b then split the middle term; 3, check by expanding and see if any bracket factorises again">
+      <rect x="90" y="6" width="300" height="48" rx="8" class="box-a"/>
+      <text x="240" y="24" text-anchor="middle" dominant-baseline="middle" class="t-b">1. Take out any common factor</text>
+      <text x="240" y="42" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">e.g. 2x³ − 18x = 2x(x² − 9)</text>
+      <line x1="240" y1="54" x2="240" y2="67" class="ln"/>
+      <polygon class="ah" points="240,74 236,66 244,66"/>
+      <rect x="90" y="74" width="300" height="34" rx="8" class="box"/>
+      <text x="240" y="91" text-anchor="middle" dominant-baseline="middle" class="t-b">2. How many terms are in the bracket?</text>
+      <line x1="240" y1="108" x2="240" y2="149" class="ln"/>
+      <line x1="79" y1="118" x2="401" y2="118" class="ln"/>
+      <line x1="79" y1="118" x2="79" y2="149" class="ln"/>
+      <line x1="401" y1="118" x2="401" y2="149" class="ln"/>
+      <polygon class="ah" points="79,156 75,148 83,148"/>
+      <polygon class="ah" points="240,156 236,148 244,148"/>
+      <polygon class="ah" points="401,156 397,148 405,148"/>
+      <text x="85" y="136" dominant-baseline="middle" class="t-s t-a">2 terms</text>
+      <text x="246" y="136" dominant-baseline="middle" class="t-s t-a">3 terms, a = 1</text>
+      <text x="407" y="136" dominant-baseline="middle" class="t-s t-a">3 terms, a ≠ 1</text>
+      <rect x="4" y="156" width="150" height="90" rx="8" class="box"/>
+      <text x="79" y="176" text-anchor="middle" dominant-baseline="middle" class="t-b">a² − b²</text>
+      <text x="79" y="196" text-anchor="middle" dominant-baseline="middle" class="t-s">two squares with</text>
+      <text x="79" y="212" text-anchor="middle" dominant-baseline="middle" class="t-s">a minus between</text>
+      <text x="79" y="232" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">→ (a + b)(a − b)</text>
+      <rect x="165" y="156" width="150" height="90" rx="8" class="box"/>
+      <text x="240" y="176" text-anchor="middle" dominant-baseline="middle" class="t-b">x² + bx + c</text>
+      <text x="240" y="196" text-anchor="middle" dominant-baseline="middle" class="t-s">two numbers that</text>
+      <text x="240" y="212" text-anchor="middle" dominant-baseline="middle" class="t-s">× to c and + to b</text>
+      <text x="240" y="232" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">→ (x + p)(x + q)</text>
+      <rect x="326" y="156" width="150" height="90" rx="8" class="box"/>
+      <text x="401" y="176" text-anchor="middle" dominant-baseline="middle" class="t-b">ax² + bx + c</text>
+      <text x="401" y="196" text-anchor="middle" dominant-baseline="middle" class="t-s">two numbers that</text>
+      <text x="401" y="212" text-anchor="middle" dominant-baseline="middle" class="t-s">× to ac and + to b</text>
+      <text x="401" y="232" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">→ split bx, then pairs</text>
+      <line x1="79" y1="246" x2="79" y2="267" class="ln"/>
+      <line x1="240" y1="246" x2="240" y2="267" class="ln"/>
+      <line x1="401" y1="246" x2="401" y2="267" class="ln"/>
+      <polygon class="ah" points="79,274 75,266 83,266"/>
+      <polygon class="ah" points="240,274 236,266 244,266"/>
+      <polygon class="ah" points="401,274 397,266 405,266"/>
+      <rect x="30" y="274" width="420" height="50" rx="8" class="box-g"/>
+      <text x="240" y="292" text-anchor="middle" dominant-baseline="middle" class="t-b">3. Check: expand to get back to the start</text>
+      <text x="240" y="311" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">"Completely": can any bracket be factorised again?</text>
+    </svg></div>
+    <figcaption>Which factorising method? Always look for a common factor first, then choose by the number of terms left in the bracket.</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Common mistake</th><th>Correct</th><th>Why</th></tr>
+    <tr><td>x<sup>3</sup> − 9x = x(x<sup>2</sup> − 9) as the final answer</td><td>x(x + 3)(x − 3)</td><td>Not factorised completely: x<sup>2</sup> − 9 is a difference of two squares.</td></tr>
+    <tr><td>x<sup>2</sup> + 9 = (x + 3)(x − 3)</td><td>does not factorise</td><td>(x + 3)(x − 3) = x<sup>2</sup> − 9. Only a <b>difference</b> works.</td></tr>
+    <tr><td>6x<sup>2</sup> + 7x − 3: numbers that × to −3</td><td>× to ac = −18</td><td>When a ≠ 1, the product must be ac, not c.</td></tr>
+  </table></div>
+  <p>Factorising is how you solve quadratic equations in <a href="quadratics.html">Ch 2 Quadratics</a>.</p>
+
+  <h4>Negative and fractional indices <span class="sp">§1.4 · spec 2.1</span></h4>
+  <p>The index laws work for <b>all rational powers</b>: zero, negative numbers and fractions. Using them gives three new rules.</p>
+  <div class="tw"><table>
+    <tr><th>Rule</th><th>Why it works</th><th>Example</th></tr>
+    <tr><td>a<sup>0</sup> = 1</td><td>a<sup>3</sup> ÷ a<sup>3</sup> = a<sup>3−3</sup> = a<sup>0</sup>, but anything ÷ itself = 1</td><td>5<sup>0</sup> = 1, x<sup>0</sup> = 1</td></tr>
+    <tr><td>a<sup>−m</sup> = <span class="frac"><span>1</span><span>a<sup>m</sup></span></span></td><td>a<sup>2</sup> ÷ a<sup>5</sup> = a<sup>−3</sup>, and also = <span class="frac"><span>a × a</span><span>a × a × a × a × a</span></span> = <span class="frac"><span>1</span><span>a<sup>3</sup></span></span></td><td>2<sup>−3</sup> = <span class="frac"><span>1</span><span>8</span></span></td></tr>
+    <tr><td>a<sup>1/m</sup> = <sup>m</sup>√a</td><td>(a<sup>1/2</sup>)<sup>2</sup> = a<sup>1</sup> = a, so a<sup>1/2</sup> is the number that squares to a: √a</td><td>64<sup>1/3</sup> = 4</td></tr>
+    <tr><td>a<sup>n/m</sup> = (<sup>m</sup>√a)<sup>n</sup></td><td>a<sup>n/m</sup> = (a<sup>1/m</sup>)<sup>n</sup>: root first, then power. Also equal to <sup>m</sup>√(a<sup>n</sup>)</td><td>27<sup>2/3</sup> = 3<sup>2</sup> = 9</td></tr>
+  </table></div>
+  <p>A negative power means "one over": it gives the <u>reciprocal</u>, never a negative number. <mark>In a<sup>n/m</sup>, the bottom of the fraction (m) is the <b>root</b> and the top (n) is the <b>power</b>.</mark> Take the root first: the numbers stay small.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 290" role="img" aria-label="Index laws card. Left: multiply add powers, divide subtract powers, power of a power multiply, power of a bracket applies to every factor. Right: a to the 0 is 1, negative power is a reciprocal, power 1 over m is the m-th root, power n over m is the m-th root to the power n">
+      <text x="122" y="14" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">Whole-number powers · §1.1</text>
+      <text x="358" y="14" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">Zero, negative, fractional · §1.4</text>
+      <rect x="8" y="28" width="228" height="58" rx="7" class="box"/>
+      <text x="20" y="50" dominant-baseline="middle" class="t-b">a<tspan dy="-5" font-size="9.5">m</tspan><tspan dy="5"> × a</tspan><tspan dy="-5" font-size="9.5">n</tspan><tspan dy="5"> = a</tspan><tspan dy="-5" font-size="9.5">m+n</tspan></text>
+      <text x="224" y="50" text-anchor="end" dominant-baseline="middle" class="t-s">x<tspan dy="-4" font-size="8">3</tspan><tspan dy="4"> × x</tspan><tspan dy="-4" font-size="8">4</tspan><tspan dy="4"> = x</tspan><tspan dy="-4" font-size="8">7</tspan></text>
+      <text x="20" y="71" dominant-baseline="middle" class="t-s t-m">multiplying: add the powers</text>
+      <rect x="8" y="92" width="228" height="58" rx="7" class="box"/>
+      <text x="20" y="114" dominant-baseline="middle" class="t-b">a<tspan dy="-5" font-size="9.5">m</tspan><tspan dy="5"> ÷ a</tspan><tspan dy="-5" font-size="9.5">n</tspan><tspan dy="5"> = a</tspan><tspan dy="-5" font-size="9.5">m−n</tspan></text>
+      <text x="224" y="114" text-anchor="end" dominant-baseline="middle" class="t-s">x<tspan dy="-4" font-size="8">6</tspan><tspan dy="4"> ÷ x</tspan><tspan dy="-4" font-size="8">2</tspan><tspan dy="4"> = x</tspan><tspan dy="-4" font-size="8">4</tspan></text>
+      <text x="20" y="135" dominant-baseline="middle" class="t-s t-m">dividing: subtract the powers</text>
+      <rect x="8" y="156" width="228" height="58" rx="7" class="box"/>
+      <text x="20" y="178" dominant-baseline="middle" class="t-b">(a<tspan dy="-5" font-size="9.5">m</tspan><tspan dy="5">)</tspan><tspan dy="-5" font-size="9.5">n</tspan><tspan dy="5"> = a</tspan><tspan dy="-5" font-size="9.5">mn</tspan></text>
+      <text x="224" y="178" text-anchor="end" dominant-baseline="middle" class="t-s">(x<tspan dy="-4" font-size="8">3</tspan><tspan dy="4">)</tspan><tspan dy="-4" font-size="8">2</tspan><tspan dy="4"> = x</tspan><tspan dy="-4" font-size="8">6</tspan></text>
+      <text x="20" y="199" dominant-baseline="middle" class="t-s t-m">power of a power: multiply them</text>
+      <rect x="8" y="220" width="228" height="58" rx="7" class="box"/>
+      <text x="20" y="242" dominant-baseline="middle" class="t-b">(ab)<tspan dy="-5" font-size="9.5">n</tspan><tspan dy="5"> = a</tspan><tspan dy="-5" font-size="9.5">n</tspan><tspan dy="5">b</tspan><tspan dy="-5" font-size="9.5">n</tspan></text>
+      <text x="224" y="242" text-anchor="end" dominant-baseline="middle" class="t-s">(2x)<tspan dy="-4" font-size="8">3</tspan><tspan dy="4"> = 8x</tspan><tspan dy="-4" font-size="8">3</tspan></text>
+      <text x="20" y="263" dominant-baseline="middle" class="t-s t-m">power of a bracket: every factor</text>
+      <rect x="244" y="28" width="228" height="58" rx="7" class="box-a"/>
+      <text x="256" y="50" dominant-baseline="middle" class="t-b">a<tspan dy="-5" font-size="9.5">0</tspan><tspan dy="5"> = 1</tspan></text>
+      <text x="460" y="50" text-anchor="end" dominant-baseline="middle" class="t-s">7<tspan dy="-4" font-size="8">0</tspan><tspan dy="4"> = 1</tspan></text>
+      <text x="256" y="71" dominant-baseline="middle" class="t-s t-m">any number (not 0) to the power 0</text>
+      <rect x="244" y="92" width="228" height="58" rx="7" class="box-a"/>
+      <text x="256" y="114" dominant-baseline="middle" class="t-b">a<tspan dy="-5" font-size="9.5">−m</tspan><tspan dy="5"> = 1/a</tspan><tspan dy="-5" font-size="9.5">m</tspan></text>
+      <text x="460" y="114" text-anchor="end" dominant-baseline="middle" class="t-s">2<tspan dy="-4" font-size="8">−3</tspan><tspan dy="4"> = 1/8</tspan></text>
+      <text x="256" y="135" dominant-baseline="middle" class="t-s t-m">negative power: reciprocal</text>
+      <rect x="244" y="156" width="228" height="58" rx="7" class="box-a"/>
+      <text x="256" y="178" dominant-baseline="middle" class="t-b">a<tspan dy="-5" font-size="9.5">1/m</tspan><tspan dy="5"> = </tspan><tspan dy="-5" font-size="9.5">m</tspan><tspan dy="5">√a</tspan></text>
+      <text x="460" y="178" text-anchor="end" dominant-baseline="middle" class="t-s">8<tspan dy="-4" font-size="8">1/3</tspan><tspan dy="4"> = 2</tspan></text>
+      <text x="256" y="199" dominant-baseline="middle" class="t-s t-m">unit fraction power: a root</text>
+      <rect x="244" y="220" width="228" height="58" rx="7" class="box-a"/>
+      <text x="256" y="242" dominant-baseline="middle" class="t-b">a<tspan dy="-5" font-size="9.5">n/m</tspan><tspan dy="5"> = (</tspan><tspan dy="-5" font-size="9.5">m</tspan><tspan dy="5">√a)</tspan><tspan dy="-5" font-size="9.5">n</tspan></text>
+      <text x="460" y="242" text-anchor="end" dominant-baseline="middle" class="t-s">8<tspan dy="-4" font-size="8">2/3</tspan><tspan dy="4"> = 2</tspan><tspan dy="-4" font-size="8">2</tspan><tspan dy="4"> = 4</tspan></text>
+      <text x="256" y="263" dominant-baseline="middle" class="t-s t-m">bottom = root, top = power</text>
+      </svg></div>
+    <figcaption>All the index laws on one card. The four on the left are from §1.1; the four on the right follow from them (§1.4).</figcaption>
+  </figure>
+  <p><b>Evaluating (no calculator).</b> Work in this order: minus sign → flip the number; bottom of the fraction → root; top → power.</p>
+  <div class="work"><p>25<sup>1/2</sup> = √25 = 5</p><p>27<sup>2/3</sup> = (<sup>3</sup>√27)<sup>2</sup> = 3<sup>2</sup> = 9</p><p>16<sup>−3/4</sup> = <span class="frac"><span>1</span><span>16<sup>3/4</sup></span></span> = <span class="frac"><span>1</span><span>(<sup>4</sup>√16)<sup>3</sup></span></span> = <span class="frac"><span>1</span><span>2<sup>3</sup></span></span> = <span class="frac"><span>1</span><span>8</span></span> <span class="why">(flip, root, power)</span></p>(<span class="frac"><span>4</span><span>9</span></span>)<sup>−3/2</sup> = (<span class="frac"><span>9</span><span>4</span></span>)<sup>3/2</sup> = (<span class="frac"><span>3</span><span>2</span></span>)<sup>3</sup> = <span class="frac"><span>27</span><span>8</span></span> <span class="why">(flip the fraction first)</span></div>
+  <p><b>Simplifying.</b> Apply the power to the number and to each letter.</p>
+  <div class="work"><p>(9x<sup>4</sup>)<sup>−1/2</sup> = 9<sup>−1/2</sup> × (x<sup>4</sup>)<sup>−1/2</sup> <span class="why">(power applies to every factor)</span></p><p>= <span class="frac"><span>1</span><span>3</span></span> × x<sup>−2</sup> <span class="why">(9<sup>1/2</sup> = 3, flipped; 4 × −<span class="frac"><span>1</span><span>2</span></span> = −2)</span></p>= <span class="frac"><span>1</span><span>3x<sup>2</sup></span></span></div>
+  <p><b>Writing in the form ax<sup>n</sup>.</b> You will need this before you differentiate or integrate (later chapters). Change every root and "one over" into a power.</p>
+  <div class="tw"><table>
+    <tr><th>Expression</th><th>As a power of x</th><th>Watch out</th></tr>
+    <tr><td>√x</td><td>x<sup>1/2</sup></td><td></td></tr>
+    <tr><td><span class="frac"><span>1</span><span>x<sup>3</sup></span></span></td><td>x<sup>−3</sup></td><td></td></tr>
+    <tr><td><span class="frac"><span>3</span><span>√x</span></span></td><td>3x<sup>−1/2</sup></td><td>The 3 stays on top.</td></tr>
+    <tr><td><span class="frac"><span>1</span><span>2x</span></span></td><td><span class="frac"><span>1</span><span>2</span></span>x<sup>−1</sup></td><td>Not 2x<sup>−1</sup>: the power belongs to x only.</td></tr>
+  </table></div>
+  <p><b>Example 1:</b> write <span class="frac"><span>2x<sup>2</sup> − x</span><span>√x</span></span> in the form 2x<sup>p</sup> − x<sup>q</sup>.</p>
+  <div class="work"><p>= <span class="frac"><span>2x<sup>2</sup></span><span>x<sup>1/2</sup></span></span> − <span class="frac"><span>x</span><span>x<sup>1/2</sup></span></span> <span class="why">(√x = x<sup>1/2</sup>; split into two fractions)</span></p><p>= 2x<sup>2 − 1/2</sup> − x<sup>1 − 1/2</sup> <span class="why">(dividing: subtract the indices)</span></p>= 2x<sup>3/2</sup> − x<sup>1/2</sup>, so p = <span class="frac"><span>3</span><span>2</span></span>, q = <span class="frac"><span>1</span><span>2</span></span></div>
+  <p><b>Example 2:</b> given that y = <span class="frac"><span>1</span><span>16</span></span>x<sup>2</sup>, write y<sup>1/2</sup> and 4y<sup>−1</sup> in the form kx<sup>n</sup>.</p>
+  <div class="work"><p>y<sup>1/2</sup> = (<span class="frac"><span>1</span><span>16</span></span>)<sup>1/2</sup> × (x<sup>2</sup>)<sup>1/2</sup> = <span class="frac"><span>1</span><span>4</span></span>x <span class="why">(√16 = 4)</span></p>4y<sup>−1</sup> = 4 × (<span class="frac"><span>1</span><span>16</span></span>x<sup>2</sup>)<sup>−1</sup> = 4 × 16x<sup>−2</sup> = 64x<sup>−2</sup> <span class="why">(flip <span class="frac"><span>1</span><span>16</span></span> to 16)</span></div>
+  <p><b>Example 3:</b> write 32√2 as a power of 2.</p>
+  <div class="work">32√2 = 2<sup>5</sup> × 2<sup>1/2</sup> = 2<sup>5 + 1/2</sup> = 2<sup>11/2</sup></div>
+  <div class="tw"><table>
+    <tr><th>Common mistake</th><th>Correct</th><th>Why</th></tr>
+    <tr><td>2<sup>−3</sup> = −8</td><td><span class="frac"><span>1</span><span>8</span></span></td><td>Negative power = reciprocal, not a negative number.</td></tr>
+    <tr><td>9<sup>1/2</sup> = 4.5</td><td>3</td><td>Power <span class="frac"><span>1</span><span>2</span></span> means square root, not halve.</td></tr>
+    <tr><td>(4x)<sup>1/2</sup> = 4x<sup>1/2</sup></td><td>2x<sup>1/2</sup></td><td>The power applies to the 4 as well: 4<sup>1/2</sup> = 2.</td></tr>
+  </table></div>
+
+  <h4>Surds <span class="sp">§1.5 · spec 2.2</span></h4>
+  <dl class="terms">
+    <dt>Surd</dt><dd>A root that cannot be written exactly as a whole number or fraction, e.g. √2, √5, <sup>3</sup>√7. Its decimal goes on for ever without repeating. √9 = 3 is <i>not</i> a surd.</dd>
+    <dt>Exact value</dt><dd>An answer left with surds (and fractions) in it, e.g. 2√3, not the rounded decimal 3.46.</dd>
+  </dl>
+  <p>Two rules let you simplify surds: <mark><span class="sqrt">√<span>ab</span></span> = √a × √b</mark> and <span class="sqrt">√<span><span class="frac"><span>a</span><span>b</span></span></span></span> = <span class="frac"><span>√a</span><span>√b</span></span>. Also √a × √a = a.</p>
+  <div class="hook">√a + √b is <b>not</b> <span class="sqrt">√<span>a + b</span></span>. Test it: √9 + √16 = 3 + 4 = 7, but <span class="sqrt">√<span>9 + 16</span></span> = √25 = 5.</div>
+  <p><b>Simplifying a surd:</b> find the <u>largest</u> square number that is a factor (4, 9, 16, 25, 36, 49, 64, 81, 100…), split it off and square-root it.</p>
+  <div class="work"><p>√12 = <span class="sqrt">√<span>4 × 3</span></span> = √4 × √3 = 2√3</p><p>√72 = <span class="sqrt">√<span>36 × 2</span></span> = 6√2 <span class="why">(using 9 gives 3√8, which is not finished)</span></p><span class="frac"><span>√20</span><span>2</span></span> = <span class="frac"><span>2√5</span><span>2</span></span> = √5</div>
+  <p><b>Adding and subtracting:</b> simplify each surd first. Then collect "like surds" (the same number under the root), just like collecting like terms.</p>
+  <p><b>Example 1:</b> simplify 5√6 − 2√24 + √294.</p>
+  <div class="work">√24 = <span class="sqrt">√<span>4 × 6</span></span> = 2√6 &nbsp; √294 = <span class="sqrt">√<span>49 × 6</span></span> = 7√6<br>5√6 − 2 × 2√6 + 7√6 = 5√6 − 4√6 + 7√6<br>= 8√6</div>
+  <p><b>Expanding brackets with surds:</b> expand as normal, then use √a × √a = a.</p>
+  <p><b>Example 2:</b> expand and simplify (2 + √3)(5 − √3).</p>
+  <div class="work">= 10 − 2√3 + 5√3 − √3 × √3<br>= 10 + 3√3 − 3 <span class="why">(√3 × √3 = 3)</span><br>= 7 + 3√3</div>
+  <p><b>Example 3:</b> expand and simplify (√2 + √7)(√2 − 3√7).</p>
+  <div class="work">= √2√2 − 3√2√7 + √7√2 − 3√7√7<br>= 2 − 3√14 + √14 − 21 <span class="why">(√2 × √7 = √14; √7 × √7 = 7)</span><br>= −19 − 2√14</div>
+  <p><b>Example 4:</b> expand (√5 − 2)<sup>2</sup>.</p>
+  <div class="work">= (√5 − 2)(√5 − 2) = 5 − 2√5 − 2√5 + 4<br>= 9 − 4√5</div>
+  <div class="tw"><table>
+    <tr><th>Common mistake</th><th>Correct</th><th>Why</th></tr>
+    <tr><td>2√3 × 4√3 = 8√3</td><td>24</td><td>2 × 4 = 8 and √3 × √3 = 3, so 8 × 3.</td></tr>
+    <tr><td>3√2 + 2√3 = 5√5</td><td>cannot be simplified</td><td>Different numbers under the roots are not like surds.</td></tr>
+    <tr><td>(√5 − 2)<sup>2</sup> = 5 + 4</td><td>9 − 4√5</td><td>Write out both brackets: the middle terms are missing.</td></tr>
+  </table></div>
+
+  <h4>Rationalising denominators <span class="sp">§1.6 · spec 2.2</span></h4>
+  <dl class="terms">
+    <dt>Rationalise the denominator</dt><dd>Rewrite a fraction so that its bottom (denominator) has no surds.</dd>
+    <dt>Rational</dt><dd>Can be written as one whole number over another, e.g. 4, <span class="frac"><span>2</span><span>3</span></span>, −7.</dd>
+    <dt>Conjugate</dt><dd>The same two terms with the sign between them changed: the conjugate of 3 + √5 is 3 − √5.</dd>
+  </dl>
+  <p>Multiply the top and the bottom by the same thing. This is multiplying by 1, so the value does not change.</p>
+  <div class="tw"><table>
+    <tr><th>Denominator</th><th>Multiply top and bottom by</th><th>Denominator becomes</th></tr>
+    <tr><td>√a</td><td>√a</td><td>a</td></tr>
+    <tr><td>a + √b</td><td>a − √b</td><td>a<sup>2</sup> − b</td></tr>
+    <tr><td>a − √b</td><td>a + √b</td><td>a<sup>2</sup> − b</td></tr>
+    <tr><td>√a + √b</td><td>√a − √b</td><td>a − b</td></tr>
+  </table></div>
+  <p><mark>For a ± √b, multiply top and bottom by the conjugate a ∓ √b.</mark> This works because of the difference of two squares (§1.3): (a + √b)(a − √b) = a<sup>2</sup> − a√b + a√b − b = a<sup>2</sup> − b. The surd terms cancel. Change the <u>sign</u> only; multiplying by the same bracket does not remove the surd.</p>
+  <p><b>Example 1:</b> rationalise <span class="frac"><span>1</span><span>√3</span></span> and <span class="frac"><span>6</span><span>√3</span></span>.</p>
+  <div class="work"><p><span class="frac"><span>1</span><span>√3</span></span> × <span class="frac"><span>√3</span><span>√3</span></span> = <span class="frac"><span>√3</span><span>3</span></span></p><span class="frac"><span>6</span><span>√3</span></span> × <span class="frac"><span>√3</span><span>√3</span></span> = <span class="frac"><span>6√3</span><span>3</span></span> = 2√3 <span class="why">(cancel 6 ÷ 3)</span></div>
+  <p><b>Example 2:</b> rationalise <span class="frac"><span>4</span><span>3 − √5</span></span>.</p>
+  <div class="work"><p><span class="frac"><span>4</span><span>3 − √5</span></span> × <span class="frac"><span>3 + √5</span><span>3 + √5</span></span> <span class="why">(conjugate of 3 − √5)</span></p><p>= <span class="frac"><span>4(3 + √5)</span><span>9 − 5</span></span> <span class="why">(3<sup>2</sup> − 5: the surds cancel)</span></p>= <span class="frac"><span>4(3 + √5)</span><span>4</span></span> = 3 + √5</div>
+  <p><b>Example 3:</b> write <span class="frac"><span>5 + √3</span><span>2 − √3</span></span> in the form a + b√3.</p>
+  <div class="work">Top: (5 + √3)(2 + √3) = 10 + 5√3 + 2√3 + 3 = 13 + 7√3<br>Bottom: (2 − √3)(2 + √3) = 4 − 3 = 1<br>Answer: 13 + 7√3</div>
+  <p><b>Example 4:</b> rationalise <span class="frac"><span>√5 + √2</span><span>√5 − √2</span></span>.</p>
+  <div class="work"><p>Top: (√5 + √2)(√5 + √2) = 5 + √10 + √10 + 2 = 7 + 2√10</p><p>Bottom: (√5 − √2)(√5 + √2) = 5 − 2 = 3</p>Answer: <span class="frac"><span>7 + 2√10</span><span>3</span></span></div>
+  <p><b>Example 5 (harder):</b> rationalise <span class="frac"><span>1</span><span>(1 − √3)<sup>2</sup></span></span>. Expand the bottom first.</p>
+  <div class="work"><p>(1 − √3)<sup>2</sup> = 1 − 2√3 + 3 = 4 − 2√3</p><p><span class="frac"><span>1</span><span>4 − 2√3</span></span> × <span class="frac"><span>4 + 2√3</span><span>4 + 2√3</span></span> = <span class="frac"><span>4 + 2√3</span><span>16 − 12</span></span> <span class="why">(4<sup>2</sup> − (2√3)<sup>2</sup> = 16 − 12)</span></p>= <span class="frac"><span>4 + 2√3</span><span>4</span></span> = 1 + <span class="frac"><span>1</span><span>2</span></span>√3</div>
+  <div class="tw"><table>
+    <tr><th>Common mistake</th><th>Correct</th><th>Why</th></tr>
+    <tr><td>Multiplying only the bottom by 3 + √5</td><td>top <b>and</b> bottom</td><td>Otherwise the value of the fraction changes.</td></tr>
+    <tr><td>Multiplying <span class="frac"><span>4</span><span>3 − √5</span></span> by (3 − √5)</td><td>use (3 + √5)</td><td>(3 − √5)<sup>2</sup> = 14 − 6√5 still has a surd.</td></tr>
+    <tr><td>(2√3)<sup>2</sup> = 6</td><td>12</td><td>Square the 2 as well: 2<sup>2</sup> × (√3)<sup>2</sup> = 4 × 3.</td></tr>
+  </table></div>
+  <div class="tip">How Edexcel mark schemes label marks: <b>M1</b> = method mark (a correct method, even with slips); <b>A1</b> = accuracy mark for a correct answer, which needs the M mark before it; <b>B1</b> = an independent mark for a correct result; <b>dM1</b> = a method mark that needs the M mark before it; <b>cso</b> = correct solution only; <b>*</b> = the answer was given in the question.</div>
+
+  <div class="ms">
+    <p class="q">"Show that … = (given answer)"</p>
+    <ul>
+      <li>start from the left-hand side and show <b>every step</b>; M marks are for the method you write down</li>
+      <li>the last line must <b>match the given answer exactly</b>; the final mark is <b>A1* cso</b> (correct solution only, no errors anywhere)</li>
+      <li>"Solutions relying entirely on <b>calculator technology</b> are not acceptable"</li>
+      <li class="no">Not credited: putting both sides into a calculator to show they give the same decimal</li>
+    </ul>
+    <p class="q">"Simplify fully" (indices)</p>
+    <ul>
+      <li>answer as one term <b>kx<sup>n</sup></b>, with the number and the power both worked out</li>
+      <li><b>add</b> indices when multiplying, <b>subtract</b> when dividing, <b>multiply</b> for a power of a power</li>
+      <li class="no">Not credited: (3x<sup>2</sup>)<sup>3</sup> = 3x<sup>6</sup> or 9x<sup>5</sup></li>
+    </ul>
+    <p class="q">"Find the value of 8<sup>−2/3</sup>" / "Write down the value of 81<sup>1/2</sup>"</p>
+    <ul>
+      <li>negative index → <b>reciprocal</b>; bottom of the fraction → <b>root</b>; top → <b>power</b></li>
+      <li>give an <b>exact</b> answer: <span class="frac"><span>1</span><span>4</span></span> (or the exact decimal 0.25)</li>
+      <li>"<b>Write down</b>": little or no working is needed (usually 1 mark)</li>
+      <li class="no">Not credited: −4 or −<span class="frac"><span>1</span><span>4</span></span> (a negative power does not make the answer negative)</li>
+    </ul>
+    <p class="q">"Expand and simplify"</p>
+    <ul>
+      <li><b>every term × every term</b>: M1 for the right number of products (e.g. 6 for 3 terms × 2 terms)</li>
+      <li><b>collect like terms</b>; write the answer in descending powers of x</li>
+      <li class="no">Not credited: (x + 3)<sup>2</sup> = x<sup>2</sup> + 9</li>
+    </ul>
+    <p class="q">"Factorise completely" / "fully"</p>
+    <ul>
+      <li>take out the <b>common factor</b> first (B1 for x(9 − 4x<sup>2</sup>))</li>
+      <li>use the <b>difference of two squares</b>: a<sup>2</sup> − b<sup>2</sup> = (a + b)(a − b)</li>
+      <li>check that no bracket can be <b>factorised again</b></li>
+      <li class="no">Not credited: x(x<sup>2</sup> − 9) as a final answer (only partly factorised)</li>
+    </ul>
+    <p class="q">"Simplify, giving your answer in the form a√b"</p>
+    <ul>
+      <li>take out the <b>largest square factor</b>: √72 = √36 × √2 = 6√2</li>
+      <li>a and b are <b>integers</b>; b has no square factor left</li>
+      <li class="no">Not credited: 2√18 or 3√8 (not fully simplified)</li>
+    </ul>
+    <p class="q">"Rationalise the denominator" / "in the form a + b√c"</p>
+    <ul>
+      <li>multiply <b>numerator and denominator</b> by the surd, or by the <b>conjugate</b> (change the sign)</li>
+      <li>the denominator becomes an <b>integer</b>: (a + √b)(a − √b) = a<sup>2</sup> − b</li>
+      <li><b>cancel</b> common factors at the end and state a and b</li>
+      <li class="no">Not credited: multiplying the denominator only</li>
+    </ul>
+    <p class="q">"Hence…" / "Hence, or otherwise…"</p>
+    <ul>
+      <li>"Hence": you must <b>use the previous part</b>; another method may score 0</li>
+      <li>"Hence, or otherwise": any correct method gets full marks, but using the previous part is usually <b>quickest</b></li>
+    </ul>
+    <p class="q">"Find the exact value" / "give your answer in surd form"</p>
+    <ul>
+      <li>leave the answer with <b>surds</b> and <b>fractions</b>; do not round</li>
+      <li class="no">Not credited: 2.83 instead of 2√2</li>
+    </ul>
+    <p class="q">"Write in the form ax<sup>p</sup> + bx<sup>q</sup>"</p>
+    <ul>
+      <li>write √x as <b>x<sup>1/2</sup></b> and <span class="frac"><span>1</span><span>x<sup>n</sup></span></span> as <b>x<sup>−n</sup></b></li>
+      <li><b>divide each term</b> on the top by the bottom, then state p and q</li>
+      <li class="no">Not credited: <span class="frac"><span>x<sup>2</sup> + 3</span><span>x</span></span> = x + 3 (only the first term was divided)</li>
+    </ul>
+  </div>
+  <div class="tip">Edexcel lets you use a calculator, but surd and index questions often say "Solutions relying entirely on calculator technology are not acceptable." So write one step per line: the M marks are for the working you show, and a correct answer with no working can score 0.</div>
+
+  <div class="exq" data-total="24"><ol>
+    <li>
+      <p class="eq">Without using a calculator, and showing your working:</p>
+      <p class="eq pt">(a) Write down the value of 81<sup>1/4</sup>. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(b) Find the value of 81<sup>−3/4</sup>. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(c) Simplify fully (81x<sup>8</sup>)<sup>3/4</sup>. <span class="mk">[2 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) B1 &nbsp; (b) M1 A1 &nbsp; (c) M1 A1</p>
+        <ul>
+          <li>(a) <b>3</b> <span class="m1">B1</span></li>
+          <li>(b) a correct method: e.g. <span class="frac"><span>1</span><span>81<sup>3/4</sup></span></span>, 3<sup>3</sup> = 27, or 3<sup>−3</sup> seen <span class="m1">M1</span></li>
+          <li>(b) <b><span class="frac"><span>1</span><span>27</span></span></b> <span class="m1">A1</span></li>
+          <li>(c) one part right: 27x<sup>n</sup> or kx<sup>6</sup> <span class="m1">M1</span></li>
+          <li>(c) <b>27x<sup>6</sup></b> <span class="m1">A1</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable.</p>
+      <p class="eq pt">(a) Simplify √50 − √18, giving your answer in the form a√2, where a is an integer. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Hence, or otherwise, simplify <span class="frac"><span>12</span><span>√50 − √18</span></span>, giving your answer in the form b√c, where b and c are integers and c is prime. <span class="mk">[2 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) M1 A1 &nbsp; (b) M1 A1</p>
+        <div class="work"><p>√50 − √18 = 5√2 − 3√2 = 2√2</p><span class="frac"><span>12</span><span>2√2</span></span> = <span class="frac"><span>6</span><span>√2</span></span> = <span class="frac"><span>6√2</span><span>2</span></span> = 3√2</div>
+        <ul>
+          <li>(a) √50 = 5√2 or √18 = 3√2 seen <span class="m1">M1</span></li>
+          <li>(a) <b>2√2</b> <span class="m1">A1</span></li>
+          <li>(b) uses (a) to get <span class="frac"><span>12</span><span>2√2</span></span> (or <span class="frac"><span>6</span><span>√2</span></span>) and multiplies top and bottom by √2; or multiplies top and bottom of the original by √50 + √18 <span class="m1">M1</span></li>
+          <li>(b) <b>3√2</b> <span class="m1">A1</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Factorise completely</p>
+      <p class="eq pt">(a) 9x − 4x<sup>3</sup> <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) 6x<sup>2</sup> − 13x − 5 <span class="mk">[2 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) B1 M1 A1 &nbsp; (b) M1 A1</p>
+        <ul>
+          <li>(a) takes out the common factor x: x(9 − 4x<sup>2</sup>) <span class="m1">B1</span></li>
+          <li>(a) uses the <b>difference of two squares</b> on 9 − 4x<sup>2</sup>: (3 ± 2x)(3 ∓ 2x) <span class="m1">M1</span></li>
+          <li>(a) <b>x(3 + 2x)(3 − 2x)</b> or equivalent, e.g. −x(2x + 3)(2x − 3) <span class="m1">A1</span></li>
+          <li>(b) two brackets that give 6x<sup>2</sup> and −5 when expanded, e.g. (3x ± 1)(2x ± 5) or (6x ± 5)(x ± 1) <span class="m1">M1</span></li>
+          <li>(b) <b>(3x + 1)(2x − 5)</b> <span class="m1">A1</span></li>
+          <li class="no">Not credited for full marks in (a): x(9 − 4x<sup>2</sup>) left as the answer</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Without using a calculator, show that <span class="frac"><span>3 − √2</span><span>4 + √2</span></span> = 1 − <span class="frac"><span>1</span><span>2</span></span>√2. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">M1 B1 M1 A1*</p>
+        <div class="work"><p><span class="frac"><span>3 − √2</span><span>4 + √2</span></span> × <span class="frac"><span>4 − √2</span><span>4 − √2</span></span></p><p>Bottom: 16 − 2 = 14</p><p>Top: 12 − 3√2 − 4√2 + 2 = 14 − 7√2</p><span class="frac"><span>14 − 7√2</span><span>14</span></span> = 1 − <span class="frac"><span>1</span><span>2</span></span>√2</div>
+        <ul>
+          <li>multiplies top and bottom by the <b>conjugate</b> (4 − √2) <span class="m1">M1</span></li>
+          <li>denominator <b>16 − 2 = 14</b> <span class="m1">B1</span></li>
+          <li>expands the numerator to 4 terms, at least 3 correct: 12 − 3√2 − 4√2 + 2 <span class="m1">M1</span></li>
+          <li><span class="frac"><span>14 − 7√2</span><span>14</span></span> = 1 − <span class="frac"><span>1</span><span>2</span></span>√2 with no errors seen (cso) <span class="m1">A1*</span></li>
+          <li class="no">Not credited: showing both sides equal 0.2928… on a calculator</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">This question is about the expression (x + 1)(x − 4)(2x + 3).</p>
+      <p class="eq pt">(a) Expand and simplify (x + 1)(x − 4)(2x + 3). <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) Hence write <span class="frac"><span>(x + 1)(x − 4)(2x + 3)</span><span>√x</span></span> in the form 2x<sup>5/2</sup> + Ax<sup>3/2</sup> + Bx<sup>1/2</sup> + Cx<sup>−1/2</sup>, where A, B and C are integers to be found. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) M1 M1 A1 &nbsp; (b) M1 A1 A1</p>
+        <div class="work">(x + 1)(x − 4) = x<sup>2</sup> − 3x − 4<br>(x<sup>2</sup> − 3x − 4)(2x + 3) = 2x<sup>3</sup> + 3x<sup>2</sup> − 6x<sup>2</sup> − 9x − 8x − 12 = 2x<sup>3</sup> − 3x<sup>2</sup> − 17x − 12<br>÷ x<sup>1/2</sup>: 2x<sup>5/2</sup> − 3x<sup>3/2</sup> − 17x<sup>1/2</sup> − 12x<sup>−1/2</sup></div>
+        <ul>
+          <li>(a) expands two of the brackets to a 3-term quadratic, e.g. x<sup>2</sup> − 3x − 4 <span class="m1">M1</span></li>
+          <li>(a) multiplies by the third bracket, getting 6 products <span class="m1">M1</span></li>
+          <li>(a) <b>2x<sup>3</sup> − 3x<sup>2</sup> − 17x − 12</b> <span class="m1">A1</span></li>
+          <li>(b) divides each term by x<sup>1/2</sup>, i.e. subtracts <span class="frac"><span>1</span><span>2</span></span> from each power <span class="m1">M1</span></li>
+          <li>(b) two of A, B, C correct <span class="m1">A1</span></li>
+          <li>(b) <b>A = −3, B = −17, C = −12</b> <span class="m1">A1</span></li>
+        </ul>
+      </details>
+    </li>
+  </ol></div>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+
+</div></main>
+</body>
+</html>
