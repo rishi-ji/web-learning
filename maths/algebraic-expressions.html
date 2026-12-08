@@ -307,6 +307,16 @@ body { margin: 0; }
 .work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
 .work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
 </style>
+<style>
+.recap { border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.recap::before { content: "Quick recap: the must-knows"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); margin-bottom: 8px; }
+.recap ul { margin: 0; padding-left: 18px; }
+.recap li { margin-bottom: 5px; }
+.recap li:last-child { margin-bottom: 0; }
+.chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; }
+.chnav a { text-decoration: none; }
+.frac.cv > span:first-child { border-bottom: none; }
+</style>
 </head>
 <body>
 <main><div class="wrap">
@@ -320,6 +330,13 @@ body { margin: 0; }
     <li><span class="gcse">GCSE</span> Factorising x<sup>2</sup> + bx + c into two brackets, and the index laws for whole-number powers: x<sup>3</sup> × x<sup>2</sup> = x<sup>5</sup> and x<sup>6</sup> ÷ x<sup>2</sup> = x<sup>4</sup>.</li>
     <li><span class="gcse">GCSE</span> Square numbers up to 15<sup>2</sup> = 225 and the cubes 8, 27, 64, 125. You need them to spot square factors in surds and to work out powers like 27<sup>2/3</sup>.</li>
     <li><span class="gcse">GCSE</span> Reciprocals: the reciprocal of <span class="frac"><span>4</span><span>9</span></span> is <span class="frac"><span>9</span><span>4</span></span> (turn the fraction upside down). Negative powers use this.</li>
+  </ul></div>
+  <div class="recap"><ul>
+    <li>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup>, a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>, (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>, a⁰ = 1.</li>
+    <li>a<sup>−n</sup> = 1/a<sup>n</sup>, a<sup>1/n</sup> = <sup>n</sup>√a, a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup>.</li>
+    <li>√(ab) = √a × √b and √(a/b) = √a ÷ √b. √a + √b is <b>not</b> √(a + b).</li>
+    <li>Rationalise: 1/√a → multiply by √a/√a. 1/(a + √b) → multiply by (a − √b)/(a − √b).</li>
+    <li>Difference of two squares: x² − y² = (x + y)(x − y). Always take out a common factor first.</li>
   </ul></div>
 
   <h4>Index laws <span class="sp">§1.1 · spec 2.1</span></h4>
@@ -784,6 +801,7 @@ body { margin: 0; }
       </details>
     </li>
   </ol></div>
+  <nav class="chnav"><span></span><a href="quadratics.html">Ch 2 Quadratics →</a></nav>
   <a class="back" href="../">← All topics</a>
 </section>
 </div>
