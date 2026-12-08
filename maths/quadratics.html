@@ -307,6 +307,16 @@ body { margin: 0; }
 .work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
 .work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
 </style>
+<style>
+.recap { border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.recap::before { content: "Quick recap: the must-knows"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); margin-bottom: 8px; }
+.recap ul { margin: 0; padding-left: 18px; }
+.recap li { margin-bottom: 5px; }
+.recap li:last-child { margin-bottom: 0; }
+.chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; }
+.chnav a { text-decoration: none; }
+.frac.cv > span:first-child { border-bottom: none; }
+</style>
 </head>
 <body>
 <main><div class="wrap">
@@ -318,6 +328,13 @@ body { margin: 0; }
   <div class="pre"><ul>
     <li><span class="gcse">GCSE</span> Solving a quadratic equation by factorising and with the quadratic formula, and plotting a curve from a table of values. This chapter takes both further.</li>
     <li><a href="algebraic-expressions.html">Ch 1 Algebraic expressions</a>: factorising ax² + bx + c (find two numbers that multiply to ac and add to b) and the difference of two squares. Simplifying surds (√40 = √4 × √10 = 2√10) and index laws such as x<sup>1/2</sup> = √x.</li>
+  </ul></div>
+  <div class="recap"><ul>
+    <li>x = (−b ± √(b² − 4ac)) / 2a.</li>
+    <li>Completing the square: x² + bx = (x + b/2)² − (b/2)². y = a(x + p)² + q has turning point (−p, q).</li>
+    <li>Discriminant b² − 4ac: &gt; 0 two distinct real roots, = 0 one repeated root, &lt; 0 no real roots.</li>
+    <li>Sketch: shape from the sign of a, y-intercept c, roots, turning point.</li>
+    <li>For f(x), the <b>roots</b> are the solutions of f(x) = 0; the <b>range</b> is the set of possible outputs.</li>
   </ul></div>
 
   <h4>Solving quadratic equations <span class="sp">§2.1 · spec 2.3</span></h4>
@@ -766,6 +783,7 @@ body { margin: 0; }
       </details>
     </li>
   </ol></div>
+  <nav class="chnav"><a href="algebraic-expressions.html">← Ch 1 Algebraic expressions</a><a href="equations-and-inequalities.html">Ch 3 Equations and inequalities →</a></nav>
   <a class="back" href="../">← All topics</a>
 </section>
 </div>
