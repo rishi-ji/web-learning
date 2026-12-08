@@ -307,6 +307,16 @@ body { margin: 0; }
 .work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
 .work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
 </style>
+<style>
+.recap { border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.recap::before { content: "Quick recap: the must-knows"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); margin-bottom: 8px; }
+.recap ul { margin: 0; padding-left: 18px; }
+.recap li { margin-bottom: 5px; }
+.recap li:last-child { margin-bottom: 0; }
+.chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; }
+.chnav a { text-decoration: none; }
+.frac.cv > span:first-child { border-bottom: none; }
+</style>
 </head>
 <body>
 <main><div class="wrap">
@@ -320,6 +330,14 @@ body { margin: 0; }
     <li><span class="gcse">GCSE</span> Waves: wave speed = frequency × wavelength, so for light <span class="m">c = fλ</span> with c = 3.00 × 10<sup>8</sup> m s<sup>−1</sup>. Waves spread out (<b>diffract</b>) when they pass through a gap about the same size as their wavelength.</li>
     <li><span class="gcse">GCSE</span> Energy and motion: kinetic energy <span class="m">E<sub>k</sub> = ½mv²</span>; momentum <span class="m">p = mv</span>; the energy transferred when a charge Q moves through a potential difference V is <span class="m">E = QV</span>.</li>
     <li><span class="gcse">GCSE</span> Atoms: electrons sit in shells (energy levels) around the nucleus. They move up a level when they absorb electromagnetic radiation, and give out radiation when they drop back down.</li>
+  </ul></div>
+  <div class="recap"><ul>
+    <li>Photoelectric equation: <b>hf = φ + E<sub>k(max)</sub></b>. Threshold frequency f₀ = φ/h.</li>
+    <li>Brighter light means <b>more electrons per second</b>, not faster ones. Below f₀, no emission however bright.</li>
+    <li>1 eV = 1.60×10⁻¹⁹ J.</li>
+    <li><b>Excitation</b>: an electron moves to a higher level. <b>Ionisation</b>: it is removed from the atom.</li>
+    <li>Photon emitted on de-excitation: <b>hf = E₁ − E₂</b>. Line spectra are evidence for discrete energy levels.</li>
+    <li>de Broglie: <b>λ = h/(mv)</b>. Electron diffraction shows particles behave as waves; the photoelectric effect shows light behaves as particles.</li>
   </ul></div>
 
   <h4>3.1 The photoelectric effect <span class="sp">3.2.2.1</span></h4>
@@ -892,6 +910,7 @@ body { margin: 0; }
       </details>
     </li>
   </ol></div>
+  <nav class="chnav"><a href="quarks-and-leptons.html">← Ch 2 Quarks and leptons</a><a href="../">All topics</a></nav>
   <a class="back" href="../">← All topics</a>
 </section>
 </div>
