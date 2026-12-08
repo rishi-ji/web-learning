@@ -307,6 +307,16 @@ body { margin: 0; }
 .work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
 .work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
 </style>
+<style>
+.recap { border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.recap::before { content: "Quick recap: the must-knows"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); margin-bottom: 8px; }
+.recap ul { margin: 0; padding-left: 18px; }
+.recap li { margin-bottom: 5px; }
+.recap li:last-child { margin-bottom: 0; }
+.chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; }
+.chnav a { text-decoration: none; }
+.frac.cv > span:first-child { border-bottom: none; }
+</style>
 </head>
 <body>
 <main><div class="wrap">
@@ -319,6 +329,14 @@ body { margin: 0; }
     <li><span class="gcse">GCSE</span> Atoms: a nucleus of protons (charge +1) and neutrons (charge 0), with electrons (charge −1) around it. In β<sup>−</sup> decay a neutron in the nucleus turns into a proton and an electron is given out.</li>
     <li><a href="matter-and-radiation.html">Ch 1 Matter and radiation</a>: every particle has an antiparticle with the same rest energy but the opposite charge. Pair production turns a photon's energy into a particle and its antiparticle; annihilation does the reverse. Rest energies are given in MeV (1 MeV = 1.60 × 10<sup>−13</sup> J).</li>
     <li><a href="matter-and-radiation.html">Ch 1 Matter and radiation</a>: forces act by exchange particles. The weak interaction uses W<sup>+</sup> and W<sup>−</sup> bosons. β<sup>−</sup> decay is n → p + e<sup>−</sup> + <span class="sqrt"><span>ν</span></span><sub>e</sub> and β<sup>+</sup> decay is p → n + e<sup>+</sup> + ν<sub>e</sub>.</li>
+  </ul></div>
+  <div class="recap"><ul>
+    <li><b>Hadrons</b> feel the strong force: <b>baryons</b> (3 quarks: p = uud, n = udd) and <b>mesons</b> (quark + antiquark: π⁺ = u<span class="sqrt"><span>d</span></span>, K⁺ = u<span class="sqrt"><span>s</span></span>).</li>
+    <li><b>Leptons</b> do not feel the strong force: electron, muon and their neutrinos.</li>
+    <li>Quark charges: u +⅔e, d −⅓e, s −⅓e. The s quark has strangeness −1.</li>
+    <li>Always conserved: <b>charge, baryon number, lepton number</b> (L<sub>e</sub> and L<sub>μ</sub> separately), energy and momentum.</li>
+    <li><b>Strangeness</b> is conserved in strong interactions; it can change by 0 or ±1 in weak interactions.</li>
+    <li>The <b>proton</b> is the only stable baryon. Kaons decay into pions; muons decay into electrons.</li>
   </ul></div>
 
   <h4>2.1 The particle zoo <span class="sp">3.2.1.5</span></h4>
@@ -899,6 +917,7 @@ body { margin: 0; }
       </details>
     </li>
   </ol></div>
+  <nav class="chnav"><a href="matter-and-radiation.html">← Ch 1 Matter and radiation</a><a href="quantum-phenomena.html">Ch 3 Quantum phenomena →</a></nav>
   <a class="back" href="../">← All topics</a>
 </section>
 </div>
