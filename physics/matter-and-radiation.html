@@ -307,6 +307,16 @@ body { margin: 0; }
 .work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
 .work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
 </style>
+<style>
+.recap { border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.recap::before { content: "Quick recap: the must-knows"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); margin-bottom: 8px; }
+.recap ul { margin: 0; padding-left: 18px; }
+.recap li { margin-bottom: 5px; }
+.recap li:last-child { margin-bottom: 0; }
+.chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; }
+.chnav a { text-decoration: none; }
+.frac.cv > span:first-child { border-bottom: none; }
+</style>
 </head>
 <body>
 <main><div class="wrap">
@@ -320,6 +330,14 @@ body { margin: 0; }
     <li><span class="gcse">GCSE</span> Radioactivity: unstable nuclei give out alpha (α), beta (β) or gamma (γ) radiation. The half-life is the time for half of the unstable nuclei in a sample to decay.</li>
     <li><span class="gcse">GCSE</span> Waves: wave speed = frequency × wavelength (v = fλ), and the order of the electromagnetic spectrum, from radio waves to gamma rays.</li>
     <li><span class="gcse">GCSE</span> Standard form and unit prefixes such as n (nano) = 10<sup>−9</sup> and M (mega) = 10<sup>6</sup>. New here: f (femto) = 10<sup>−15</sup>.</li>
+  </ul></div>
+  <div class="recap"><ul>
+    <li>Proton: +1.60×10⁻¹⁹ C, 1.67×10⁻²⁷ kg. Neutron: 0, 1.67×10⁻²⁷ kg. Electron: −1.60×10⁻¹⁹ C, 9.11×10⁻³¹ kg.</li>
+    <li><b>Specific charge</b> = charge ÷ mass, in C kg⁻¹. Isotopes: same proton number Z, different neutron number.</li>
+    <li>α decay: A falls by 4, Z falls by 2. β⁻ decay: n → p + e⁻ + <span class="sqrt"><span>ν</span></span><sub>e</sub> (the antineutrino carries away the missing energy).</li>
+    <li>Photon energy <b>E = hf = hc/λ</b>.</li>
+    <li><b>Pair production</b>: photon → particle + antiparticle, needs hf ≥ 2 × rest energy. <b>Annihilation</b> gives two photons.</li>
+    <li>Exchange particles: EM, <b>virtual photon</b>; weak, <b>W⁺/W⁻</b>; strong, <b>gluon</b> (pion between nucleons).</li>
   </ul></div>
 
   <h4>1.1 Inside the atom <span class="sp">3.2.1.1</span></h4>
@@ -893,6 +911,7 @@ body { margin: 0; }
       </details>
     </li>
   </ol></div>
+  <nav class="chnav"><span></span><a href="quarks-and-leptons.html">Ch 2 Quarks and leptons →</a></nav>
   <a class="back" href="../">← All topics</a>
 </section>
 </div>
