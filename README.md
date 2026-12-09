@@ -8,8 +8,11 @@ HTML explainers for A Level revision, one topic per page. Each page has simple n
 
 | Topic | What it covers | Live page | File |
 |---|---|---|---|
+| 1.3.1 Compression, encryption and hashing | Lossy and lossless compression, run length encoding, dictionary coding, symmetric and asymmetric encryption, hashing | [Open](https://rishi-ji.github.io/web-learning/computer-science/compression-encryption-hashing.html) | [compression-encryption-hashing.html](computer-science/compression-encryption-hashing.html) |
+| 1.3.2 Databases | Relational databases, keys, normalisation to 3NF, SQL, referential integrity, transaction processing and ACID | [Open](https://rishi-ji.github.io/web-learning/computer-science/databases.html) | [databases.html](computer-science/databases.html) |
 | 1.3.3 Networks | Protocols and standards, the TCP/IP stack, DNS, LANs and WANs, packet vs circuit switching, network security and threats, network hardware, client-server vs peer-to-peer | [Open](https://rishi-ji.github.io/web-learning/computer-science/networks.html) | [networks.html](computer-science/networks.html) |
 | 1.3.4 Web technologies | HTML, CSS and JavaScript, search engine indexing, the PageRank algorithm, server-side vs client-side processing | [Open](https://rishi-ji.github.io/web-learning/computer-science/web-technologies.html) | [web-technologies.html](computer-science/web-technologies.html) |
+| 1.4.1 Data types | Primitive data types, binary and hex, two's complement, floating point, bitwise operations, character sets | [Open](https://rishi-ji.github.io/web-learning/computer-science/data-types.html) | [data-types.html](computer-science/data-types.html) |
 | 1.4.3 Boolean algebra | Logic gates and truth tables, Boolean rules and simplification, Karnaugh maps, half and full adders, D-type flip-flops | [Open](https://rishi-ji.github.io/web-learning/computer-science/boolean-algebra.html) | [boolean-algebra.html](computer-science/boolean-algebra.html) |
 
 ## Physics (AQA 7408)
@@ -21,6 +24,9 @@ Chapters follow the Oxford AQA Physics Year 1 textbook order.
 | Ch 1 Matter and radiation | Inside the atom, isotopes and specific charge, stable and unstable nuclei (alpha, beta-minus, gamma), photons and E = hf, particles and antiparticles, pair production and annihilation, the four forces and exchange particles | [Open](https://rishi-ji.github.io/web-learning/physics/matter-and-radiation.html) | [matter-and-radiation.html](physics/matter-and-radiation.html) |
 | Ch 2 Quarks and leptons | The particle zoo, hadrons (baryons and mesons) and leptons, kaons and strangeness, leptons at work (beta decay, electron capture), quarks and antiquarks, conservation rules (charge, baryon number, lepton number, strangeness) | [Open](https://rishi-ji.github.io/web-learning/physics/quarks-and-leptons.html) | [quarks-and-leptons.html](physics/quarks-and-leptons.html) |
 | Ch 3 Quantum phenomena | The photoelectric effect, threshold frequency and work function, the electron volt, excitation and ionisation, energy levels and line spectra, wave–particle duality and the de Broglie wavelength | [Open](https://rishi-ji.github.io/web-learning/physics/quantum-phenomena.html) | [quantum-phenomena.html](physics/quantum-phenomena.html) |
+| Ch 4 Waves | Progressive waves, transverse and longitudinal waves, polarisation, phase difference, superposition, stationary waves on strings | [Open](https://rishi-ji.github.io/web-learning/physics/waves.html) | [waves.html](physics/waves.html) |
+| Ch 5 Optics | Refraction and Snell's law, total internal reflection and optical fibres, Young's double slits, diffraction, the diffraction grating | [Open](https://rishi-ji.github.io/web-learning/physics/optics.html) | [optics.html](physics/optics.html) |
+| Ch 6 Forces in equilibrium | Scalars and vectors, resolving forces, equilibrium, moments and couples, stability, forces on slopes | [Open](https://rishi-ji.github.io/web-learning/physics/forces-in-equilibrium.html) | [forces-in-equilibrium.html](physics/forces-in-equilibrium.html) |
 
 ## Maths (Edexcel 9MA0)
 
