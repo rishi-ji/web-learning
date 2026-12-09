@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 4 Waves · AQA A Level Physics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+<style>
+.m { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.08em; white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; font-size: .92em; line-height: 1.15; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+.sqrt { white-space: nowrap; }
+.sqrt > span { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
+.work { font-family: var(--fm); font-size: 14px; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; margin: 6px 0 16px; line-height: 1.9; overflow-x: auto; }
+.work .why { font-family: var(--fb); color: var(--muted); font-size: 13px; }
+</style>
+<style>
+.recap { border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.recap::before { content: "Quick recap: the must-knows"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); margin-bottom: 8px; }
+.recap ul { margin: 0; padding-left: 18px; }
+.recap li { margin-bottom: 5px; }
+.recap li:last-child { margin-bottom: 0; }
+.chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; }
+.chnav a { text-decoration: none; }
+.frac.cv > span:first-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · AQA A Level Physics (7408) · Year 1</p>
+<div class="paper" data-paper="2">
+<section class="topic" id="phys-ch4" data-code="Ch 4">
+  <div class="thead"><span class="code">Ch 4</span><h3>Waves</h3></div>
+  <p class="gist">Waves carry energy without carrying matter. You will describe waves with amplitude, wavelength, frequency and phase, tell transverse from longitudinal waves (polarisation is the test), and explain how stationary waves form on strings.</p>
+  <div class="pre"><ul>
+    <li><span class="gcse">GCSE</span> Wave speed = frequency × wavelength, and the difference between transverse and longitudinal waves.</li>
+    <li><a href="quantum-phenomena.html">Ch 3 Quantum phenomena</a>: light also behaves as particles (photons); this chapter treats it as a wave.</li>
+  </ul></div>
+  <div class="recap"><ul>
+    <li><b>c = fλ</b> and <b>T = 1/f</b>.</li>
+    <li>Phase difference = <b>2πd/λ</b> radians for two points a distance d apart.</li>
+    <li>Transverse: oscillation ⟂ energy transfer. Longitudinal: parallel. Only <b>transverse</b> waves can be <b>polarised</b>.</li>
+    <li>Stationary wave: two waves of the <b>same frequency</b> travelling in <b>opposite directions</b> superpose. Nodes are λ/2 apart.</li>
+    <li>String: <b>f₁ = <span class="frac"><span>1</span><span>2L</span></span>√(T/μ)</b>, and f<sub>n</sub> = nf₁.</li>
+  </ul></div>
+
+  <h4>4.1 Waves and vibrations <span class="sp">3.3.1.2</span></h4>
+  <dl class="terms">
+    <dt>Progressive wave</dt><dd>A wave that moves through a medium and <mark>transfers energy from one place to another without transferring matter</mark>.</dd>
+    <dt>Transverse wave</dt><dd>The particles oscillate <u>perpendicular</u> to the direction of energy transfer. Examples: all EM waves, waves on a string.</dd>
+    <dt>Longitudinal wave</dt><dd>The particles oscillate <u>parallel</u> to the direction of energy transfer, making compressions and rarefactions. Example: sound.</dd>
+    <dt>Polarisation</dt><dd>Restricting the oscillations to one plane. It is only possible for transverse waves, so it proves light is transverse.</dd>
+  </dl>
+  <p>Uses of polarisation: polaroid sunglasses cut glare from reflected light; a TV aerial must line up with the plane of polarisation of the transmitted radio waves for the best signal.</p>
+
+  <h4>4.2 Measuring waves <span class="sp">3.3.1.1</span></h4>
+  <ul>
+    <li><b>Amplitude</b>: maximum displacement from the equilibrium position.</li>
+    <li><b>Wavelength λ</b>: distance between two adjacent points in phase, e.g. crest to crest.</li>
+    <li><b>Frequency f</b>: number of complete waves passing a point per second (Hz). <b>Period</b> T = 1/f.</li>
+    <li><mark>Wave speed c = fλ.</mark></li>
+    <li><b>Phase difference</b> = 2πd/λ radians (or 360°d/λ). In phase: 0, 2π, …; in <b>antiphase</b>: π.</li>
+  </ul>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 220" role="img" aria-label="A transverse wave drawn as displacement against distance. Wavelength is marked as the distance between two neighbouring crests, and amplitude as the height of a crest above the undisturbed position">
+      <line x1="40" y1="111" x2="449" y2="111" class="ln"/>
+      <polygon class="ah" points="450,111 443,107.5 443,114.5"/>
+      <text x="455" y="111" dominant-baseline="middle" class="t-s t-b">distance</text>
+      <line x1="40" y1="196" x2="40" y2="27" class="ln"/>
+      <polygon class="ah" points="40,26 36.5,33 43.5,33"/>
+      <text x="40" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">displacement</text>
+      <polyline points="40,111 43.3,104.3 46.5,97.6 49.8,91.1 53.1,84.9 56.3,79.1 59.6,73.6 62.9,68.7 66.1,64.3 69.4,60.5 72.7,57.4 75.9,55.1 79.2,53.4 82.5,52.5 85.8,52.4 89,53.1 92.3,54.5 95.6,56.7 98.8,59.6 102.1,63.2 105.4,67.4 108.6,72.2 111.9,77.5 115.2,83.3 118.4,89.4 121.7,95.8 125,102.4 128.2,109.2 131.5,115.9 134.8,122.6 138,129.1 141.3,135.4 144.6,141.4 147.8,146.9 151.1,152 154.4,156.6 157.7,160.5 160.9,163.8 164.2,166.4 167.5,168.2 170.7,169.3 174,169.6 177.3,169.2 180.5,167.9 183.8,165.9 187.1,163.2 190.3,159.8 193.6,155.8 196.9,151.1 200.1,146 203.4,140.3 206.7,134.3 209.9,127.9 213.2,121.4 216.5,114.7 219.7,107.9 223,101.2 226.3,94.6 229.6,88.3 232.8,82.2 236.1,76.5 239.4,71.3 242.6,66.6 245.9,62.5 249.2,59.1 252.4,56.3 255.7,54.2 259,52.9 262.2,52.4 265.5,52.6 268.8,53.7 272,55.4 275.3,58 278.6,61.2 281.8,65.1 285.1,69.5 288.4,74.6 291.6,80.1 294.9,86 298.2,92.3 301.4,98.8 304.7,105.5 308,112.2 311.3,119 314.5,125.6 317.8,132 321.1,138.2 324.3,143.9 327.6,149.3 330.9,154.2 334.1,158.4 337.4,162.1 340.7,165 343.9,167.3 347.2,168.8 350.5,169.5 353.7,169.5 357,168.7 360.3,167.1 363.5,164.8 366.8,161.8 370.1,158.1 373.3,153.7 376.6,148.8 379.9,143.4 383.2,137.6 386.4,131.4 389.7,125 393,118.3 396.2,111.6 399.5,104.9 402.8,98.2 406,91.7 409.3,85.5 412.6,79.6 415.8,74.1 419.1,69.1 422.4,64.7 425.6,60.9 428.9,57.7 432.2,55.2" class="ln-a"/>
+      <line x1="124.6" y1="37.7" x2="91" y2="37.7" class="ln"/><polygon points="84.6,37.7 92.6,41.3 92.6,34.1" class="ah"/>
+      <line x1="222.8" y1="37.7" x2="256.4" y2="37.7" class="ln"/><polygon points="262.8,37.7 254.8,34.1 254.8,41.3" class="ah"/>
+      <text x="173.7" y="37.7" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">wavelength λ</text>
+      <line x1="262.8" y1="111" x2="262.8" y2="52.4" class="ln-d"/>
+      <text x="268.8" y="81.7" text-anchor="start" dominant-baseline="middle" class="t-s">amplitude A</text>
+      <circle cx="84.6" cy="52.4" r="3.4" class="dot-a"/>
+      <circle cx="262.8" cy="52.4" r="3.4" class="dot-a"/>
+      <circle cx="173.7" cy="169.6" r="3.4" class="dot"/>
+      <text x="173.7" y="183.6" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">trough</text>
+      <text x="325.2" y="184.3" text-anchor="start" dominant-baseline="middle" class="t-s t-m">points one λ apart are in phase</text>
+    </svg></div>
+    <figcaption>A snapshot of a progressive wave. Wavelength λ is the distance between neighbouring points in phase (crest to crest); amplitude is the maximum displacement from equilibrium.</figcaption>
+  </figure>
+  <div class="work">f = 250 Hz, c = 340 m s⁻¹: λ = c/f = 340/250 = 1.36 m<br>points 0.34 m apart: phase difference = 2π × 0.34/1.36 = π/2 rad <span class="why">(a quarter of a cycle)</span></div>
+
+  <h4>4.3 Wave properties: reflection, refraction and diffraction <span class="sp">3.3.1.1</span></h4>
+  <p>All waves can be reflected (angle of incidence = angle of reflection), refracted (they change speed and direction at a boundary) and diffracted (they spread out through a gap or round an edge). <mark>Diffraction is greatest when the gap is about the same size as the wavelength.</mark> Chapter 5 deals with light in detail.</p>
+
+  <h4>4.4 Superposition <span class="sp">3.3.1.3</span></h4>
+  <p><mark>Principle of superposition: when two waves meet, the total displacement at any point is the sum of their individual displacements.</mark> Crest meets crest: constructive (bigger); crest meets trough: destructive (cancel if equal amplitudes).</p>
+
+  <h4>4.5 Stationary and progressive waves <span class="sp">3.3.1.3</span></h4>
+  <p>A <b>stationary wave</b> forms when two progressive waves with the <u>same frequency</u> (and similar amplitude) travel in <u>opposite directions</u> and superpose, e.g. a wave and its reflection on a string.</p>
+  <div class="tw"><table>
+    <tr><th></th><th>Progressive wave</th><th>Stationary wave</th></tr>
+    <tr><td>Energy</td><td>transferred along the wave</td><td><b>no net energy</b> transfer</td></tr>
+    <tr><td>Amplitude</td><td>same for all points</td><td>zero at <b>nodes</b>, maximum at <b>antinodes</b></td></tr>
+    <tr><td>Phase</td><td>changes continuously along the wave</td><td>all points between adjacent nodes are <b>in phase</b>; across a node, antiphase</td></tr>
+  </table></div>
+  <p><b>Nodes</b> are points of zero amplitude (always destructive superposition). <b>Antinodes</b> are points of maximum amplitude. Adjacent nodes are <mark>λ/2 apart</mark>.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 236" role="img" aria-label="Stationary waves on a string fixed at both ends. The first harmonic has a node at each end and one antinode in the middle, so the length is half a wavelength. The second harmonic has three nodes and two antinodes, so the length is one wavelength">
+      <text x="60" y="18" text-anchor="start" dominant-baseline="middle" class="t-s t-b">1st harmonic: L = λ/2, f₁</text>
+      <line x1="60" y1="65" x2="420" y2="65" class="ln-d"/>
+      <polyline points="60,65 66,63.6 72,62.2 78,60.8 84,59.4 90,58 96,56.7 102,55.4 108,54 114,52.8 120,51.5 126,50.3 132,49.2 138,48.1 144,47 150,46 156,45 162,44.1 168,43.2 174,42.4 180,41.7 186,41 192,40.4 198,39.9 204,39.4 210,39 216,38.7 222,38.4 228,38.2 234,38.1 240,38.1 246,38.1 252,38.2 258,38.4 264,38.7 270,39 276,39.4 282,39.9 288,40.4 294,41 300,41.7 306,42.4 312,43.2 318,44.1 324,45 330,46 336,47 342,48.1 348,49.2 354,50.3 360,51.5 366,52.8 372,54 378,55.4 384,56.7 390,58 396,59.4 402,60.8 408,62.2 414,63.6 420,65" class="ln-a"/>
+      <polyline points="60,65 66,66.4 72,67.8 78,69.2 84,70.6 90,72 96,73.3 102,74.6 108,76 114,77.2 120,78.5 126,79.7 132,80.8 138,81.9 144,83 150,84 156,85 162,85.9 168,86.8 174,87.6 180,88.3 186,89 192,89.6 198,90.1 204,90.6 210,91 216,91.3 222,91.6 228,91.8 234,91.9 240,91.9 246,91.9 252,91.8 258,91.6 264,91.3 270,91 276,90.6 282,90.1 288,89.6 294,89 300,88.3 306,87.6 312,86.8 318,85.9 324,85 330,84 336,83 342,81.9 348,80.8 354,79.7 360,78.5 366,77.2 372,76 378,74.6 384,73.3 390,72 396,70.6 402,69.2 408,67.8 414,66.4 420,65" class="ln-a"/>
+      <circle cx="60" cy="65" r="3.4" class="dot"/>
+      <text x="66" y="79" text-anchor="start" dominant-baseline="middle" class="t-s t-b">N</text>
+      <circle cx="420" cy="65" r="3.4" class="dot"/>
+      <text x="414" y="79" text-anchor="end" dominant-baseline="middle" class="t-s t-b">N</text>
+      <text x="240" y="29.1" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">A</text>
+      <rect x="50" y="32.7" width="10" height="64.6" class="box-m"/>
+      <rect x="420" y="32.7" width="10" height="64.6" class="box-m"/>
+      <text x="60" y="128" text-anchor="start" dominant-baseline="middle" class="t-s t-b">2nd harmonic: L = λ, f₂ = 2f₁</text>
+      <line x1="60" y1="175" x2="420" y2="175" class="ln-d"/>
+      <polyline points="60,175 66,172.2 72,169.4 78,166.7 84,164 90,161.5 96,159.2 102,157 108,155 114,153.2 120,151.7 126,150.4 132,149.4 138,148.7 144,148.2 150,148.1 156,148.2 162,148.7 168,149.4 174,150.4 180,151.7 186,153.2 192,155 198,157 204,159.2 210,161.5 216,164 222,166.7 228,169.4 234,172.2 240,175 246,177.8 252,180.6 258,183.3 264,186 270,188.5 276,190.8 282,193 288,195 294,196.8 300,198.3 306,199.6 312,200.6 318,201.3 324,201.8 330,201.9 336,201.8 342,201.3 348,200.6 354,199.6 360,198.3 366,196.8 372,195 378,193 384,190.8 390,188.5 396,186 402,183.3 408,180.6 414,177.8 420,175" class="ln-a"/>
+      <polyline points="60,175 66,177.8 72,180.6 78,183.3 84,186 90,188.5 96,190.8 102,193 108,195 114,196.8 120,198.3 126,199.6 132,200.6 138,201.3 144,201.8 150,201.9 156,201.8 162,201.3 168,200.6 174,199.6 180,198.3 186,196.8 192,195 198,193 204,190.8 210,188.5 216,186 222,183.3 228,180.6 234,177.8 240,175 246,172.2 252,169.4 258,166.7 264,164 270,161.5 276,159.2 282,157 288,155 294,153.2 300,151.7 306,150.4 312,149.4 318,148.7 324,148.2 330,148.1 336,148.2 342,148.7 348,149.4 354,150.4 360,151.7 366,153.2 372,155 378,157 384,159.2 390,161.5 396,164 402,166.7 408,169.4 414,172.2 420,175" class="ln-a"/>
+      <circle cx="60" cy="175" r="3.4" class="dot"/>
+      <text x="66" y="189" text-anchor="start" dominant-baseline="middle" class="t-s t-b">N</text>
+      <circle cx="240" cy="175" r="3.4" class="dot"/>
+      <text x="240" y="189" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">N</text>
+      <circle cx="420" cy="175" r="3.4" class="dot"/>
+      <text x="414" y="189" text-anchor="end" dominant-baseline="middle" class="t-s t-b">N</text>
+      <text x="150" y="139.1" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">A</text>
+      <text x="330" y="139.1" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">A</text>
+      <rect x="50" y="142.7" width="10" height="64.6" class="box-m"/>
+      <rect x="420" y="142.7" width="10" height="64.6" class="box-m"/>
+    </svg></div>
+    <figcaption>Stationary waves on a string fixed at both ends: nodes (N) never move, antinodes (A) oscillate with maximum amplitude. Adjacent nodes are λ/2 apart, so the nth harmonic has f = nf₁.</figcaption>
+  </figure>
+
+  <h4>4.6 More about stationary waves on strings <span class="sp">3.3.1.3</span></h4>
+  <p>The first harmonic has L = λ/2. With wave speed v = √(T/μ), where T is tension and μ is mass per unit length:</p>
+  <div class="work">f₁ = <span class="frac"><span>1</span><span>2L</span></span>√(T/μ) <span class="why">(on the data sheet)</span><br>L = 0.80 m, T = 40 N, μ = 5.0 × 10⁻³ kg m⁻¹: f₁ = <span class="frac"><span>1</span><span>1.60</span></span> × √8000 = 55.9 Hz</div>
+  <p>Higher tension or a shorter, lighter string gives a higher frequency. Stationary waves also form with microwaves (reflected from a metal plate; nodes λ/2 apart) and with sound in air columns.</p>
+  <div class="tip">Required practical 1: vary length, tension or mass per unit length and find f₁ with a vibration generator. Measure L with a metre ruler, use several node-to-node lengths, and adjust f until the antinode is largest.</div>
+  <div class="extra">An oscilloscope shows a signal as a voltage–time graph: read the period from the time base (s/div) and the amplitude from the y-gain (V/div), then f = 1/T.</div>
+
+  <div class="ms">
+    <p class="q">State the difference between transverse and longitudinal waves</p>
+    <ul>
+      <li>transverse: oscillations <b>perpendicular</b> to the direction of <b>energy transfer</b></li>
+      <li>longitudinal: oscillations <b>parallel</b> to the direction of energy transfer</li>
+      <li class="no">Not credited: "up and down" vs "side to side", or "direction of the wave" without energy</li>
+    </ul>
+    <p class="q">Explain how a stationary wave forms on a string</p>
+    <ul>
+      <li>wave <b>reflects</b> at the fixed end</li>
+      <li>two waves of the <b>same frequency</b> travel in <b>opposite directions</b></li>
+      <li>they <b>superpose</b>: <b>nodes</b> where they always cancel, <b>antinodes</b> where they reinforce</li>
+    </ul>
+    <p class="q">Explain what polarisation shows about light</p>
+    <ul>
+      <li>only <b>transverse</b> waves can be polarised, so light is transverse</li>
+    </ul>
+    <p class="q">Calculate the phase difference between two points</p>
+    <ul>
+      <li>phase difference = <b>2πd/λ</b>, with a <b>unit</b> (rad or degrees)</li>
+    </ul>
+  </div>
+  <div class="tip">For any stationary-wave sketch, count the loops: the number of loops is the harmonic number n, each loop is λ/2 long, and the frequency is n times the first harmonic.</div>
+
+  <div class="exq" data-total="20"><ol>
+    <li>
+      <p class="eq">(a) State the difference between a transverse wave and a longitudinal wave. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Light can be polarised but sound cannot. Explain what this shows. <span class="mk">[2 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point</p>
+        <ul>
+          <li>(a) transverse: oscillations perpendicular to the direction of energy transfer <span class="m1">(1)</span></li>
+          <li>(a) longitudinal: oscillations parallel to it <span class="m1">(1)</span></li>
+          <li>(b) only transverse waves can be polarised <span class="m1">(1)</span></li>
+          <li>(b) so light is transverse and sound is longitudinal <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A sound wave has frequency 250 Hz and speed 340 m s⁻¹.</p>
+      <p class="eq pt">(a) Calculate its wavelength. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(b) Calculate the phase difference, in radians, between two points 0.34 m apart along the wave. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(c) Calculate the period. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1; (b) 2; (c) 1</p>
+        <ul>
+          <li>(a) λ = 340/250 = 1.36 m <span class="m1">(1)</span></li>
+          <li>(b) 2π × 0.34/1.36 <span class="m1">(1)</span> = π/2 = 1.57 rad <span class="m1">(1)</span></li>
+          <li>(c) T = 1/250 = 4.0 × 10⁻³ s <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Explain how a stationary wave is formed on a string fixed at both ends. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 3</p>
+        <ul>
+          <li>the wave is reflected at the fixed ends <span class="m1">(1)</span></li>
+          <li>two waves of the same frequency travel in opposite directions <span class="m1">(1)</span></li>
+          <li>they superpose / interfere <span class="m1">(1)</span></li>
+          <li>nodes where they always cancel, antinodes where they reinforce <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A string of length 0.65 m and mass per unit length 1.2 × 10⁻³ kg m⁻¹ vibrates in its first harmonic at 220 Hz.</p>
+      <p class="eq pt">(a) Calculate the tension in the string. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) State the frequency of the third harmonic. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(c) State the number of nodes in the third harmonic, including the ends. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 3; (b) 1; (c) 1</p>
+        <div class="work">(a) T = μ(2Lf)² = 1.2 × 10⁻³ × (2 × 0.65 × 220)² = 1.2 × 10⁻³ × 286² = 98 N</div>
+        <ul>
+          <li>(a) rearranges f = (1/2L)√(T/μ) <span class="m1">(1)</span></li>
+          <li>(a) correct substitution <span class="m1">(1)</span></li>
+          <li>(a) 98 N <span class="m1">(1)</span></li>
+          <li>(b) 660 Hz <span class="m1">(1)</span></li>
+          <li>(c) 4 <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Describe how the amplitude and the phase of the particles vary along (i) a progressive wave and (ii) a stationary wave. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point</p>
+        <ul>
+          <li>(i) all particles have the same amplitude <span class="m1">(1)</span></li>
+          <li>(i) phase changes continuously along one wavelength <span class="m1">(1)</span></li>
+          <li>(ii) amplitude varies from zero at nodes to maximum at antinodes <span class="m1">(1)</span></li>
+          <li>(ii) particles between adjacent nodes are in phase; either side of a node they are in antiphase <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+  </ol></div>
+  <nav class="chnav"><a href="quantum-phenomena.html">← Ch 3 Quantum phenomena</a><a href="optics.html">Ch 5 Optics →</a></nav>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+
+</div></main>
+</body>
+</html>
