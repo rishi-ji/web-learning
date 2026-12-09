@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.4.1 Data types · OCR A Level CS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+<style>
+.recap { border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.recap::before { content: "Quick recap: the must-knows"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); margin-bottom: 8px; }
+.recap ul { margin: 0; padding-left: 18px; }
+.recap li { margin-bottom: 5px; }
+.recap li:last-child { margin-bottom: 0; }
+.chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; }
+.chnav a { text-decoration: none; }
+.frac.cv > span:first-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · OCR A Level Computer Science (H446) · Paper 1</p>
+<div class="paper" data-paper="1">
+<section class="topic" id="t1-4-1" data-code="1.4.1">
+  <div class="thead"><span class="code">1.4.1</span><h3>Data types</h3></div>
+  <p class="gist">Know the primitive data types, how numbers are stored in binary and hex, negative numbers (sign and magnitude, two's complement), binary arithmetic, floating point, bitwise shifts and masks, and ASCII vs Unicode.</p>
+  <div class="pre"><ul>
+    <li><span class="gcse">GCSE</span> Bits and bytes: a bit is a single 0 or 1; 4 bits = a nibble, 8 bits = a byte. <i>n</i> bits give 2<sup>n</sup> different patterns (8 bits: 256).</li>
+    <li><span class="gcse">GCSE</span> Maths, standard form: 6500 = 6.5 × 10<sup>3</sup>, i.e. some digits times a power that says where the point goes. Floating point is the same idea in base 2.</li>
+  </ul></div>
+  <div class="recap"><ul>
+    <li>Primitive types: integer, real (float), character, string, Boolean.</li>
+    <li>Hex: one digit = 4 bits. <b>Two's complement</b>: the most significant bit has a negative place value.</li>
+    <li>Floating point = mantissa × 2<sup>exponent</sup>. <b>Normalised</b>: the mantissa starts 01 (positive) or 10 (negative), giving maximum precision.</li>
+    <li>Bitwise AND (masking), OR, XOR. A logical shift left by 1 multiplies by 2.</li>
+    <li><b>ASCII</b>: 7 bits, 128 characters. <b>Unicode</b>: more bits, so it covers the characters of every language and symbols.</li>
+  </ul></div>
+
+  <h4>Primitive data types <span class="sp">1.4.1(a)</span></h4>
+  <p>A <b>primitive data type</b> is <mark>a basic data type built into the programming language</mark>. Bigger structures, such as arrays and records, are made from them.</p>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>Holds</th><th>Example</th></tr>
+    <tr><td>Integer</td><td>Whole numbers</td><td class="m">42, -7</td></tr>
+    <tr><td>Real / floating point</td><td>Numbers with a fractional part</td><td class="m">3.14, -0.5</td></tr>
+    <tr><td>Character</td><td>A single letter, digit or symbol</td><td class="m">'A', '7', '?'</td></tr>
+    <tr><td>String</td><td>A sequence of characters</td><td class="m">"Hello"</td></tr>
+    <tr><td>Boolean</td><td>True or False</td><td class="m">True</td></tr>
+  </table></div>
+  <p><b>Casting</b> converts between types, e.g. <code>int("42")</code> → 42, <code>str(42)</code> → "42", <code>float("3.5")</code> → 3.5. A phone number is stored as a <b><u>string</u></b>, not an integer: it can start with 0 and you never do maths on it. A <b>character</b> holds exactly one character; a <b>string</b> holds any number of them (even none: the empty string <code>""</code>). The type chosen decides how much memory is used and which operations are allowed.</p>
+
+  <h4>Binary <span class="sp">1.4.1(b)(f)</span></h4>
+  <p>Each bit is worth double the one to its right. Add up the place values that have a 1. The leftmost bit is the <b>most significant bit (MSB)</b>; the rightmost is the <b>least significant bit (LSB)</b>.</p>
+  <div class="tw"><table>
+    <tr><th class="m">128</th><th class="m">64</th><th class="m">32</th><th class="m">16</th><th class="m">8</th><th class="m">4</th><th class="m">2</th><th class="m">1</th><th></th></tr>
+    <tr><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td>= 32 + 8 + 4 + 1 = <b>45</b></td></tr>
+  </table></div>
+  <p><b>Denary to binary:</b> take the biggest place value that fits, write 1, subtract, and repeat; write 0 under each place value that doesn't fit. Example, 200: 128 fits (72 left), 64 fits (8 left), 32 and 16 don't, 8 fits (0 left) → <span class="bits">11001000</span>. <mark><i>n</i> bits store 0 to 2<sup>n</sup> − 1</mark> (8 bits: 0 to 255); each extra bit doubles the number of values.</p>
+
+  <h4>Negative numbers <span class="sp">1.4.1(c)</span></h4>
+  <div class="tw"><table>
+    <tr><th></th><th>Sign and magnitude</th><th>Two's complement</th></tr>
+    <tr><td>How</td><td>The <b>leftmost bit is the sign</b> (0 = +, 1 = −); the rest is the size</td><td>The <b>leftmost bit has a negative value</b> (−128 for 8 bits)</td></tr>
+    <tr><td>−45 (8 bits)</td><td class="m">10101101</td><td class="m">11010011</td></tr>
+    <tr><td>8-bit range</td><td class="m">−127 to +127</td><td class="m">−128 to +127</td></tr>
+    <tr><td>Problems</td><td>Two zeros (+0 and −0); normal binary addition gives wrong answers</td><td>One zero; ordinary addition just works</td></tr>
+  </table></div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 -3 480 213" role="img" aria-label="−45 in 8 bits: sign and magnitude 10101101 with a sign bit; two&#x27;s complement 11010011 with the top bit worth −128">
+      <text x="40" y="12" dominant-baseline="middle" class="t-b">Sign and magnitude</text>
+      <text x="60" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">sign</text>
+      <text x="100" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">64</text>
+      <text x="140" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">32</text>
+      <text x="180" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">16</text>
+      <text x="220" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">8</text>
+      <text x="260" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">4</text>
+      <text x="300" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2</text>
+      <text x="340" y="32" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <rect x="40" y="44" width="40" height="28" rx="0" class="box-a"/>
+      <text x="60" y="58" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a">1</text>
+      <rect x="80" y="44" width="40" height="28" rx="0" class="box"/>
+      <text x="100" y="58" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="120" y="44" width="40" height="28" rx="0" class="box"/>
+      <text x="140" y="58" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="160" y="44" width="40" height="28" rx="0" class="box"/>
+      <text x="180" y="58" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="200" y="44" width="40" height="28" rx="0" class="box"/>
+      <text x="220" y="58" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="240" y="44" width="40" height="28" rx="0" class="box"/>
+      <text x="260" y="58" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="280" y="44" width="40" height="28" rx="0" class="box"/>
+      <text x="300" y="58" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="320" y="44" width="40" height="28" rx="0" class="box"/>
+      <text x="340" y="58" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <text x="374" y="58" dominant-baseline="middle" class="t-b">= −45</text>
+      <text x="40" y="90" dominant-baseline="middle" class="t-s t-m">sign bit 1 = negative; the other 7 bits give the size: 32 + 8 + 4 + 1 = 45</text>
+      <text x="40" y="118" dominant-baseline="middle" class="t-b">Two's complement</text>
+      <text x="60" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">−128</text>
+      <text x="100" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">64</text>
+      <text x="140" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">32</text>
+      <text x="180" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">16</text>
+      <text x="220" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">8</text>
+      <text x="260" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">4</text>
+      <text x="300" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2</text>
+      <text x="340" y="138" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <rect x="40" y="150" width="40" height="28" rx="0" class="box-a"/>
+      <text x="60" y="164" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a">1</text>
+      <rect x="80" y="150" width="40" height="28" rx="0" class="box"/>
+      <text x="100" y="164" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="120" y="150" width="40" height="28" rx="0" class="box"/>
+      <text x="140" y="164" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="160" y="150" width="40" height="28" rx="0" class="box"/>
+      <text x="180" y="164" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="200" y="150" width="40" height="28" rx="0" class="box"/>
+      <text x="220" y="164" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="240" y="150" width="40" height="28" rx="0" class="box"/>
+      <text x="260" y="164" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="280" y="150" width="40" height="28" rx="0" class="box"/>
+      <text x="300" y="164" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="320" y="150" width="40" height="28" rx="0" class="box"/>
+      <text x="340" y="164" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <text x="374" y="164" dominant-baseline="middle" class="t-b">= −45</text>
+      <text x="40" y="196" dominant-baseline="middle" class="t-s t-m">the top bit is worth −128: −128 + 64 + 16 + 2 + 1 = −45</text>
+    </svg></div>
+    <figcaption>The same number, −45, in both systems: in sign and magnitude the first bit is only a sign; in two's complement it is worth −128.</figcaption>
+  </figure>
+  <p><b>Sign and magnitude:</b> put the size in the other 7 bits and set the sign bit: +45 = <span class="bits">00101101</span>, −45 = <span class="bits">10101101</span>. Only the sign bit changes.</p>
+  <p><b>To make a number negative in two's complement:</b> write the positive number, <mark><b>flip every bit</b>, then <b>add 1</b></mark>. Shortcut: from the right, copy the bits up to and including the first 1, then flip all the rest.</p>
+<pre class="code"> 45 = 00101101
+flip  11010010
+ +1   11010011  = -128 + 64 + 16 + 2 + 1 = -45</pre>
+  <p><b>Two's complement → denary:</b> if the leftmost bit is 0, read it as normal binary. If it is 1, add up the place values with the leftmost worth <u>−128</u>: <span class="bits">10110110</span> = −128 + 32 + 16 + 4 + 2 = <b>−74</b>. (Or flip the bits and add 1 to find the size: <span class="bits">01001010</span> = 74, so it is −74.)</p>
+  <p><b>Ranges with <i>n</i> bits:</b> sign and magnitude −(2<sup>n−1</sup> − 1) to +(2<sup>n−1</sup> − 1); two's complement −2<sup>n−1</sup> to +(2<sup>n−1</sup> − 1). In 8 bits: −127 to +127, and −128 to +127.</p>
+
+  <h4>Binary addition and subtraction <span class="sp">1.4.1(d)</span></h4>
+  <p>Rules: 0+0 = 0, 0+1 = 1, 1+1 = 0 carry 1, 1+1+1 = 1 carry 1.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 164" role="img" aria-label="53 plus 27 in binary: each column adds two bits and any carry; six carries move left; result 01010000 = 80">
+      <text x="106" y="18" text-anchor="end" dominant-baseline="middle" class="t-s t-m">carry</text>
+      <text x="341" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <path d="M375,30 Q375,18 353,18" class="ln-a"/>
+      <polygon class="ah-a" points="347,18 352,15.5 352,20.5"/>
+      <text x="307" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <path d="M341,30 Q341,18 319,18" class="ln-a"/>
+      <polygon class="ah-a" points="313,18 318,15.5 318,20.5"/>
+      <text x="273" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <path d="M307,30 Q307,18 285,18" class="ln-a"/>
+      <polygon class="ah-a" points="279,18 284,15.5 284,20.5"/>
+      <text x="239" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <path d="M273,30 Q273,18 251,18" class="ln-a"/>
+      <polygon class="ah-a" points="245,18 250,15.5 250,20.5"/>
+      <text x="205" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <path d="M239,30 Q239,18 217,18" class="ln-a"/>
+      <polygon class="ah-a" points="211,18 216,15.5 216,20.5"/>
+      <text x="171" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">1</text>
+      <path d="M205,30 Q205,18 183,18" class="ln-a"/>
+      <polygon class="ah-a" points="177,18 182,15.5 182,20.5"/>
+      <text x="106" y="46" text-anchor="end" dominant-baseline="middle" class="t-mono">53</text>
+      <rect x="120" y="32" width="34" height="28" rx="0" class="box"/>
+      <text x="137" y="46" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="154" y="32" width="34" height="28" rx="0" class="box"/>
+      <text x="171" y="46" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="188" y="32" width="34" height="28" rx="0" class="box"/>
+      <text x="205" y="46" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="222" y="32" width="34" height="28" rx="0" class="box"/>
+      <text x="239" y="46" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="256" y="32" width="34" height="28" rx="0" class="box"/>
+      <text x="273" y="46" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="290" y="32" width="34" height="28" rx="0" class="box"/>
+      <text x="307" y="46" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="324" y="32" width="34" height="28" rx="0" class="box"/>
+      <text x="341" y="46" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="358" y="32" width="34" height="28" rx="0" class="box"/>
+      <text x="375" y="46" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <text x="106" y="78" text-anchor="end" dominant-baseline="middle" class="t-mono">+ 27</text>
+      <rect x="120" y="64" width="34" height="28" rx="0" class="box"/>
+      <text x="137" y="78" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="154" y="64" width="34" height="28" rx="0" class="box"/>
+      <text x="171" y="78" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="188" y="64" width="34" height="28" rx="0" class="box"/>
+      <text x="205" y="78" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="222" y="64" width="34" height="28" rx="0" class="box"/>
+      <text x="239" y="78" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="256" y="64" width="34" height="28" rx="0" class="box"/>
+      <text x="273" y="78" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="290" y="64" width="34" height="28" rx="0" class="box"/>
+      <text x="307" y="78" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="324" y="64" width="34" height="28" rx="0" class="box"/>
+      <text x="341" y="78" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="358" y="64" width="34" height="28" rx="0" class="box"/>
+      <text x="375" y="78" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <line x1="80" y1="99" x2="392" y2="99" class="ln"/>
+      <text x="106" y="120" text-anchor="end" dominant-baseline="middle" class="t-mono t-b">= 80</text>
+      <rect x="120" y="106" width="34" height="28" rx="0" class="box-g"/>
+      <text x="137" y="120" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">0</text>
+      <rect x="154" y="106" width="34" height="28" rx="0" class="box-g"/>
+      <text x="171" y="120" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">1</text>
+      <rect x="188" y="106" width="34" height="28" rx="0" class="box-g"/>
+      <text x="205" y="120" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">0</text>
+      <rect x="222" y="106" width="34" height="28" rx="0" class="box-g"/>
+      <text x="239" y="120" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">1</text>
+      <rect x="256" y="106" width="34" height="28" rx="0" class="box-g"/>
+      <text x="273" y="120" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">0</text>
+      <rect x="290" y="106" width="34" height="28" rx="0" class="box-g"/>
+      <text x="307" y="120" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">0</text>
+      <rect x="324" y="106" width="34" height="28" rx="0" class="box-g"/>
+      <text x="341" y="120" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">0</text>
+      <rect x="358" y="106" width="34" height="28" rx="0" class="box-g"/>
+      <text x="375" y="120" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">0</text>
+      <text x="404" y="46" dominant-baseline="middle" class="t-s t-a">← start</text>
+      <text x="404" y="62" dominant-baseline="middle" class="t-s t-m">on the right</text>
+      <text x="240" y="152" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">per column: 1 + 1 = 0 carry 1  ·  1 + 1 + 1 = 1 carry 1</text>
+    </svg></div>
+    <figcaption>Binary addition of 53 + 27: work from the right; each carry (blue) moves one column left into the next sum.</figcaption>
+  </figure>
+  <p><b>Subtraction:</b> <u>add</u> the <b>two's complement</b> of the number being subtracted, and ignore any carry out of the leftmost bit.</p>
+<pre class="code">53 - 27:   27 = 00011011  →  -27 = 11100101
+  00110101
++ 11100101
+ ---------
+ 100011010   ignore the carry  →  00011010 = 26</pre>
+  <p><b>Overflow</b> happens when <mark>the result is too large to fit in the number of bits available</mark>, e.g. 100 + 70 in 8-bit two's complement gives <span class="bits">10101010</span>, which reads as −86. A sign of overflow: adding two positives gives a negative (or two negatives give a positive). With unsigned numbers, a carry out of the leftmost bit means overflow (e.g. 200 + 100 needs 9 bits). The processor records it in an <b>overflow flag</b> in the status register so the program can deal with it.</p>
+
+  <h4>Hexadecimal <span class="sp">1.4.1(e)(f)</span></h4>
+  <p>Base 16, digits 0–9 then A=10, B=11, C=12, D=13, E=14, F=15. <mark>One hex digit = 4 bits</mark> (a <b>nibble</b>).</p>
+  <ul>
+    <li><b>Binary → hex:</b> split into groups of 4 from the right and convert each. <span class="bits">1011 0111</span> = B7.</li>
+    <li><b>Hex → denary:</b> first digit × 16, plus second digit. B7 = 11 × 16 + 7 = <b>183</b>.</li>
+    <li><b>Hex → binary:</b> turn each digit into 4 bits. 3E = <span class="bits">0011 1110</span>.</li>
+    <li><b>Denary → hex:</b> divide by 16; the answer is the first digit and the remainder the second. 200 ÷ 16 = 12 r 8 → <b>C8</b>.</li>
+    <li><b>Bigger numbers:</b> hex place values are 4096, 256, 16, 1, so 1A3 = 1 × 256 + 10 × 16 + 3 = <b>419</b>. You can always go via binary instead.</li>
+  </ul>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 168" role="img" aria-label="Binary 10110111 split into nibbles 1011 and 0111, which are B and 7, so B7 = 11 × 16 + 7 = 183">
+      <text x="120" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">8</text>
+      <text x="150" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">4</text>
+      <text x="180" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2</text>
+      <text x="210" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <rect x="105" y="30" width="30" height="30" rx="0" class="box"/>
+      <text x="120" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="135" y="30" width="30" height="30" rx="0" class="box"/>
+      <text x="150" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="165" y="30" width="30" height="30" rx="0" class="box"/>
+      <text x="180" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="195" y="30" width="30" height="30" rx="0" class="box"/>
+      <text x="210" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <polyline points="107,66 107,72 223,72 223,66" class="ln"/>
+      <line x1="165" y1="72" x2="165" y2="94" class="ln"/>
+<polygon class="ah" points="165,100 161.5,93 168.5,93"/>
+      <text x="173" y="86" dominant-baseline="middle" class="t-s">8 + 2 + 1 = 11</text>
+      <rect x="145" y="102" width="40" height="30" rx="4" class="box-a"/>
+      <text x="165" y="117" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono" font-size="15">B</text>
+      <text x="270" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">8</text>
+      <text x="300" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">4</text>
+      <text x="330" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2</text>
+      <text x="360" y="18" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <rect x="255" y="30" width="30" height="30" rx="0" class="box"/>
+      <text x="270" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="285" y="30" width="30" height="30" rx="0" class="box"/>
+      <text x="300" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="315" y="30" width="30" height="30" rx="0" class="box"/>
+      <text x="330" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="345" y="30" width="30" height="30" rx="0" class="box"/>
+      <text x="360" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <polyline points="257,66 257,72 373,72 373,66" class="ln"/>
+      <line x1="315" y1="72" x2="315" y2="94" class="ln"/>
+<polygon class="ah" points="315,100 311.5,93 318.5,93"/>
+      <text x="323" y="86" dominant-baseline="middle" class="t-s">4 + 2 + 1 = 7</text>
+      <rect x="295" y="102" width="40" height="30" rx="4" class="box-a"/>
+      <text x="315" y="117" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono" font-size="15">7</text>
+      <text x="240" y="155" text-anchor="middle" dominant-baseline="middle" class="t-b">B7 = 11 × 16 + 7 = 183</text>
+    </svg></div>
+    <figcaption>Binary to hex: split into groups of 4 bits from the right, and turn each group into one hex digit (8 4 2 1 in each group).</figcaption>
+  </figure>
+  <p><b>Why hex?</b> It is shorter and easier for people to read and remember than binary, so fewer mistakes are made, and it converts to binary very easily. It does <u>not</u> save memory: the computer still stores binary. Used for colour codes (#FF0000), MAC addresses, memory addresses and error codes.</p>
+
+  <h4>Floating point <span class="sp">1.4.1(g)</span></h4>
+  <p>A floating point number has a <b>mantissa</b> (the digits) and an <b>exponent</b> (how far to move the binary point). Both are in two's complement. The binary point sits <b>just after the first bit</b> of the mantissa. After the point the place values are 0.5, 0.25, 0.125, 0.0625 …</p>
+  <p><b>Floating point → denary.</b> Mantissa <span class="bits">0.1101000</span>, exponent <span class="bits">0011</span> (= 3). Move the point 3 places right: <span class="bits">0110.1</span> = 4 + 2 + 0.5 = <b>6.5</b>. A <b>negative exponent</b> moves the point <b>left</b> instead.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 -3 480 195" role="img" aria-label="Floating point: 8-bit mantissa 0.1101000 with the binary point after the sign bit, 4-bit exponent 0011 = 3; moving the point 3 places right gives 0110.1000 = 6.5">
+      <text x="176" y="12" text-anchor="middle" dominant-baseline="middle" class="t-b">mantissa</text>
+      <text x="398" y="12" text-anchor="middle" dominant-baseline="middle" class="t-b">exponent</text>
+      <polyline points="42,26 42,21 310,21 310,26" class="ln"/>
+      <polyline points="332,26 332,21 464,21 464,26" class="ln"/>
+      <rect x="40" y="30" width="34" height="30" rx="0" class="box-a"/>
+      <text x="57" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a">0</text>
+      <rect x="74" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="91" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="108" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="125" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="142" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="159" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="176" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="193" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="210" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="227" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="244" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="261" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="278" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="295" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="330" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="347" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="364" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="381" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="398" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="415" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="432" y="30" width="34" height="30" rx="0" class="box"/>
+      <text x="449" y="45" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <circle cx="74" cy="60" r="4" class="dot-a"/>
+      <text x="57" y="74" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">sign</text>
+      <text x="84" y="74" dominant-baseline="middle" class="t-s t-a">← binary point</text>
+      <text x="398" y="74" text-anchor="middle" dominant-baseline="middle" class="t-s">0011 = +3</text>
+      <line x1="176" y1="86" x2="176" y2="102" class="ln-a"/>
+<polygon class="ah-a" points="176,108 172.5,101 179.5,101"/>
+      <text x="186" y="97" dominant-baseline="middle" class="t-s t-a">move the point 3 places right</text>
+      <rect x="40" y="112" width="34" height="30" rx="0" class="box"/>
+      <text x="57" y="127" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="74" y="112" width="34" height="30" rx="0" class="box-g"/>
+      <text x="91" y="127" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">1</text>
+      <rect x="108" y="112" width="34" height="30" rx="0" class="box-g"/>
+      <text x="125" y="127" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">1</text>
+      <rect x="142" y="112" width="34" height="30" rx="0" class="box"/>
+      <text x="159" y="127" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="176" y="112" width="34" height="30" rx="0" class="box-g"/>
+      <text x="193" y="127" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">1</text>
+      <rect x="210" y="112" width="34" height="30" rx="0" class="box"/>
+      <text x="227" y="127" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="244" y="112" width="34" height="30" rx="0" class="box"/>
+      <text x="261" y="127" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="278" y="112" width="34" height="30" rx="0" class="box"/>
+      <text x="295" y="127" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <circle cx="176" cy="142" r="4" class="dot-a"/>
+      <text x="57" y="156" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">−8</text>
+      <text x="91" y="156" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">4</text>
+      <text x="125" y="156" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">2</text>
+      <text x="159" y="156" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1</text>
+      <text x="193" y="156" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">0.5</text>
+      <text x="227" y="156" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">0.25</text>
+      <text x="330" y="120" dominant-baseline="middle" class="t-s">4 + 2 + 0.5</text>
+      <text x="330" y="138" dominant-baseline="middle" class="t-b">= 6.5</text>
+      <text x="240" y="180" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">a negative exponent moves the point left instead</text>
+    </svg></div>
+    <figcaption>The binary point starts just after the sign bit; the exponent says how many places to move it (here 3 to the right, giving 6.5).</figcaption>
+  </figure>
+  <p><b>A negative exponent.</b> Mantissa <span class="bits">0.1100000</span>, exponent <span class="bits">1111</span> (= −1). Move the point 1 place left: <span class="bits">0.01100000</span> = 0.25 + 0.125 = <b>0.375</b>.</p>
+  <p><b>A negative example.</b> Mantissa <span class="bits">1.0110000</span>, exponent <span class="bits">0010</span> (= 2). Move the point 2 right: <span class="bits">101.10000</span> = −4 + 1 + 0.5 = <b>−2.5</b>. Another way for a negative mantissa: take its two's complement (<span class="bits">0.1010000</span> = 0.625), work out the value (0.625 × 2<sup>2</sup> = 2.5), then put the minus sign back: −2.5.</p>
+  <p><b>Normalised</b> form means <mark>the mantissa starts <b><span class="bits">01</span></b> (positive) or <b><span class="bits">10</span></b> (negative)</mark>. This gives the <b>most precision</b> for the number of bits, and means each number has <b>only one</b> representation.</p>
+  <p><b>To normalise:</b> shift the mantissa left until the first two bits are different, and <b><u>subtract</u></b> 1 from the exponent for each place shifted.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 -1 480 237" role="img" aria-label="Normalising: 0.0011010 × 2^5 shifted left 2 becomes 0.1101000 × 2^3; 1.1101000 × 2^3 shifted left 1 becomes 1.1010000 × 2^2">
+      <text x="136" y="12" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">mantissa</text>
+      <text x="300" y="12" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">exponent</text>
+      <rect x="40" y="24" width="24" height="26" rx="0" class="box-w"/>
+      <text x="52" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono t-w">0</text>
+      <rect x="64" y="24" width="24" height="26" rx="0" class="box-w"/>
+      <text x="76" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono t-w">0</text>
+      <rect x="88" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="100" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="112" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="124" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="136" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="148" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="160" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="172" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="184" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="196" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="208" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="220" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="252" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="264" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="276" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="288" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="300" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="312" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="324" y="24" width="24" height="26" rx="0" class="box"/>
+      <text x="336" y="37" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <circle cx="64" cy="50" r="3.5" class="dot-a"/>
+      <text x="362" y="37" dominant-baseline="middle" class="t-s t-w">not normalised</text>
+      <line x1="136" y1="54" x2="136" y2="72" class="ln-a"/>
+<polygon class="ah-a" points="136,78 132.5,71 139.5,71"/>
+      <text x="146" y="66" dominant-baseline="middle" class="t-s">shift left 2, exponent 5 − 2 = 3 (still 6.5)</text>
+      <rect x="40" y="82" width="24" height="26" rx="0" class="box-g"/>
+      <text x="52" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">0</text>
+      <rect x="64" y="82" width="24" height="26" rx="0" class="box-g"/>
+      <text x="76" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">1</text>
+      <rect x="88" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="100" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="112" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="124" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="136" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="148" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="160" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="172" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="184" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="196" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="208" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="220" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="252" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="264" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="276" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="288" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="300" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="312" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="324" y="82" width="24" height="26" rx="0" class="box"/>
+      <text x="336" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <circle cx="64" cy="108" r="3.5" class="dot-a"/>
+      <text x="362" y="95" dominant-baseline="middle" class="t-s t-g">normalised</text>
+      <line x1="40" y1="124" x2="440" y2="124" class="ln-d"/>
+      <rect x="40" y="138" width="24" height="26" rx="0" class="box-w"/>
+      <text x="52" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono t-w">1</text>
+      <rect x="64" y="138" width="24" height="26" rx="0" class="box-w"/>
+      <text x="76" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono t-w">1</text>
+      <rect x="88" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="100" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="112" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="124" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="136" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="148" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="160" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="172" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="184" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="196" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="208" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="220" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="252" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="264" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="276" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="288" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="300" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="312" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="324" y="138" width="24" height="26" rx="0" class="box"/>
+      <text x="336" y="151" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <circle cx="64" cy="164" r="3.5" class="dot-a"/>
+      <text x="362" y="151" dominant-baseline="middle" class="t-s t-w">not normalised</text>
+      <line x1="136" y1="168" x2="136" y2="186" class="ln-a"/>
+<polygon class="ah-a" points="136,192 132.5,185 139.5,185"/>
+      <text x="146" y="180" dominant-baseline="middle" class="t-s">shift left 1, exponent 3 − 1 = 2 (still −1.5)</text>
+      <rect x="40" y="196" width="24" height="26" rx="0" class="box-g"/>
+      <text x="52" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">1</text>
+      <rect x="64" y="196" width="24" height="26" rx="0" class="box-g"/>
+      <text x="76" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g">1</text>
+      <rect x="88" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="100" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="112" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="124" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="136" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="148" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="160" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="172" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="184" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="196" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="208" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="220" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="252" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="264" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="276" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="288" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="300" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="312" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="324" y="196" width="24" height="26" rx="0" class="box"/>
+      <text x="336" y="209" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <circle cx="64" cy="222" r="3.5" class="dot-a"/>
+      <text x="362" y="209" dominant-baseline="middle" class="t-s t-g">normalised</text>
+    </svg></div>
+    <figcaption>Normalising: shift the mantissa left until its first two bits differ (01 or 10), and take 1 off the exponent for each place. The value does not change.</figcaption>
+  </figure>
+<pre class="code">0.0011010 × 2^0101 (5)    shift left 2  →  0.1101000 × 2^0011 (3)
+1.1101000 × 2^0011 (3)    shift left 1  →  1.1010000 × 2^0010 (2)
+0.0001011 × 2^0010 (2)    shift left 3  →  0.1011000 × 2^1111 (-1)</pre>
+  <p><b>Denary → normalised floating point</b> (8-bit mantissa, 4-bit exponent):</p>
+  <ul>
+    <li>5.75 = <span class="bits">0101.11</span> (with a 0 sign bit). Move the point 3 places left to get <span class="bits">0.10111</span> → mantissa <span class="bits">0.1011100</span>, exponent <span class="bits">0011</span> (3).</li>
+    <li>−5.75: take the two's complement of <span class="bits">0101.11</span> → <span class="bits">1010.01</span>. Move the point 3 places left → mantissa <span class="bits">1.0100100</span>, exponent <span class="bits">0011</span> (3). It starts 10, so it is normalised.</li>
+  </ul>
+  <p><b>Trade-off:</b> more mantissa bits → more <b>precision</b>; more exponent bits → bigger <b>range</b>. With a fixed total, gaining one means losing the other. Some numbers (e.g. 0.1) can't be stored exactly in binary however many bits are used, so they are rounded, giving small <b>rounding errors</b>.</p>
+  <div class="extra"><b>Fixed point</b> binary keeps the binary point in one place (e.g. 4 bits before it and 4 after). Its arithmetic is simpler and faster, but with the same number of bits it has a much smaller range than floating point, which can hold very large and very small numbers by moving the point. <b>Underflow</b> is when a number is too close to 0 to be stored with the exponent available.</div>
+
+  <h4>Floating point addition and subtraction <span class="sp">1.4.1(h)</span></h4>
+  <p>Three steps: <mark>make the exponents the same, add the mantissas, then normalise</mark>.</p>
+  <ol>
+    <li>Make the exponents the same: shift the mantissa of the number with the <b>smaller exponent</b> to the <b>right</b> and add 1 to its exponent for each place. Copy the sign bit in on the left (0s for positive, 1s for negative). Bits that fall off the right are lost, so some precision may be lost.</li>
+    <li>Add the mantissas (to subtract, add the two's complement).</li>
+    <li>Normalise the result.</li>
+  </ol>
+<pre class="code">5 + 1.5:   0.1010000 × 2^3   +   0.1100000 × 2^1
+align:     0.1100000 × 2^1   →   0.0011000 × 2^3
+add:       0.1010000 + 0.0011000 = 0.1101000 × 2^3   = 6.5
+
+5 - 1.5:   0.1010000 + 1.1101000 (two's complement of 0.0011000)
+         = 0.0111000 × 2^3  (ignore the carry out)
+normalise: 0.1110000 × 2^2   = 3.5</pre>
+
+  <h4>Bitwise manipulation and masks <span class="sp">1.4.1(i)</span></h4>
+  <div class="tw"><table>
+    <tr><th>Operation</th><th>What happens</th><th>Example</th></tr>
+    <tr><td>Logical shift left</td><td>Bits move left, 0s fill the right. Each place <b>multiplies by 2</b> (bits falling off the left are lost, so it can overflow)</td><td class="m">00010110 (22) → 00101100 (44)</td></tr>
+    <tr><td>Logical shift right</td><td>Bits move right, 0s fill the left. Each place <b>divides by 2</b> (bits falling off are lost)</td><td class="m">00010110 (22) → 2 places → 00000101 (5)</td></tr>
+    <tr><td>Arithmetic shift right</td><td>Like a logical right shift, but the <b>sign bit is copied</b> in, so negative numbers stay negative</td><td class="m">11110000 (−16) → 11111000 (−8)</td></tr>
+    <tr><td>Circular shift (rotate)</td><td>The bit that falls off one end <b>comes back in at the other end</b>; no bits are lost</td><td class="m">10010110 → rotate left 1 → 00101101</td></tr>
+  </table></div>
+  <p>An <b>arithmetic shift left</b> works like a logical shift left (0s fill the right). Shifts are a quick way to multiply or divide by powers of 2, but bits that fall off are lost, so a right shift rounds down: 22 shifted right 2 places gives 5, not 5.5.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 -3 480 244" role="img" aria-label="Four shifts: logical left fills the right with 0; logical right fills the left with 0; arithmetic right copies the sign bit in; circular left moves the end bit round to the other end">
+      <text x="12" y="10" dominant-baseline="middle" class="t-s t-b">Logical shift left 1</text>
+      <rect x="34" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="45" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="56" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="67" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="78" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="89" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="100" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="111" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="122" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="133" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="144" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="155" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="166" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="177" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="188" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="199" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="34" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="45" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="56" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="67" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="78" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="89" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="100" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="111" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="122" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="133" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="144" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="155" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="166" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="177" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="188" y="64" width="22" height="24" rx="0" class="box-a"/>
+      <text x="199" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a">0</text>
+      <line x1="150" y1="55" x2="99" y2="55" class="ln"/>
+<polygon class="ah" points="94,55 100,52 100,58"/>
+      <rect x="12" y="64" width="22" height="24" rx="0" class="box-m"/>
+      <text x="23" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono t-m">0</text>
+      <text x="23" y="100" text-anchor="middle" dominant-baseline="middle" class="t-s t-w">lost</text>
+      <text x="199" y="100" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">0 in</text>
+      <text x="122" y="100" text-anchor="middle" dominant-baseline="middle" class="t-s">22 → 44</text>
+      <text x="252" y="10" dominant-baseline="middle" class="t-s t-b">Logical shift right 1</text>
+      <rect x="252" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="263" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="274" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="285" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="296" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="307" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="318" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="329" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="340" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="351" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="362" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="373" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="384" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="395" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="406" y="22" width="22" height="24" rx="0" class="box"/>
+      <text x="417" y="34" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="252" y="64" width="22" height="24" rx="0" class="box-a"/>
+      <text x="263" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a">0</text>
+      <rect x="274" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="285" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="296" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="307" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="318" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="329" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="340" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="351" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="362" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="373" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="384" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="395" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="406" y="64" width="22" height="24" rx="0" class="box"/>
+      <text x="417" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <line x1="312" y1="55" x2="363" y2="55" class="ln"/>
+<polygon class="ah" points="368,55 362,58 362,52"/>
+      <rect x="428" y="64" width="22" height="24" rx="0" class="box-m"/>
+      <text x="439" y="76" text-anchor="middle" dominant-baseline="middle" class="t-mono t-m">0</text>
+      <text x="439" y="100" text-anchor="middle" dominant-baseline="middle" class="t-s t-w">lost</text>
+      <text x="263" y="100" text-anchor="middle" dominant-baseline="middle" class="t-s t-a">0 in</text>
+      <text x="340" y="100" text-anchor="middle" dominant-baseline="middle" class="t-s">22 → 11</text>
+      <text x="12" y="128" dominant-baseline="middle" class="t-s t-b">Arithmetic shift right 1</text>
+      <rect x="12" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="23" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="34" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="45" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="56" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="67" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="78" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="89" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="100" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="111" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="122" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="133" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="144" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="155" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="166" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="177" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="12" y="182" width="22" height="24" rx="0" class="box-a"/>
+      <text x="23" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a">1</text>
+      <rect x="34" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="45" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="56" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="67" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="78" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="89" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="100" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="111" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="122" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="133" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="144" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="155" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="166" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="177" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <line x1="72" y1="173" x2="123" y2="173" class="ln"/>
+<polygon class="ah" points="128,173 122,176 122,170"/>
+      <rect x="188" y="182" width="22" height="24" rx="0" class="box-m"/>
+      <text x="199" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono t-m">0</text>
+      <text x="199" y="218" text-anchor="middle" dominant-baseline="middle" class="t-s t-w">lost</text>
+      <line x1="23" y1="166" x2="23" y2="177" class="ln-a"/>
+<polygon class="ah-a" points="23,181 20.5,176 25.5,176"/>
+      <text x="12" y="218" dominant-baseline="middle" class="t-s t-a">sign copied</text>
+      <text x="122" y="218" text-anchor="middle" dominant-baseline="middle" class="t-s">−16 → −8</text>
+      <text x="252" y="128" dominant-baseline="middle" class="t-s t-b">Circular shift left 1</text>
+      <rect x="274" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="285" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="296" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="307" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="318" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="329" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="340" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="351" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="362" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="373" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="384" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="395" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="406" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="417" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="428" y="140" width="22" height="24" rx="0" class="box"/>
+      <text x="439" y="152" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="274" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="285" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="296" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="307" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="318" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="329" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="340" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="351" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="362" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="373" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="384" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="395" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">1</text>
+      <rect x="406" y="182" width="22" height="24" rx="0" class="box"/>
+      <text x="417" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono">0</text>
+      <rect x="428" y="182" width="22" height="24" rx="0" class="box-a"/>
+      <text x="439" y="194" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a">1</text>
+      <line x1="390" y1="173" x2="339" y2="173" class="ln"/>
+<polygon class="ah" points="334,173 340,170 340,176"/>
+      <polyline points="274,152 260,152 260,216 439,216 439,212" class="ln-a"/>
+<polygon class="ah-a" points="439,207 442,213 436,213"/>
+      <text x="362" y="230" text-anchor="middle" dominant-baseline="middle" class="t-s t-g">the end bit wraps round: nothing lost</text>
+    </svg></div>
+    <figcaption>What fills the gap: logical shifts bring in 0s; an arithmetic right shift copies the sign bit; a circular shift brings the bit that fell off back in at the other end.</figcaption>
+  </figure>
+  <p>A <b>mask</b> is <mark>a binary pattern combined with the data (using AND, OR or XOR) to pick out or change certain bits</mark>.</p>
+  <div class="tw"><table>
+    <tr><th>Mask with</th><th>Use</th><th>Example (data 10110110, mask 00001111)</th></tr>
+    <tr><td>AND</td><td><b>Clear</b> bits (0 in mask) or <b>check</b> bits (1 in mask keeps them)</td><td class="m">00000110</td></tr>
+    <tr><td>OR</td><td><b>Set</b> bits to 1 (1 in mask)</td><td class="m">10111111</td></tr>
+    <tr><td>XOR</td><td><b>Flip</b> bits (1 in mask)</td><td class="m">10111001</td></tr>
+  </table></div>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 -4 480 138" role="img" aria-label="Data 10110110 with mask 00001111: AND gives 00000110, OR gives 10111111, XOR gives 10111001">
+      <text x="6" y="35" dominant-baseline="middle" class="t-s t-m">data</text>
+      <text x="6" y="61" dominant-baseline="middle" class="t-s t-m">mask</text>
+      <text x="6" y="95" dominant-baseline="middle" class="t-s t-b">result</text>
+      <text x="124" y="11" text-anchor="middle" dominant-baseline="middle" class="t-b">AND</text>
+      <rect x="60" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="68" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="76" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="84" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="92" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="100" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="108" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="116" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="124" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="132" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="140" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="148" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="156" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="164" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="172" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="180" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="60" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="68" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="76" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="84" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="92" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="100" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="108" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="116" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="124" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="132" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="140" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="148" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="156" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="164" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="172" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="180" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <line x1="60" y1="78" x2="188" y2="78" class="ln"/>
+      <rect x="60" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="68" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">0</text>
+      <rect x="76" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="84" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">0</text>
+      <rect x="92" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="100" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">0</text>
+      <rect x="108" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="116" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">0</text>
+      <rect x="124" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="132" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="140" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="148" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="156" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="164" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="172" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="180" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <text x="124" y="122" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">0 clears, 1 keeps</text>
+      <text x="264" y="11" text-anchor="middle" dominant-baseline="middle" class="t-b">OR</text>
+      <rect x="200" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="208" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="216" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="224" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="232" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="240" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="248" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="256" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="264" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="272" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="280" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="288" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="296" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="304" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="312" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="320" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="200" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="208" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="216" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="224" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="232" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="240" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="248" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="256" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="264" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="272" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="280" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="288" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="296" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="304" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="312" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="320" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <line x1="200" y1="78" x2="328" y2="78" class="ln"/>
+      <rect x="200" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="208" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="216" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="224" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="232" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="240" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="248" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="256" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="264" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="272" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">1</text>
+      <rect x="280" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="288" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">1</text>
+      <rect x="296" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="304" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">1</text>
+      <rect x="312" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="320" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">1</text>
+      <text x="264" y="122" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1 sets the bit to 1</text>
+      <text x="404" y="11" text-anchor="middle" dominant-baseline="middle" class="t-b">XOR</text>
+      <rect x="340" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="348" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="356" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="364" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="372" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="380" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="388" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="396" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="404" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="412" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="420" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="428" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="436" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="444" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="452" y="24" width="16" height="22" rx="0" class="box"/>
+      <text x="460" y="35" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="340" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="348" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="356" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="364" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="372" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="380" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="388" y="50" width="16" height="22" rx="0" class="box"/>
+      <text x="396" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="404" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="412" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="420" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="428" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="436" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="444" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <rect x="452" y="50" width="16" height="22" rx="0" class="box-a"/>
+      <text x="460" y="61" text-anchor="middle" dominant-baseline="middle" class="t-mono t-a" font-size="12">1</text>
+      <line x1="340" y1="78" x2="468" y2="78" class="ln"/>
+      <rect x="340" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="348" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="356" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="364" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">0</text>
+      <rect x="372" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="380" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="388" y="84" width="16" height="22" rx="0" class="box"/>
+      <text x="396" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono" font-size="12">1</text>
+      <rect x="404" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="412" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">1</text>
+      <rect x="420" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="428" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">0</text>
+      <rect x="436" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="444" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">0</text>
+      <rect x="452" y="84" width="16" height="22" rx="0" class="box-g"/>
+      <text x="460" y="95" text-anchor="middle" dominant-baseline="middle" class="t-mono t-g" font-size="12">1</text>
+      <text x="404" y="122" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">1 flips the bit</text>
+    </svg></div>
+    <figcaption>One mask, three effects: AND clears the bits where the mask is 0, OR sets the bits where it is 1, XOR flips the bits where it is 1 (the bits the mask acts on are green).</figcaption>
+  </figure>
+  <p><b>Typical uses:</b> check whether a number is odd with AND <span class="bits">00000001</span> (result 1 means odd); turn a lowercase ASCII letter into a capital with AND <span class="bits">11011111</span>, which clears the 32s bit ('a' <span class="bits">01100001</span> → 'A' <span class="bits">01000001</span>), while OR <span class="bits">00100000</span> does the reverse; XOR with <span class="bits">11111111</span> flips every bit.</p>
+
+  <h4>Character sets <span class="sp">1.4.1(j)</span></h4>
+  <p>A <b>character set</b> is <mark>a defined list of characters, each with its own unique binary code</mark>. Text is stored as a <b>sequence of these codes</b>, one per character. Codes are in order, so 'A' = 65, 'B' = 66; 'a' = 97; '0' = 48. The sender and receiver must use the <u>same</u> character set, or the codes are read as the wrong characters.</p>
+  <div class="tw"><table>
+    <tr><th>ASCII</th><th>Unicode</th></tr>
+    <tr><td>7 bits: 128 characters (extended ASCII uses 8 bits: 256)</td><td>Up to 32 bits per character (UTF-8, UTF-16, UTF-32)</td></tr>
+    <tr><td>English letters, digits, punctuation, control codes</td><td>Every language's characters, symbols and emoji (over a million possible)</td></tr>
+    <tr><td>Uses less storage per character</td><td>Uses more storage per character; the first 128 codes match ASCII</td></tr>
+  </table></div>
+  <p>Digits are characters too: the character '7' has code 55, not 7, so "7" + "1" joins two strings to give "71". Lowercase codes are 32 more than capitals ('a' 97, 'A' 65). <b>UTF-8</b> is variable length: ASCII characters take 1 byte and others 2 to 4 bytes; <b>UTF-32</b> always uses 4 bytes.</p>
+  <div class="ms">
+    <p class="q">Explain why a telephone number should be stored as a string, not an integer</p>
+    <ul>
+      <li>it may start with a <b>leading zero</b>, which an integer would lose</li>
+      <li>it may contain <b>spaces or a +</b> sign</li>
+      <li><b>no calculations</b> are done on it</li>
+    </ul>
+    <p class="q">Convert −45 into 8-bit two's complement</p>
+    <ul>
+      <li>write +45 in binary: <span class="bits">00101101</span></li>
+      <li><b>flip / invert</b> every bit, then <b>add 1</b> → <span class="bits">11010011</span></li>
+    </ul>
+    <p class="q">Give one advantage of two's complement over sign and magnitude</p>
+    <ul>
+      <li>only <b>one representation of zero</b></li>
+      <li>addition and subtraction work with <b>normal binary addition</b></li>
+      <li>a slightly <b>larger range</b> (−128 to +127 in 8 bits)</li>
+    </ul>
+    <p class="q">Explain what is meant by overflow</p>
+    <ul>
+      <li>the result is <b>too large to store</b> in the <b>number of bits available</b></li>
+      <li>e.g. adding two positive numbers gives a <b>negative</b> result because the <b>sign bit</b> has changed</li>
+    </ul>
+    <p class="q">Explain why hexadecimal is often used instead of binary</p>
+    <ul>
+      <li><b>shorter</b> (fewer digits), so <b>easier for humans</b> to read and remember</li>
+      <li><b>fewer errors</b> when reading or copying it</li>
+      <li><b>easy to convert</b>: one hex digit = <b>4 bits</b></li>
+      <li class="no">Not credited: "hex uses less memory" (the computer still stores binary)</li>
+    </ul>
+    <p class="q">Explain why floating point numbers are normalised</p>
+    <ul>
+      <li>gives the <b>maximum precision</b> for the number of bits</li>
+      <li>each number has a <b>unique representation</b></li>
+      <li>the mantissa starts <b>01</b> if positive or <b>10</b> if negative</li>
+    </ul>
+    <p class="q">Describe the effect of using more bits for the mantissa and fewer for the exponent</p>
+    <ul>
+      <li>more mantissa bits → more <b>precision</b> (accuracy)</li>
+      <li>fewer exponent bits → a smaller <b>range</b> of numbers</li>
+    </ul>
+    <p class="q">Describe how two floating point numbers are added</p>
+    <ul>
+      <li>make the <b>exponents the same</b></li>
+      <li>by shifting the mantissa of the number with the smaller exponent <b>right</b></li>
+      <li><b>add the mantissas</b> (to subtract, add the <b>two's complement</b>)</li>
+      <li><b>normalise</b> the result</li>
+    </ul>
+    <p class="q">State the effect of a logical shift left by 2 places</p>
+    <ul>
+      <li>the number is <b>multiplied by 4</b> (2<sup>2</sup>)</li>
+      <li><b>0s</b> fill the right; bits that fall off the left are <b>lost</b> (may <b>overflow</b>)</li>
+    </ul>
+    <p class="q">Explain the difference between a logical shift right and an arithmetic shift right</p>
+    <ul>
+      <li>logical: <b>0s</b> are moved in on the left</li>
+      <li>arithmetic: the <b>sign bit is copied</b> in, so the <b>sign is kept</b> (negative numbers stay negative)</li>
+    </ul>
+    <p class="q">Explain how a mask can be used to clear, set or flip particular bits</p>
+    <ul>
+      <li><b>AND</b> with 0 <b>clears</b> a bit; AND with 1 keeps it (used to <b>check</b> a bit)</li>
+      <li><b>OR</b> with 1 <b>sets</b> a bit to 1</li>
+      <li><b>XOR</b> with 1 <b>flips (toggles)</b> a bit</li>
+    </ul>
+    <p class="q">Compare ASCII and Unicode</p>
+    <ul>
+      <li>ASCII uses <b>7 bits</b> (<b>128</b> characters); Unicode uses <b>up to 32 bits</b> per character</li>
+      <li>so Unicode can represent <b>far more characters</b>: <b>other languages</b>, symbols and emoji</li>
+      <li>Unicode takes <b>more storage</b> per character</li>
+      <li>Unicode's first 128 codes are the <b>same as ASCII</b></li>
+    </ul>
+  </div>
+  <div class="exq" data-total="19"><ol>
+    <li>
+      <p class="eq">A register holds the hexadecimal value 9D.</p>
+      <p class="eq pt">(a) Convert 9D into 8-bit binary. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(b) Convert 9D into denary. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(c) Give, in binary, the result of combining the original value with the mask <span class="bits">00001111</span> using AND. <span class="mk">[1 mark]</span></p>
+      <p class="eq pt">(d) Give, in binary, the result of a logical shift right of 2 places on the original value. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark for each part</p>
+        <ul>
+          <li>(a) <b>10011101</b> (9 = 1001, D = 1101) <span class="m1">(1)</span></li>
+          <li>(b) <b>157</b> (9 × 16 + 13) <span class="m1">(1)</span></li>
+          <li>(c) <b>00001101</b> <span class="m1">(1)</span></li>
+          <li>(d) <b>00100111</b> <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Using 8-bit two's complement binary, show how 76 − 105 is calculated. Show your working. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 3</p>
+        <ul>
+          <li>76 = <b>01001100</b> <span class="m1">(1)</span></li>
+          <li>−105 = <b>10010111</b> (105 = 01101001; flip the bits and add 1) <span class="m1">(1)</span></li>
+          <li>add them: 01001100 + 10010111 = <b>11100011</b> (= −29) <span class="m1">(1)</span></li>
+          <li class="no">Do not accept: the final answer with no working shown</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A computer stores floating point numbers using an 8-bit mantissa followed by a 4-bit exponent, both in two's complement. Represent the denary number 12.25 as a normalised floating point number in this format. Show your working. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 3</p>
+        <ul>
+          <li>12.25 in binary = <b>1100.01</b> (with a sign bit: 01100.01) <span class="m1">(1)</span></li>
+          <li>mantissa: <b>01100010</b> (i.e. 0.1100010) <span class="m1">(1)</span></li>
+          <li>exponent: <b>0100</b> (the point moves 4 places) <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Two numbers, A and B, are stored as normalised floating point numbers using an 8-bit mantissa and a 4-bit exponent, both in two's complement. Calculate A + B. Show your working, and give your answer as a normalised floating point number and in denary. <span class="mk">[6 marks]</span></p>
+<pre class="code">A:  mantissa 01001000   exponent 0010
+B:  mantissa 10110000   exponent 0001</pre>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 6</p>
+        <ul>
+          <li>exponents made the same: B's exponent increased to <b>0010</b> <span class="m1">(1)</span></li>
+          <li>B's mantissa shifted right 1 place, <b>copying the sign bit</b>: <b>11011000</b> <span class="m1">(1)</span></li>
+          <li>mantissas added: 01001000 + 11011000 = <b>00100000</b> (carry out ignored) <span class="m1">(1)</span></li>
+          <li>normalised by shifting the mantissa left 1 place: <b>01000000</b> <span class="m1">(1)</span></li>
+          <li>exponent reduced by 1: <b>0001</b> <span class="m1">(1)</span></li>
+          <li>denary value: <b>1</b> (A = 2.25, B = −1.25) <span class="m1">(1)</span></li>
+          <li class="no">Do not accept: B shifted right as 01011000 (a 0 shifted in makes it positive)</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A program that stores text using ASCII is being changed to use Unicode.</p>
+      <p class="eq pt">(a) Explain why this change might be made. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Give one drawback of the change. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark per point, max 2; (b) 1 mark</p>
+        <ul>
+          <li>(a) ASCII uses <b>7 bits</b> (8 if extended), so it can only represent <b>128</b> (256) characters <span class="m1">(1)</span></li>
+          <li>(a) Unicode uses <b>more bits</b> per character (up to 32), so it can represent far more characters <span class="m1">(1)</span></li>
+          <li>(a) Unicode includes <b>other languages</b> and alphabets, symbols and emoji <span class="m1">(1)</span></li>
+          <li>(b) each character takes <b>more storage</b>, so files are bigger and slower to send <span class="m1">(1)</span></li>
+          <li class="no">Do not accept: "Unicode is better" or "has more characters" with no reason why</li>
+        </ul>
+      </details>
+    </li>
+  </ol></div>
+  <nav class="chnav"><a href="web-technologies.html">← 1.3.4 Web technologies</a><a href="boolean-algebra.html">1.4.3 Boolean algebra →</a></nav>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+</div></main>
+</body>
+</html>
