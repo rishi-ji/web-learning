@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3.1 Compression, encryption and hashing · OCR A Level CS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: datasheet-style reference — fixed topic index on the left, one reading column on the right; Paper 1 = cobalt, Paper 2 = teal */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #172033;
+  --muted: #586276;
+  --line: #dce1e9;
+  --code-bg: #edf0f6;
+  --p1: #2453c9;
+  --p1-tint: #e7edfc;
+  --p2: #08786c;
+  --p2-tint: #e1f2ef;
+  --tip: #8a4a08;
+  --tip-bg: #fcf2e2;
+  --tip-line: #f0d6ad;
+  --good: #1f7a3d;
+  --ms: #6a3fb5;
+  --ms-bg: #f4effc;
+  --ms-line: #ddd0f3;
+  --hl: #fff0a6;
+  --warn: #b4401f;
+  --fd: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fb: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fm: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acc: var(--p1);
+  --acc-tint: var(--p1-tint);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+    --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+    --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c; --surface: #151c28; --ink: #e5e9f1; --muted: #9ba5b8; --line: #263043;
+  --code-bg: #1b2333; --p1: #86a6ff; --p1-tint: #1a2544; --p2: #4fc8b7; --p2-tint: #10302c;
+  --tip: #f2bd72; --tip-bg: #2a2115; --tip-line: #4a3920; --good: #5fcf86;
+    --ms: #c4a8ff; --ms-bg: #1f1930; --ms-line: #3a2f55;
+    --hl: rgba(250, 214, 70, .26); --warn: #ff9b7a; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--fb); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+
+/* Sidebar */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-right: 1px solid var(--line); padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b { font: 700 22px/1.1 var(--fd); letter-spacing: 0.01em; }
+.brand span { font: 500 12px/1.4 var(--fm); color: var(--muted); }
+.search { position: relative; }
+.search input { width: 100%; font: 15px var(--fb); padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.search small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; min-height: 1em; }
+.progress { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.nav { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.nav .np { font: 600 12px/1 var(--fd); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); padding-top: 6px; }
+.nav .nu { font-weight: 600; color: var(--ink); margin: 8px 0 2px; font-size: 13px; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nav a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 14px; gap: 6px; align-items: baseline; padding: 5px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+.nav a .c { font: 500 12px var(--fm); color: var(--pc); }
+.nav a .ok { color: var(--good); font-size: 12px; visibility: hidden; }
+.nav a.done .ok { visibility: visible; }
+.nav a:hover { background: var(--bg); }
+.nav a.on { background: var(--pt); }
+.nav .p1g { --pc: var(--p1); --pt: var(--p1-tint); }
+.nav .p2g { --pc: var(--p2); --pt: var(--p2-tint); }
+.nav .p3g { --pc: var(--muted); --pt: var(--code-bg); }
+
+/* Mobile bar */
+.mbar { display: none; }
+html:not(.js) .search, html:not(.js) .progress, html:not(.js) .view, html:not(.js) .view-note, html:not(.js) .done-toggle, html:not(.js) .js-only { display: none !important; }
+.nav-hint { font-size: 12.5px; color: var(--muted); margin: -6px 0 0; }
+.js .nav-hint { display: none; }
+.scrim { display: none; }
+
+/* Main column */
+main { min-width: 0; padding-block: 36px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 800px; margin: 0 auto; }
+
+.hero h1 { font: 700 clamp(32px, 5vw, 44px)/1.05 var(--fd); margin: 0 0 10px; text-wrap: balance; }
+.hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.fact b { display: block; font: 600 17px/1.2 var(--fd); }
+.fact .meta { font: 500 12.5px/1.5 var(--fm); color: var(--muted); }
+.fact p { margin: 6px 0 0; font-size: 14.5px; }
+.fact.p1 b { color: var(--p1); } .fact.p2 b { color: var(--p2); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.paper { --acc: var(--p1); --acc-tint: var(--p1-tint); }
+.paper[data-paper="2"] { --acc: var(--p2); --acc-tint: var(--p2-tint); }
+.paper[data-paper="3"] { --acc: var(--muted); --acc-tint: var(--code-bg); }
+.paper-head { margin-top: 64px; padding: 22px 0 6px; border-top: 3px solid var(--acc); }
+.paper-head .eyebrow { font: 600 12.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+.paper-head h2 { font: 700 clamp(28px, 4.2vw, 36px)/1.1 var(--fd); margin: 8px 0 6px; text-wrap: balance; }
+.paper-head p { margin: 0; color: var(--muted); }
+.unit { margin-top: 48px; }
+.unit h2 { font: 600 24px/1.2 var(--fd); margin: 0; display: flex; gap: 12px; align-items: baseline; text-wrap: balance; }
+.unit h2 .n { font: 500 15px var(--fm); color: var(--acc); }
+
+.topic { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 8px; scroll-margin-top: 16px; }
+.thead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 4px; }
+.code { font: 500 13px/1 var(--fm); color: var(--acc); background: var(--acc-tint); padding: 5px 8px; border-radius: 5px; }
+.thead h3 { font: 600 22px/1.2 var(--fd); margin: 0; flex: 1 1 260px; text-wrap: balance; }
+.done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.done-toggle input { width: 17px; height: 17px; accent-color: var(--good); cursor: pointer; }
+.gist { font-size: 17px; margin: 10px 0 16px; }
+.gist::before { content: "In short"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.topic h4 { font: 600 17.5px/1.3 var(--fd); margin: 26px 0 8px; }
+.topic h4 .sp { font: 500 12px var(--fm); color: var(--muted); margin-left: 6px; }
+.topic p { margin: 0 0 12px; }
+.topic ul, .topic ol { margin: 0 0 14px; padding-left: 22px; }
+.topic li { margin-bottom: 5px; }
+.topic li::marker { color: var(--muted); }
+
+.tip, .hook, .extra { border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: 15px; }
+.tip { background: var(--tip-bg); border: 1px solid var(--tip-line); }
+.tip::before, .hook::before, .extra::before { display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.tip::before { content: "Exam tip"; color: var(--tip); }
+.hook { background: var(--acc-tint); }
+.hook::before { content: "Remember it"; color: var(--acc); }
+.extra { border: 1px dashed var(--line); color: var(--muted); }
+.extra::before { content: "Extra — beyond the spec, still earns credit"; color: var(--muted); }
+.tip p:last-child, .hook p:last-child, .extra p:last-child, .tip ul:last-child, .hook ul:last-child { margin-bottom: 0; }
+
+dl.terms { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 8px 16px; margin: 6px 0 16px; padding: 14px 16px; background: var(--bg); border-radius: 8px; font-size: 15px; }
+dl.terms dt { font-weight: 600; }
+dl.terms dd { margin: 0; }
+
+.tw { overflow-x: auto; margin: 6px 0 16px; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.m, th.m { font-family: var(--fm); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.topic table td:first-child { font-weight: 500; }
+
+pre.code { font: 13.5px/1.55 var(--fm); background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 6px 0 16px; white-space: pre; tab-size: 4; }
+code { font-family: var(--fm); font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.bits { font-family: var(--fm); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.back { display: block; text-align: right; font-size: 13px; margin: 8px 0 14px; }
+.no-hit { display: none; margin-top: 18px; color: var(--muted); }
+.foot { margin-top: 64px; color: var(--muted); font-size: 13.5px; }
+
+/* Before you start (prerequisites) */
+.pre { border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; background: var(--bg); }
+.pre::before { content: "Before you start"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+.pre ul { margin: 0; padding-left: 18px; }
+.pre li { margin-bottom: 7px; }
+.pre li:last-child { margin-bottom: 0; }
+.pre li > a:first-child { font-weight: 600; }
+.gcse { font: 600 11px/1 var(--fm); padding: 3px 6px; border-radius: 4px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+
+/* Mark scheme keywords */
+.ms { border: 1px solid var(--ms-line); background: var(--ms-bg); border-radius: 10px; padding: 14px 16px 4px; margin: 26px 0 16px; font-size: 15px; }
+.ms::before { content: "Mark scheme keywords"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ms); margin-bottom: 4px; }
+.ms .q { font-weight: 600; margin: 12px 0 4px; }
+.ms ul { margin: 0 0 10px; padding-left: 20px; }
+.ms li { margin-bottom: 4px; }
+.ms b { color: var(--ms); font-weight: 600; }
+.ms .reveal { display: none; }
+
+/* Emphasis */
+.topic mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.topic u { text-decoration-line: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Diagrams */
+.fig { margin: 12px 0 18px; padding: 14px 14px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig .sv { overflow-x: auto; overscroll-behavior-x: contain; }
+.fig svg { display: block; width: 100%; min-width: 400px; max-width: 600px; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--fb); font-size: 13px; overflow: visible; }
+.fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+.fig svg text { fill: currentColor; stroke: none; }
+.fig svg rect, .fig svg circle, .fig svg ellipse, .fig svg path, .fig svg line, .fig svg polyline, .fig svg polygon { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fig svg .t-m { fill: var(--muted); }
+.fig svg .t-a { fill: var(--acc); font-weight: 600; }
+.fig svg .t-b { font-weight: 600; }
+.fig svg .t-mono { font-family: var(--fm); }
+.fig svg .t-s { font-size: 11px; }
+.fig svg .t-w { fill: var(--warn); font-weight: 600; }
+.fig svg .t-g { fill: var(--good); font-weight: 600; }
+.fig svg .box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.fig svg .box-a { fill: var(--acc-tint); stroke: var(--acc); stroke-width: 1.6; }
+.fig svg .box-w { fill: var(--tip-bg); stroke: var(--tip); stroke-width: 1.4; }
+.fig svg .box-g { fill: var(--surface); stroke: var(--good); stroke-width: 1.6; }
+.fig svg .box-m { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; }
+.fig svg .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig svg .ln-a { fill: none; stroke: var(--acc); stroke-width: 2.2; }
+.fig svg .ln-d { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fig svg .ln-w { fill: none; stroke: var(--warn); stroke-width: 2; }
+.fig svg .ah { fill: currentColor; stroke: none; }
+.fig svg .ah-a { fill: var(--acc); stroke: none; }
+.fig svg .ah-w { fill: var(--warn); stroke: none; }
+.fig svg .dot { fill: currentColor; stroke: none; }
+.fig svg .dot-a { fill: var(--acc); stroke: none; }
+.fig svg marker path, .fig svg marker polygon { fill: currentColor; stroke: none; }
+
+/* Enlarged diagram */
+.zoom { position: fixed; inset: 0; z-index: 60; background: var(--surface); display: none; flex-direction: column; }
+.zoom.open { display: flex; }
+.zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.zoom-bar button { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.zoom-body { flex: 1; overflow: auto; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.zoom-body .fig { margin: 0 auto; border: 0; background: none; padding: 0; max-width: none; }
+.zoom-body .fig svg { width: 640px; max-width: none; min-width: 0; cursor: default; }
+.zoom-body figcaption { max-width: 640px; margin: 14px auto 0; }
+.zoom-body .fig figcaption::after { content: none; }
+
+/* Exam questions */
+.exq { margin: 28px 0 16px; padding-top: 16px; border-top: 2px solid var(--line); }
+.exq::before { content: "Exam questions"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.topic .exq > ol { padding-left: 24px; margin: 0; }
+.exq > ol > li { margin-bottom: 18px; }
+.exq > ol > li::marker { font-weight: 600; color: var(--ink); }
+.exq .eq { font-weight: 500; margin: 0 0 8px; }
+.exq .mk { font: 600 12.5px/1 var(--fm); color: var(--ink); background: var(--code-bg); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.exq .eq.pt { font-weight: 400; padding-left: 4px; margin: 0 0 6px; }
+.exq .m1 { font: 600 12.5px var(--fm); color: var(--good); white-space: nowrap; margin-left: 4px; }
+.exq[data-total]::before { content: "Exam questions \00B7  " attr(data-total) " marks"; }
+.exq details { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 15px; }
+.exq summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--acc); list-style-position: inside; }
+.exq details[open] { padding-bottom: 6px; }
+.exq details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.exq .mrule { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.exq details ul { padding-left: 20px; }
+.exq li.no, .ms li.no { list-style: none; margin-left: -20px; padding-left: 20px; position: relative; color: var(--muted); }
+.exq li.no::before, .ms li.no::before { content: "\2717"; position: absolute; left: 3px; color: #d0453a; font-weight: 700; }
+body.v-qs .topic > :not(.thead):not(.exq) { display: none; }
+body.v-kw #toolkit, body.v-quiz #toolkit, body.v-qs #toolkit { display: none; }
+
+/* View switcher */
+.view { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.view button { font: 600 12.5px/1.2 var(--fb); color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 8px 4px; cursor: pointer; }
+.view button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.view-note { font-size: 12px; color: var(--muted); margin: -8px 0 0; min-height: 1em; }
+body.v-kw .topic > :not(.thead):not(.gist):not(.ms),
+body.v-quiz .topic > :not(.thead):not(.gist):not(.ms) { display: none; }
+body.v-quiz .ms b { color: transparent; background: var(--ms-line); border-radius: 4px; cursor: pointer; user-select: none; }
+body.v-quiz .ms b.shown { color: var(--ms); background: transparent; cursor: default; }
+body.v-quiz .ms .reveal { display: inline-block; font: 600 12.5px var(--fb); color: var(--ms); background: var(--surface); border: 1px solid var(--ms-line); border-radius: 6px; padding: 5px 10px; margin: 4px 0 8px; cursor: pointer; }
+
+/* Topic layout strip in the hero */
+.layout { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 18px 0 0; font-size: 13.5px; }
+.layout span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+.layout .l-pre { border-left: 3px solid var(--p1); }
+.layout .l-ms { color: var(--ms); border-color: var(--ms-line); background: var(--ms-bg); }
+.layout .l-tip { color: var(--tip); border-color: var(--tip-line); background: var(--tip-bg); }
+.layout i { font-style: normal; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .mbar { display: flex; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .mbar b { font: 700 18px/1 var(--fd); }
+  .mbar a { font: 600 14px var(--fb); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; text-decoration: none; }
+  /* Without JavaScript (e.g. a downloaded copy opened in Files / Quick Look) the contents list sits at the top of the page */
+  .side { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); padding: 22px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px)); scroll-margin-top: 60px; }
+  /* With JavaScript the contents list is a slide-out drawer */
+  .js .side { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(330px, 88vw); height: auto; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; transform: translateX(-102%); transition: transform .25s ease; padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); box-shadow: 0 0 40px rgba(0,0,0,.18); }
+  .js .side.open { transform: none; }
+  html:not(.js) .side .brand { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(10, 14, 22, .45); }
+  .scrim.open { display: block; }
+  main { padding-block: 24px 96px; }
+  .topic { padding: 18px 16px 6px; scroll-margin-top: 70px; }
+  dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .fig { margin-inline: -10px; padding: 12px 6px 8px; }
+  .fig svg { min-width: 0; }
+  .js .fig svg { cursor: zoom-in; }
+  .js .fig figcaption::after { content: " Tap the diagram to enlarge."; color: var(--acc); }
+  dl.terms dd { margin-bottom: 8px; }
+}
+</style>
+<style>
+body { margin: 0; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+.topic { margin-top: 12px; }
+</style>
+<style>
+.recap { border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 8px; padding: 12px 14px; margin: 0 0 18px; font-size: 15px; }
+.recap::before { content: "Quick recap: the must-knows"; display: block; font: 600 11.5px/1 var(--fd); letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); margin-bottom: 8px; }
+.recap ul { margin: 0; padding-left: 18px; }
+.recap li { margin-bottom: 5px; }
+.recap li:last-child { margin-bottom: 0; }
+.chnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 12px; font-size: 14px; }
+.chnav a { text-decoration: none; }
+.frac.cv > span:first-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+<p class="crumb"><a href="../">← All topics</a> · OCR A Level Computer Science (H446) · Paper 1</p>
+<div class="paper" data-paper="1">
+<section class="topic" id="t1-3-1" data-code="1.3.1">
+  <div class="thead"><span class="code">1.3.1</span><h3>Compression, encryption and hashing</h3></div>
+  <p class="gist">Compression makes files smaller (lossy or lossless). Encryption scrambles data so only someone with the key can read it (symmetric or asymmetric). Hashing turns data into a fixed-size value that can't be reversed.</p>
+  <div class="pre"><ul>
+    <li><span class="gcse">GCSE</span> Images and sound: a bitmap image is a grid of pixels, each stored as a binary colour code (more bits per pixel = more colours); sound is stored as samples of the wave taken many times a second. More pixels, colour depth or samples means a bigger file.</li>
+    <li><span class="gcse">GCSE</span> Encryption basics: a key is used to scramble plaintext into ciphertext, e.g. a Caesar cipher with key 3 shifts every letter 3 places (A→D); without the key the message can't be read.</li>
+  </ul></div>
+  <div class="recap"><ul>
+    <li><b>Lossy</b> compression removes data permanently (e.g. JPEG, MP3): much smaller files, lower quality. <b>Lossless</b> keeps all the data, so the original can be rebuilt exactly.</li>
+    <li><b>Run length encoding</b> stores runs as value + count. <b>Dictionary coding</b> replaces repeated patterns with references to a dictionary.</li>
+    <li><b>Symmetric</b> encryption: one key encrypts and decrypts, so the key must be shared securely. <b>Asymmetric</b>: encrypt with the receiver's <b>public key</b>, decrypt with their <b>private key</b>.</li>
+    <li><b>Hashing</b>: a one-way function giving a fixed-length value. Used to store passwords and to find data quickly in hash tables; collisions must be handled.</li>
+  </ul></div>
+
+  <h4>Lossy vs lossless compression <span class="sp">1.3.1(a)</span></h4>
+  <p>Compression makes files smaller, so they <b>take less storage</b> and are <b>quicker to send</b> using less bandwidth.</p>
+  <p><mark>Lossy compression <u>permanently</u> removes data; lossless compression loses no data, so the original can be rebuilt exactly.</mark> Lossy methods remove detail people are unlikely to notice: JPEG throws away fine colour detail, and MP3 removes sounds people can't hear (frequencies outside human hearing, quiet sounds hidden by louder ones). Lossless methods find patterns and store them more efficiently (RLE and dictionary coding below).</p>
+  <div class="tw"><table>
+    <tr><th>Lossy</th><th>Lossless</th></tr>
+    <tr><td><b>Permanently removes</b> data, usually detail people won't notice</td><td><b>No data is lost</b>; the original can be rebuilt exactly</td></tr>
+    <tr><td>Much smaller files</td><td>Less reduction in size</td></tr>
+    <tr><td>Can't get the original back</td><td>Original restored perfectly</td></tr>
+    <tr><td>Images, music, video (JPEG, MP3, MP4)</td><td>Text, program code, spreadsheets, where every bit matters (ZIP, PNG, FLAC)</td></tr>
+  </table></div>
+
+  <h4>Run length encoding and dictionary coding <span class="sp">1.3.1(b)</span></h4>
+  <p>Both are <b>lossless</b>.</p>
+  <p><b>Run length encoding (RLE):</b> <mark>a run of <u>consecutive</u> identical values is replaced by the value and how many times it repeats</mark> (a frequency/data pair).</p>
+<pre class="code">WWWWWWBBBWWWW   →   6W 3B 4W</pre>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 -1 480 166" role="img" aria-label="Thirteen pixels WWWWWWBBBWWWW grouped into three runs, stored as 6W 3B 4W">
+      <rect x="45" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="60" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="75" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="90" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="105" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="120" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="135" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="150" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="165" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="180" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="195" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="210" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="225" y="24" width="30" height="30" rx="0" class="box-a"/>
+      <text x="240" y="39" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">B</text>
+      <rect x="255" y="24" width="30" height="30" rx="0" class="box-a"/>
+      <text x="270" y="39" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">B</text>
+      <rect x="285" y="24" width="30" height="30" rx="0" class="box-a"/>
+      <text x="300" y="39" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">B</text>
+      <rect x="315" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="330" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="345" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="360" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="375" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="390" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <rect x="405" y="24" width="30" height="30" rx="0" class="box"/>
+      <text x="420" y="39" text-anchor="middle" dominant-baseline="middle" class="t-mono">W</text>
+      <text x="45" y="12" dominant-baseline="middle" class="t-s t-m">Original row: 13 pixels</text>
+      <polyline points="48,60 48,67 222,67 222,60" class="ln"/>
+      <line x1="135" y1="67" x2="135" y2="96" class="ln"/>
+      <polygon class="ah" points="135,104 131.5,96 138.5,96"/>
+      <rect x="107" y="106" width="56" height="28" rx="4" class="box-g"/>
+      <text x="135" y="120" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">6W</text>
+      <polyline points="228,60 228,67 312,67 312,60" class="ln"/>
+      <line x1="270" y1="67" x2="270" y2="96" class="ln"/>
+      <polygon class="ah" points="270,104 266.5,96 273.5,96"/>
+      <rect x="242" y="106" width="56" height="28" rx="4" class="box-g"/>
+      <text x="270" y="120" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">3B</text>
+      <polyline points="318,60 318,67 432,67 432,60" class="ln"/>
+      <line x1="375" y1="67" x2="375" y2="96" class="ln"/>
+      <polygon class="ah" points="375,104 371.5,96 378.5,96"/>
+      <rect x="347" y="106" width="56" height="28" rx="4" class="box-g"/>
+      <text x="375" y="120" text-anchor="middle" dominant-baseline="middle" class="t-b t-mono">4W</text>
+      <text x="240" y="152" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">Compressed: 3 count/value pairs (6 characters instead of 13)</text>
+    </svg></div>
+    <figcaption>Run length encoding: each run of identical pixels is stored as a count and a value, so 13 pixels become 6W 3B 4W.</figcaption>
+  </figure>
+  <p>Works well with long runs, e.g. simple bitmap images with blocks of the same colour (icons, cartoons, scanned text). With few repeats it can make the file <b>bigger</b>: <code>ABC</code> becomes <code>1A 1B 1C</code>.</p>
+  <p><b>Dictionary coding:</b> repeated words or patterns are stored once in a <b>dictionary</b>, and <mark>each occurrence is replaced by its short index number</mark>. The dictionary must be sent with the file so it can be decompressed.</p>
+<pre class="code">Dictionary: 1 = "the", 2 = "cat", 3 = "sat", 4 = "on", 5 = "mat"
+"the cat sat on the mat"   →   1 2 3 4 1 5</pre>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 192" role="img" aria-label="The words the cat sat on the mat replaced by the indexes 1 2 3 4 1 5 using a five-entry dictionary">
+      <text x="42" y="24" text-anchor="end" dominant-baseline="middle" class="t-s t-m">Text</text>
+      <text x="42" y="90" text-anchor="end" dominant-baseline="middle" class="t-s t-m">Coded</text>
+      <rect x="47" y="10" width="56" height="28" rx="4" class="box-w"/>
+      <text x="75" y="24" text-anchor="middle" dominant-baseline="middle" class="t-mono">the</text>
+      <line x1="75" y1="40" x2="75" y2="66" class="ln"/>
+      <polygon class="ah" points="75,74 71.5,66 78.5,66"/>
+      <rect x="47" y="76" width="56" height="28" rx="4" class="box-a"/>
+      <text x="75" y="90" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">1</text>
+      <rect x="113" y="10" width="56" height="28" rx="4" class="box"/>
+      <text x="141" y="24" text-anchor="middle" dominant-baseline="middle" class="t-mono">cat</text>
+      <line x1="141" y1="40" x2="141" y2="66" class="ln"/>
+      <polygon class="ah" points="141,74 137.5,66 144.5,66"/>
+      <rect x="113" y="76" width="56" height="28" rx="4" class="box-a"/>
+      <text x="141" y="90" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">2</text>
+      <rect x="179" y="10" width="56" height="28" rx="4" class="box"/>
+      <text x="207" y="24" text-anchor="middle" dominant-baseline="middle" class="t-mono">sat</text>
+      <line x1="207" y1="40" x2="207" y2="66" class="ln"/>
+      <polygon class="ah" points="207,74 203.5,66 210.5,66"/>
+      <rect x="179" y="76" width="56" height="28" rx="4" class="box-a"/>
+      <text x="207" y="90" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">3</text>
+      <rect x="245" y="10" width="56" height="28" rx="4" class="box"/>
+      <text x="273" y="24" text-anchor="middle" dominant-baseline="middle" class="t-mono">on</text>
+      <line x1="273" y1="40" x2="273" y2="66" class="ln"/>
+      <polygon class="ah" points="273,74 269.5,66 276.5,66"/>
+      <rect x="245" y="76" width="56" height="28" rx="4" class="box-a"/>
+      <text x="273" y="90" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">4</text>
+      <rect x="311" y="10" width="56" height="28" rx="4" class="box-w"/>
+      <text x="339" y="24" text-anchor="middle" dominant-baseline="middle" class="t-mono">the</text>
+      <line x1="339" y1="40" x2="339" y2="66" class="ln"/>
+      <polygon class="ah" points="339,74 335.5,66 342.5,66"/>
+      <rect x="311" y="76" width="56" height="28" rx="4" class="box-a"/>
+      <text x="339" y="90" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">1</text>
+      <rect x="377" y="10" width="56" height="28" rx="4" class="box"/>
+      <text x="405" y="24" text-anchor="middle" dominant-baseline="middle" class="t-mono">mat</text>
+      <line x1="405" y1="40" x2="405" y2="66" class="ln"/>
+      <polygon class="ah" points="405,74 401.5,66 408.5,66"/>
+      <rect x="377" y="76" width="56" height="28" rx="4" class="box-a"/>
+      <text x="405" y="90" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">5</text>
+      <text x="80" y="124" dominant-baseline="middle" class="t-s t-m">Dictionary (stored with the file)</text>
+      <rect x="80" y="134" width="64" height="24" rx="0" class="box-m"/>
+      <text x="112" y="146" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">1</text>
+      <rect x="80" y="158" width="64" height="24" rx="0" class="box"/>
+      <text x="112" y="170" text-anchor="middle" dominant-baseline="middle" class="t-mono">the</text>
+      <rect x="144" y="134" width="64" height="24" rx="0" class="box-m"/>
+      <text x="176" y="146" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">2</text>
+      <rect x="144" y="158" width="64" height="24" rx="0" class="box"/>
+      <text x="176" y="170" text-anchor="middle" dominant-baseline="middle" class="t-mono">cat</text>
+      <rect x="208" y="134" width="64" height="24" rx="0" class="box-m"/>
+      <text x="240" y="146" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">3</text>
+      <rect x="208" y="158" width="64" height="24" rx="0" class="box"/>
+      <text x="240" y="170" text-anchor="middle" dominant-baseline="middle" class="t-mono">sat</text>
+      <rect x="272" y="134" width="64" height="24" rx="0" class="box-m"/>
+      <text x="304" y="146" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">4</text>
+      <rect x="272" y="158" width="64" height="24" rx="0" class="box"/>
+      <text x="304" y="170" text-anchor="middle" dominant-baseline="middle" class="t-mono">on</text>
+      <rect x="336" y="134" width="64" height="24" rx="0" class="box-m"/>
+      <text x="368" y="146" text-anchor="middle" dominant-baseline="middle" class="t-a t-mono">5</text>
+      <rect x="336" y="158" width="64" height="24" rx="0" class="box"/>
+      <text x="368" y="170" text-anchor="middle" dominant-baseline="middle" class="t-mono">mat</text>
+    </svg></div>
+    <figcaption>Dictionary coding: each word is stored once in the dictionary and the text becomes a list of index numbers; the repeated word "the" is index 1 both times.</figcaption>
+  </figure>
+  <p>Works well when there are many repeated patterns; the dictionary itself adds size.</p>
+  <div class="extra">Real dictionary methods such as LZW (used in GIF images) build the dictionary as they read the data, and the decompressor rebuilds the same dictionary, so it doesn't have to be sent separately.</div>
+
+  <h4>Symmetric vs asymmetric encryption <span class="sp">1.3.1(c)</span></h4>
+  <p><b>Encryption</b> scrambles <b>plaintext</b> into <b>ciphertext</b> using a key, so intercepted data can't be understood without the key.</p>
+  <div class="tw"><table>
+    <tr><th>Symmetric</th><th>Asymmetric (public key)</th></tr>
+    <tr><td>The <b>same key</b> encrypts and decrypts</td><td>A <b>pair of keys</b>: a <b>public key</b> (shared with anyone) and a <b>private key</b> (kept secret). They are mathematically linked.</td></tr>
+    <tr><td>The key must be shared with the receiver; if it is intercepted, all messages can be read (the <b>key exchange problem</b>)</td><td>Anyone encrypts with the receiver's <b>public</b> key; only the receiver's <b>private</b> key can decrypt. The private key is <b>never sent</b>, so there is no key exchange problem</td></tr>
+    <tr><td>Fast</td><td>Slower</td></tr>
+    <tr><td>Bulk data, encrypting a hard drive</td><td>Sending data to someone you've never met (e.g. HTTPS), digital signatures, sharing a symmetric key safely</td></tr>
+  </table></div>
+  <p><mark>Asymmetric: data encrypted with the receiver's public key can only be decrypted with the receiver's <u>private</u> key.</mark> The private key can't be worked out from the public key. In practice (e.g. HTTPS) asymmetric encryption is used to send a <b>symmetric</b> session key safely, then the faster symmetric encryption is used for the rest of the data.</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 520 266" role="img" aria-label="Symmetric: the same key K encrypts and decrypts. Asymmetric: the receiver's public key encrypts and the receiver's private key decrypts">
+      <line x1="260" y1="6" x2="260" y2="262" class="ln-d"/>
+      <text x="130" y="14" text-anchor="middle" dominant-baseline="middle" class="t-a">Symmetric</text>
+      <rect x="40" y="30" width="110" height="26" rx="4" class="box"/>
+      <text x="95" y="43" text-anchor="middle" dominant-baseline="middle">Plaintext</text>
+      <line x1="95" y1="56" x2="95" y2="70" class="ln"/>
+      <polygon class="ah" points="95,78 91.5,70 98.5,70"/>
+      <rect x="40" y="80" width="110" height="26" rx="4" class="box-a"/>
+      <text x="95" y="93" text-anchor="middle" dominant-baseline="middle" class="t-b">Encrypt</text>
+      <line x1="95" y1="106" x2="95" y2="120" class="ln"/>
+      <polygon class="ah" points="95,128 91.5,120 98.5,120"/>
+      <rect x="40" y="130" width="110" height="26" rx="4" class="box-m"/>
+      <text x="95" y="143" text-anchor="middle" dominant-baseline="middle">Ciphertext</text>
+      <line x1="95" y1="156" x2="95" y2="170" class="ln"/>
+      <polygon class="ah" points="95,178 91.5,170 98.5,170"/>
+      <rect x="40" y="180" width="110" height="26" rx="4" class="box-a"/>
+      <text x="95" y="193" text-anchor="middle" dominant-baseline="middle" class="t-b">Decrypt</text>
+      <line x1="95" y1="206" x2="95" y2="220" class="ln"/>
+      <polygon class="ah" points="95,228 91.5,220 98.5,220"/>
+      <rect x="40" y="230" width="110" height="26" rx="4" class="box-g"/>
+      <text x="95" y="243" text-anchor="middle" dominant-baseline="middle">Plaintext</text>
+      <rect x="170" y="80" width="80" height="26" rx="4" class="box"/>
+      <text x="210" y="93" text-anchor="middle" dominant-baseline="middle" class="t-b">Key K</text>
+      <line x1="170" y1="93" x2="160" y2="93" class="ln"/>
+      <polygon class="ah" points="152,93 160,89.5 160,96.5"/>
+      <rect x="170" y="180" width="80" height="26" rx="4" class="box"/>
+      <text x="210" y="193" text-anchor="middle" dominant-baseline="middle" class="t-b">Key K</text>
+      <line x1="170" y1="193" x2="160" y2="193" class="ln"/>
+      <polygon class="ah" points="152,193 160,189.5 160,196.5"/>
+      <text x="390" y="14" text-anchor="middle" dominant-baseline="middle" class="t-a">Asymmetric</text>
+      <rect x="300" y="30" width="110" height="26" rx="4" class="box"/>
+      <text x="355" y="43" text-anchor="middle" dominant-baseline="middle">Plaintext</text>
+      <line x1="355" y1="56" x2="355" y2="70" class="ln"/>
+      <polygon class="ah" points="355,78 351.5,70 358.5,70"/>
+      <rect x="300" y="80" width="110" height="26" rx="4" class="box-a"/>
+      <text x="355" y="93" text-anchor="middle" dominant-baseline="middle" class="t-b">Encrypt</text>
+      <line x1="355" y1="106" x2="355" y2="120" class="ln"/>
+      <polygon class="ah" points="355,128 351.5,120 358.5,120"/>
+      <rect x="300" y="130" width="110" height="26" rx="4" class="box-m"/>
+      <text x="355" y="143" text-anchor="middle" dominant-baseline="middle">Ciphertext</text>
+      <line x1="355" y1="156" x2="355" y2="170" class="ln"/>
+      <polygon class="ah" points="355,178 351.5,170 358.5,170"/>
+      <rect x="300" y="180" width="110" height="26" rx="4" class="box-a"/>
+      <text x="355" y="193" text-anchor="middle" dominant-baseline="middle" class="t-b">Decrypt</text>
+      <line x1="355" y1="206" x2="355" y2="220" class="ln"/>
+      <polygon class="ah" points="355,228 351.5,220 358.5,220"/>
+      <rect x="300" y="230" width="110" height="26" rx="4" class="box-g"/>
+      <text x="355" y="243" text-anchor="middle" dominant-baseline="middle">Plaintext</text>
+      <rect x="420" y="80" width="92" height="26" rx="4" class="box"/>
+      <text x="466" y="93" text-anchor="middle" dominant-baseline="middle" class="t-b">Public key</text>
+      <line x1="420" y1="93" x2="420" y2="93" class="ln"/>
+      <polygon class="ah" points="412,93 420,89.5 420,96.5"/>
+      <rect x="420" y="180" width="92" height="26" rx="4" class="box"/>
+      <text x="466" y="193" text-anchor="middle" dominant-baseline="middle" class="t-b">Private key</text>
+      <line x1="420" y1="193" x2="420" y2="193" class="ln"/>
+      <polygon class="ah" points="412,193 420,189.5 420,196.5"/>
+      <line x1="210" y1="106" x2="210" y2="124" class="ln-d"/>
+      <line x1="210" y1="162" x2="210" y2="180" class="ln-d"/>
+      <text x="210" y="136" text-anchor="middle" dominant-baseline="middle" class="t-s t-w">same key,</text>
+      <text x="210" y="150" text-anchor="middle" dominant-baseline="middle" class="t-s t-w">must be sent</text>
+      <text x="466" y="72" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">receiver's</text>
+      <text x="466" y="172" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">receiver's</text>
+      <text x="466" y="132" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">matched</text>
+      <text x="466" y="146" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">key pair</text>
+    </svg></div>
+    <figcaption>Symmetric encryption uses the same key at both ends, so it has to be shared; asymmetric encrypts with the receiver's public key, and only their private key can decrypt.</figcaption>
+  </figure>
+  <p><b>Digital signature</b> (proves who sent a message and that it wasn't changed):</p>
+  <ol>
+    <li>The sender <b>hashes</b> the message, then encrypts that hash with <b>their own <u>private</u> key</b>. This encrypted hash is the signature, sent with the message.</li>
+    <li>The receiver decrypts the signature with the <b>sender's public key</b>, getting the original hash back.</li>
+    <li>The receiver hashes the message they received and <b>compares</b> the two hashes. If they match, the message really came from the sender (only they have the private key) and <b>hasn't been changed</b>.</li>
+  </ol>
+  <p>This gives <b>authentication</b> (it came from the sender) and <b>integrity</b> (it wasn't changed), and the sender can't later deny sending it (non-repudiation).</p>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 -3 500 248" role="img" aria-label="Digital signature: the sender hashes the message and encrypts the hash with the sender's private key; the receiver decrypts it with the sender's public key, hashes the message and compares">
+      <text x="10" y="11" dominant-baseline="middle" class="t-a">Sender</text>
+      <rect x="10" y="22" width="85" height="36" rx="4" class="box"/>
+      <text x="52.5" y="40" text-anchor="middle" dominant-baseline="middle">Message</text>
+      <line x1="95" y1="40" x2="112" y2="40" class="ln"/>
+      <polygon class="ah" points="120,40 112,43.5 112,36.5"/>
+      <rect x="120" y="22" width="85" height="36" rx="4" class="box"/>
+      <text x="162.5" y="33.5" text-anchor="middle" dominant-baseline="middle" class="t-s">Hash</text>
+      <text x="162.5" y="46.5" text-anchor="middle" dominant-baseline="middle" class="t-s">function</text>
+      <line x1="205" y1="40" x2="224" y2="40" class="ln"/>
+      <polygon class="ah" points="232,40 224,43.5 224,36.5"/>
+      <rect x="232" y="22" width="150" height="36" rx="4" class="box"/>
+      <text x="307" y="33" text-anchor="middle" dominant-baseline="middle" class="t-s">Encrypt hash with</text>
+      <text x="307" y="47" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">sender's private key</text>
+      <line x1="382" y1="40" x2="397" y2="40" class="ln"/>
+      <polygon class="ah" points="405,40 397,43.5 397,36.5"/>
+      <rect x="405" y="22" width="85" height="36" rx="4" class="box-a"/>
+      <text x="447.5" y="40" text-anchor="middle" dominant-baseline="middle" class="t-b">Signature</text>
+      <line x1="52" y1="58" x2="52" y2="180" class="ln"/>
+      <polygon class="ah" points="52,188 48.5,180 55.5,180"/>
+      <text x="60" y="124" dominant-baseline="middle" class="t-s t-m">message sent</text>
+      <line x1="447" y1="58" x2="447" y2="110" class="ln"/>
+      <polygon class="ah" points="447,118 443.5,110 450.5,110"/>
+      <text x="455" y="88" dominant-baseline="middle" class="t-s t-m">sent</text>
+      <text x="235" y="110" dominant-baseline="middle" class="t-a">Receiver checks</text>
+      <rect x="235" y="120" width="150" height="36" rx="4" class="box"/>
+      <text x="310" y="131" text-anchor="middle" dominant-baseline="middle" class="t-s">Decrypt signature with</text>
+      <text x="310" y="145" text-anchor="middle" dominant-baseline="middle" class="t-s t-b">sender's public key</text>
+      <rect x="405" y="120" width="85" height="36" rx="4" class="box-a"/>
+      <text x="447.5" y="138" text-anchor="middle" dominant-baseline="middle" class="t-b">Signature</text>
+      <line x1="405" y1="138" x2="395" y2="138" class="ln"/>
+      <polygon class="ah" points="387,138 395,134.5 395,141.5"/>
+      <rect x="10" y="190" width="85" height="36" rx="4" class="box"/>
+      <text x="52.5" y="208" text-anchor="middle" dominant-baseline="middle">Message</text>
+      <line x1="95" y1="208" x2="112" y2="208" class="ln"/>
+      <polygon class="ah" points="120,208 112,211.5 112,204.5"/>
+      <rect x="120" y="190" width="85" height="36" rx="4" class="box"/>
+      <text x="162.5" y="201.5" text-anchor="middle" dominant-baseline="middle" class="t-s">Hash</text>
+      <text x="162.5" y="214.5" text-anchor="middle" dominant-baseline="middle" class="t-s">function</text>
+      <line x1="205" y1="208" x2="240" y2="208" class="ln"/>
+      <polygon class="ah" points="248,208 240,211.5 240,204.5"/>
+      <text x="226" y="199" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">hash</text>
+      <line x1="310" y1="156" x2="310" y2="180" class="ln"/>
+      <polygon class="ah" points="310,188 306.5,180 313.5,180"/>
+      <text x="318" y="172" dominant-baseline="middle" class="t-s t-m">hash</text>
+      <rect x="250" y="190" width="120" height="36" rx="4" class="box-a"/>
+      <text x="310" y="208" text-anchor="middle" dominant-baseline="middle" class="t-b">Compare</text>
+      <line x1="370" y1="208" x2="395" y2="208" class="ln"/>
+      <polygon class="ah" points="403,208 395,211.5 395,204.5"/>
+      <rect x="405" y="182" width="85" height="52" rx="4" class="box-g"/>
+      <text x="447.5" y="194" text-anchor="middle" dominant-baseline="middle" class="t-s t-g">Match:</text>
+      <text x="447.5" y="208" text-anchor="middle" dominant-baseline="middle" class="t-s">from sender,</text>
+      <text x="447.5" y="222" text-anchor="middle" dominant-baseline="middle" class="t-s">unchanged</text>
+    </svg></div>
+    <figcaption>A digital signature: the sender encrypts the message's hash with their private key; the receiver decrypts it with the sender's public key and compares it with their own hash of the message.</figcaption>
+  </figure>
+  <p><b>Digital certificate:</b> an electronic document issued by a trusted <b>certificate authority (CA)</b>. It holds the owner's identity and their <b>public key</b>, and is signed by the CA. It proves that a public key really belongs to that person or website (browsers check it for HTTPS), so an attacker can't pass off their own public key as someone else's.</p>
+
+  <h4>Hashing <span class="sp">1.3.1(d)</span></h4>
+  <p>A <b>hash function</b> turns any input into a <b>fixed-size</b> output (the hash). It is <mark><b>one-way</b>: you can't work back to the input</mark>. The same input always gives the same hash, and (for security hashes) even a tiny change to the input gives a completely different hash.</p>
+  <ul>
+    <li><b>Storing passwords:</b> the system stores the hash, not the password. At login it hashes what you typed and compares. If the database is stolen, the passwords aren't revealed.</li>
+    <li><b>Hash tables:</b> the hash of a key gives the position to store or find the data, giving very fast lookup, e.g. with 10 slots and the hash <code>key MOD 10</code>, key 4729 goes in slot 9.</li>
+    <li><b>Checking data hasn't changed:</b> compare the hash of a downloaded file with the published hash (also used in digital signatures).</li>
+  </ul>
+  <figure class="fig">
+    <div class="sv"><svg viewBox="0 0 480 207" role="img" aria-label="A password is hashed and only the hash is stored; the hash cannot be reversed; at login the typed password is hashed and compared with the stored hash">
+      <rect x="10" y="40" width="110" height="30" rx="4" class="box"/>
+      <text x="65" y="55" text-anchor="middle" dominant-baseline="middle" class="t-mono">password123</text>
+      <line x1="120" y1="55" x2="140" y2="55" class="ln"/>
+      <polygon class="ah" points="148,55 140,58.5 140,51.5"/>
+      <rect x="150" y="40" width="120" height="30" rx="4" class="box-a"/>
+      <text x="210" y="55" text-anchor="middle" dominant-baseline="middle" class="t-b">Hash function</text>
+      <line x1="270" y1="55" x2="290" y2="55" class="ln"/>
+      <polygon class="ah" points="298,55 290,58.5 290,51.5"/>
+      <rect x="300" y="40" width="120" height="30" rx="4" class="box-m"/>
+      <text x="360" y="55" text-anchor="middle" dominant-baseline="middle" class="t-mono">ef92b778…</text>
+      <text x="360" y="82" text-anchor="middle" dominant-baseline="middle" class="t-s t-m">stored in the database</text>
+      <path d="M360,38 C360,4 65,4 65,30" class="ln-w"/>
+      <polygon class="ah-w" points="65,39 61.5,31 68.5,31"/>
+      <text x="212" y="26" text-anchor="middle" dominant-baseline="middle" class="t-s t-w">✗ cannot be reversed</text>
+      <text x="10" y="124" dominant-baseline="middle" class="t-s t-m">Login:</text>
+      <rect x="10" y="135" width="110" height="30" rx="4" class="box"/>
+      <text x="65" y="150" text-anchor="middle" dominant-baseline="middle" class="t-s">typed password</text>
+      <line x1="120" y1="150" x2="140" y2="150" class="ln"/>
+      <polygon class="ah" points="148,150 140,153.5 140,146.5"/>
+      <rect x="150" y="135" width="120" height="30" rx="4" class="box-a"/>
+      <text x="210" y="150" text-anchor="middle" dominant-baseline="middle" class="t-b">Hash function</text>
+      <line x1="270" y1="150" x2="290" y2="150" class="ln"/>
+      <polygon class="ah" points="298,150 290,153.5 290,146.5"/>
+      <rect x="300" y="135" width="120" height="30" rx="4" class="box"/>
+      <text x="360" y="150" text-anchor="middle" dominant-baseline="middle" class="t-b">Compare</text>
+      <line x1="360" y1="90" x2="360" y2="125" class="ln"/>
+      <polygon class="ah" points="360,133 356.5,125 363.5,125"/>
+      <text x="368" y="112" dominant-baseline="middle" class="t-s t-m">stored hash</text>
+      <line x1="360" y1="165" x2="360" y2="176" class="ln"/>
+      <polygon class="ah" points="360,184 356.5,176 363.5,176"/>
+      <text x="360" y="196" text-anchor="middle" dominant-baseline="middle" class="t-s t-g">same hash → logged in</text>
+    </svg></div>
+    <figcaption>Only the hash of a password is stored; at login the typed password is hashed and compared, and the hash can't be turned back into the password.</figcaption>
+  </figure>
+  <p>A <b>collision</b> is when two different inputs give the same hash. A good hash function is fast, spreads values evenly and has few collisions.</p>
+  <div class="extra">Salting: a random value (the salt) is added to each password before hashing, so two users with the same password get different hashes and pre-computed tables of common password hashes don't work.</div>
+  <div class="hook"><b>Encryption</b> can be reversed with the key. <b>Hashing</b> can never be reversed.</div>
+  <div class="ms">
+    <p class="q">Explain the difference between lossy and lossless compression</p>
+    <ul>
+      <li>lossy <b>permanently removes</b> data (detail unlikely to be noticed)</li>
+      <li>with lossy the original file <b>cannot be recreated</b></li>
+      <li>lossless: <b>no data is lost</b>; the original can be <b>reconstructed exactly</b></li>
+      <li>lossy usually gives a much <b>smaller file size</b></li>
+    </ul>
+    <p class="q">Explain why lossless compression must be used for a text file or program</p>
+    <ul>
+      <li>every character/instruction is needed; losing data would <b>change the meaning</b> or the program <b>would not run</b></li>
+    </ul>
+    <p class="q">Describe how run length encoding compresses data</p>
+    <ul>
+      <li>finds <b>runs</b> of consecutive identical values</li>
+      <li>stores each run as the <b>value</b> and the <b>number of times</b> it repeats (<b>frequency/data pairs</b>)</li>
+      <li>only effective with long runs; with few repeats the file can get <b>bigger</b></li>
+      <li class="no">Not credited: "removes repeated data" without saying a count is stored</li>
+    </ul>
+    <p class="q">Describe how dictionary coding compresses data</p>
+    <ul>
+      <li>repeated words/patterns are stored <b>once</b> in a <b>dictionary</b></li>
+      <li>each occurrence is replaced by its <b>index</b> (a short reference)</li>
+      <li>the dictionary is stored/sent <b>with the file</b> so it can be decompressed</li>
+    </ul>
+    <p class="q">Compare symmetric and asymmetric encryption</p>
+    <ul>
+      <li>symmetric: the <b>same key</b> encrypts and decrypts</li>
+      <li>the key must be <b>shared</b>, so it could be <b>intercepted</b></li>
+      <li>asymmetric: data encrypted with the receiver's <b>public key</b> can only be decrypted with their <b>private key</b></li>
+      <li>the private key is <b>never transmitted</b></li>
+      <li class="no">Not credited: "encryption stops data being intercepted" (it stops intercepted data being understood)</li>
+    </ul>
+    <p class="q">Describe how a digital signature is used</p>
+    <ul>
+      <li>the message is <b>hashed</b></li>
+      <li>the hash is encrypted with the <b>sender's private key</b></li>
+      <li>the receiver decrypts it with the <b>sender's public key</b></li>
+      <li>the receiver hashes the message and <b>compares</b> the hashes</li>
+      <li>a match proves it is <b>authentic</b> (from the sender) and <b>not altered</b></li>
+    </ul>
+    <p class="q">Explain why passwords are stored as hashes</p>
+    <ul>
+      <li>a hash is <b>one-way</b>: it cannot be reversed</li>
+      <li>at login the entered password is <b>hashed and compared</b> with the stored hash</li>
+      <li>if the database is stolen the <b>passwords are not revealed</b></li>
+      <li class="no">Not credited: calling hashing "encryption" (a hash can't be decrypted)</li>
+    </ul>
+    <p class="q">State uses of hashing</p>
+    <ul>
+      <li>storing <b>passwords</b></li>
+      <li><b>hash tables</b>: the hash gives the storage location, for fast lookup</li>
+      <li>checking data <b>hasn't changed</b> (integrity), e.g. downloads and <b>digital signatures</b></li>
+    </ul>
+  </div>
+  <div class="exq" data-total="23"><ol>
+    <li>
+      <p class="eq">A company emails a spreadsheet of sales figures to its accountant and streams a promotional video on its website. For each file, state whether lossy or lossless compression should be used and justify your choice. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark for each choice and 1 mark for each justification, max 4</p>
+        <ul>
+          <li>spreadsheet: <b>lossless</b> <span class="m1">(1)</span></li>
+          <li>every value must be <b>exactly the same</b> after decompression; losing data would change the figures / <b>corrupt</b> the file <span class="m1">(1)</span></li>
+          <li>video: <b>lossy</b> <span class="m1">(1)</span></li>
+          <li>gives a much <b>smaller file</b>, so it streams faster / uses less <b>bandwidth</b> <span class="m1">(1)</span></li>
+          <li>the removed detail is <b>unlikely to be noticed</b> by viewers <span class="m1">(1)</span></li>
+          <li class="no">Do not accept: "lossless is better quality" without saying no data is lost</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Run length encoding (RLE) and dictionary coding are both lossless compression methods.</p>
+      <p class="eq pt">(a) Show how the string <code>AAAAABBBCCCCCCCCDDA</code> would be stored using RLE. <span class="mk">[2 marks]</span></p>
+      <p class="eq pt">(b) Describe how dictionary coding could be used to compress a long text file. <span class="mk">[3 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark for using count/value pairs, 1 mark for a fully correct answer. (b) 1 mark per point, max 3</p>
+        <ul>
+          <li>(a) <code>5A 3B 8C 2D 1A</code> (19 characters become 10) <span class="m1">(2)</span></li>
+          <li>(b) <b>repeated</b> words/patterns are found <span class="m1">(1)</span></li>
+          <li>(b) each is stored <b>once</b> in a <b>dictionary</b> with an <b>index</b> <span class="m1">(1)</span></li>
+          <li>(b) every occurrence in the text is <b>replaced by its index</b>, which takes less space <span class="m1">(1)</span></li>
+          <li>(b) the dictionary is <b>stored/sent with</b> the file so it can be <b>decompressed</b> <span class="m1">(1)</span></li>
+          <li class="no">Do not accept for (a): "5 3 8 2 1" or "A B C D A" on their own (both the count and the value are needed)</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Compare symmetric and asymmetric encryption. <span class="mk">[4 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 4</p>
+        <ul>
+          <li>symmetric uses the <b>same key</b> to encrypt and decrypt <span class="m1">(1)</span></li>
+          <li>asymmetric uses a <b>pair of keys</b>: a <b>public key</b> and a <b>private key</b> <span class="m1">(1)</span></li>
+          <li>in asymmetric, data encrypted with the <b>public key</b> can only be decrypted with the matching <b>private key</b> <span class="m1">(1)</span></li>
+          <li>symmetric: the key must be <b>sent to the receiver</b>, so it could be <b>intercepted</b> (key exchange problem) <span class="m1">(1)</span></li>
+          <li>asymmetric: the private key is <b>never shared</b> <span class="m1">(1)</span></li>
+          <li>symmetric is <b>faster</b> / needs less processing, so it suits large amounts of data <span class="m1">(1)</span></li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">Ana sends a contract to Ben over the Internet. Explain how asymmetric encryption and a digital signature can be used so that only Ben can read the contract, and so that Ben can be sure it came from Ana and has not been changed. <span class="mk">[6 marks]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">1 mark per point, max 6</p>
+        <ul>
+          <li>Ana encrypts the contract with <b>Ben's public key</b> <span class="m1">(1)</span></li>
+          <li>only <b>Ben's private key</b> can decrypt it, and Ben never shares it <span class="m1">(1)</span></li>
+          <li>Ana <b>hashes</b> the contract <span class="m1">(1)</span></li>
+          <li>Ana encrypts the hash with <b>her private key</b>; this is the <b>digital signature</b>, sent with the contract <span class="m1">(1)</span></li>
+          <li>Ben decrypts the signature with <b>Ana's public key</b> to get the original hash <span class="m1">(1)</span></li>
+          <li>Ben <b>hashes</b> the contract he received and <b>compares</b> the two hashes <span class="m1">(1)</span></li>
+          <li>if they <b>match</b>, the contract came from Ana (only she has her private key) and has <b>not been altered</b> <span class="m1">(1)</span></li>
+          <li>a <b>digital certificate</b> from a <b>certificate authority</b> proves the public key really belongs to Ana <span class="m1">(1)</span></li>
+          <li class="no">Do not accept: "Ben decrypts it with Ana's private key" or "Ana signs it with Ben's public key"</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <p class="eq">A website stores its users' passwords.</p>
+      <p class="eq pt">(a) Explain why the website stores a hash of each password instead of the password itself. <span class="mk">[3 marks]</span></p>
+      <p class="eq pt">(b) State one other use of hashing. <span class="mk">[1 mark]</span></p>
+      <details><summary>Mark scheme</summary>
+        <p class="mrule">(a) 1 mark per point, max 3. (b) 1 mark</p>
+        <ul>
+          <li>(a) a hash is <b>one-way</b>: it <b>cannot be reversed</b> to get the password <span class="m1">(1)</span></li>
+          <li>(a) at login the entered password is <b>hashed</b> and <b>compared</b> with the stored hash <span class="m1">(1)</span></li>
+          <li>(a) if the database is <b>stolen</b>, the attacker only has hashes, not the <b>plaintext passwords</b> <span class="m1">(1)</span></li>
+          <li>(a) even <b>staff</b> with access to the database can't see the passwords <span class="m1">(1)</span></li>
+          <li>(b) <b>hash tables</b> (finding where data is stored) / checking a file or message has <b>not changed</b> / <b>digital signatures</b> <span class="m1">(1)</span></li>
+          <li class="no">Do not accept: "the password is encrypted" (a hash can't be decrypted)</li>
+        </ul>
+      </details>
+    </li>
+  </ol></div>
+  <nav class="chnav"><span></span><a href="databases.html">1.3.2 Databases →</a></nav>
+  <a class="back" href="../">← All topics</a>
+</section>
+</div>
+</div></main>
+</body>
+</html>
