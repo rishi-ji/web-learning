@@ -35,6 +35,7 @@ Chapters follow the Oxford AQA Physics Year 1 textbook order.
 | Ch 8 Newton's laws of motion | Newton's three laws, F = ma, lifts and towed loads, drag and terminal speed, thinking, braking and stopping distances, vehicle safety | [Open](https://rishi-ji.github.io/web-learning/physics/newtons-laws-of-motion.html) | [newtons-laws-of-motion.html](physics/newtons-laws-of-motion.html) |
 | Ch 9 Force and momentum | Momentum, conservation of momentum, force as rate of change of momentum, impulse, elastic and inelastic collisions, explosions | [Open](https://rishi-ji.github.io/web-learning/physics/force-and-momentum.html) | [force-and-momentum.html](physics/force-and-momentum.html) |
 | Ch 10 Work, energy and power | Work done, kinetic and gravitational potential energy, conservation of energy, power and P = Fv, efficiency | [Open](https://rishi-ji.github.io/web-learning/physics/work-energy-and-power.html) | [work-energy-and-power.html](physics/work-energy-and-power.html) |
+| Ch 11 Materials | Density, Hooke's law, elastic and plastic deformation, elastic strain energy, stress, strain and the Young modulus, stress–strain graphs | [Open](https://rishi-ji.github.io/web-learning/physics/materials.html) | [materials.html](physics/materials.html) |
 
 ## Maths (Edexcel 9MA0)
 
