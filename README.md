@@ -31,6 +31,7 @@ Chapters follow the Oxford AQA Physics Year 1 textbook order.
 | Ch 6 Forces in equilibrium | Scalars and vectors, resolving forces, equilibrium, moments and couples, stability, forces on slopes | [Open](https://rishi-ji.github.io/web-learning/physics/forces-in-equilibrium.html) | [forces-in-equilibrium.html](physics/forces-in-equilibrium.html) |
 | Ch 7 On the move | Speed, velocity and acceleration, the suvat equations, free fall and measuring g, motion graphs, projectile motion and the effect of air resistance | [Open](https://rishi-ji.github.io/web-learning/physics/on-the-move.html) | [on-the-move.html](physics/on-the-move.html) |
 | Ch 8 Newton's laws of motion | Newton's three laws, F = ma, lifts and towed loads, drag and terminal speed, thinking, braking and stopping distances, vehicle safety | [Open](https://rishi-ji.github.io/web-learning/physics/newtons-laws-of-motion.html) | [newtons-laws-of-motion.html](physics/newtons-laws-of-motion.html) |
+| Ch 9 Force and momentum | Momentum, conservation of momentum, force as rate of change of momentum, impulse, elastic and inelastic collisions, explosions | [Open](https://rishi-ji.github.io/web-learning/physics/force-and-momentum.html) | [force-and-momentum.html](physics/force-and-momentum.html) |
 
 ## Maths (Edexcel 9MA0)
 
