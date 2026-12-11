@@ -27,6 +27,7 @@ Chapters follow the Oxford AQA Physics Year 1 textbook order.
 | Ch 4 Waves | Progressive waves, transverse and longitudinal waves, polarisation, phase difference, superposition, stationary waves on strings | [Open](https://rishi-ji.github.io/web-learning/physics/waves.html) | [waves.html](physics/waves.html) |
 | Ch 5 Optics | Refraction and Snell's law, total internal reflection and optical fibres, Young's double slits, diffraction, the diffraction grating | [Open](https://rishi-ji.github.io/web-learning/physics/optics.html) | [optics.html](physics/optics.html) |
 | Ch 6 Forces in equilibrium | Scalars and vectors, resolving forces, equilibrium, moments and couples, stability, forces on slopes | [Open](https://rishi-ji.github.io/web-learning/physics/forces-in-equilibrium.html) | [forces-in-equilibrium.html](physics/forces-in-equilibrium.html) |
+| Ch 7 On the move | Speed, velocity and acceleration, the suvat equations, free fall and measuring g, motion graphs, projectile motion and the effect of air resistance | [Open](https://rishi-ji.github.io/web-learning/physics/on-the-move.html) | [on-the-move.html](physics/on-the-move.html) |
 
 ## Maths (Edexcel 9MA0)
 
