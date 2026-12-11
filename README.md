@@ -15,6 +15,7 @@ HTML explainers for A Level revision, one topic per page. Each page has simple n
 | 1.4.1 Data types | Primitive data types, binary and hex, two's complement, floating point, bitwise operations, character sets | [Open](https://rishi-ji.github.io/web-learning/computer-science/data-types.html) | [data-types.html](computer-science/data-types.html) |
 | 1.4.2 Data structures | Arrays, records, lists and tuples, stacks, queues, linked lists, graphs, trees and binary search trees, tree traversals, hash tables and collisions | [Open](https://rishi-ji.github.io/web-learning/computer-science/data-structures.html) | [data-structures.html](computer-science/data-structures.html) |
 | 1.4.3 Boolean algebra | Logic gates and truth tables, Boolean rules and simplification, Karnaugh maps, half and full adders, D-type flip-flops | [Open](https://rishi-ji.github.io/web-learning/computer-science/boolean-algebra.html) | [boolean-algebra.html](computer-science/boolean-algebra.html) |
+| 1.5.1 Computing related legislation | Data Protection Act 2018, Computer Misuse Act 1990, Copyright, Designs and Patents Act 1988, Regulation of Investigatory Powers Act 2000 | [Open](https://rishi-ji.github.io/web-learning/computer-science/computing-legislation.html) | [computing-legislation.html](computer-science/computing-legislation.html) |
 
 ## Physics (AQA 7408)
 
