@@ -17,6 +17,7 @@ HTML explainers for A Level revision, one topic per page. Each page has simple n
 | 1.4.3 Boolean algebra | Logic gates and truth tables, Boolean rules and simplification, Karnaugh maps, half and full adders, D-type flip-flops | [Open](https://rishi-ji.github.io/web-learning/computer-science/boolean-algebra.html) | [boolean-algebra.html](computer-science/boolean-algebra.html) |
 | 1.5.1 Computing related legislation | Data Protection Act 2018, Computer Misuse Act 1990, Copyright, Designs and Patents Act 1988, Regulation of Investigatory Powers Act 2000 | [Open](https://rishi-ji.github.io/web-learning/computer-science/computing-legislation.html) | [computing-legislation.html](computer-science/computing-legislation.html) |
 | 1.5.2 Moral and ethical issues | Computers in the workforce, automated decision making, AI, environmental effects, censorship, monitoring, personal data, piracy and offensive communications, designing for different cultures | [Open](https://rishi-ji.github.io/web-learning/computer-science/moral-and-ethical-issues.html) | [moral-and-ethical-issues.html](computer-science/moral-and-ethical-issues.html) |
+| 2.1.1 Thinking abstractly | The nature and need for abstraction, abstraction versus reality, devising abstract models | [Open](https://rishi-ji.github.io/web-learning/computer-science/thinking-abstractly.html) | [thinking-abstractly.html](computer-science/thinking-abstractly.html) |
 
 ## Physics (AQA 7408)
 
