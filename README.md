@@ -20,6 +20,7 @@ HTML explainers for A Level revision, one topic per page. Each page has simple n
 | 2.1.1 Thinking abstractly | The nature and need for abstraction, abstraction versus reality, devising abstract models | [Open](https://rishi-ji.github.io/web-learning/computer-science/thinking-abstractly.html) | [thinking-abstractly.html](computer-science/thinking-abstractly.html) |
 | 2.1.2 Thinking ahead | Inputs and outputs, preconditions, caching and its benefits and drawbacks, reusable program components | [Open](https://rishi-ji.github.io/web-learning/computer-science/thinking-ahead.html) | [thinking-ahead.html](computer-science/thinking-ahead.html) |
 | 2.1.3 Thinking procedurally | Problem decomposition, identifying components, the order of steps, subroutines | [Open](https://rishi-ji.github.io/web-learning/computer-science/thinking-procedurally.html) | [thinking-procedurally.html](computer-science/thinking-procedurally.html) |
+| 2.1.4 Thinking logically | Decision points in a solution, logical conditions that affect the outcome, how decisions affect the flow through a program | [Open](https://rishi-ji.github.io/web-learning/computer-science/thinking-logically.html) | [thinking-logically.html](computer-science/thinking-logically.html) |
 
 ## Physics (AQA 7408)
 
