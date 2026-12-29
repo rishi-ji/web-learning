@@ -40,6 +40,7 @@ Chapters follow the Oxford AQA Physics Year 1 textbook order.
 | Ch 10 Work, energy and power | Work done, kinetic and gravitational potential energy, conservation of energy, power and P = Fv, efficiency | [Open](https://rishi-ji.github.io/web-learning/physics/work-energy-and-power.html) | [work-energy-and-power.html](physics/work-energy-and-power.html) |
 | Ch 11 Materials | Density, Hooke's law, elastic and plastic deformation, elastic strain energy, stress, strain and the Young modulus, stress–strain graphs | [Open](https://rishi-ji.github.io/web-learning/physics/materials.html) | [materials.html](physics/materials.html) |
 | Ch 12 Electric current | Current and charge, potential difference, resistance and Ohm's law, I–V characteristics, resistivity, thermistors and superconductors | [Open](https://rishi-ji.github.io/web-learning/physics/electric-current.html) | [electric-current.html](physics/electric-current.html) |
+| Ch 13 DC circuits | Series and parallel resistors, Kirchhoff's laws, potential dividers, emf and internal resistance | [Open](https://rishi-ji.github.io/web-learning/physics/dc-circuits.html) | [dc-circuits.html](physics/dc-circuits.html) |
 
 ## Maths (Edexcel 9MA0)
 
