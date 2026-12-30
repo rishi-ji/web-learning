@@ -43,6 +43,7 @@ Chapters follow the Oxford AQA Physics Year 1 textbook order.
 | Ch 12 Electric current | Current and charge, potential difference, resistance and Ohm's law, I–V characteristics, resistivity, thermistors and superconductors | [Open](https://rishi-ji.github.io/web-learning/physics/electric-current.html) | [electric-current.html](physics/electric-current.html) |
 | Ch 13 DC circuits | Series and parallel resistors, Kirchhoff's laws, potential dividers, emf and internal resistance | [Open](https://rishi-ji.github.io/web-learning/physics/dc-circuits.html) | [dc-circuits.html](physics/dc-circuits.html) |
 | Ch 14 Circular motion | Radians and angular speed, centripetal acceleration and force, examples of circular motion | [Open](https://rishi-ji.github.io/web-learning/physics/circular-motion.html) | [circular-motion.html](physics/circular-motion.html) |
+| Ch 15 Simple harmonic motion | Defining SHM, a = −ω²x, displacement, velocity and acceleration, mass–spring and simple pendulum time periods, energy, damping and resonance | [Open](https://rishi-ji.github.io/web-learning/physics/simple-harmonic-motion.html) | [simple-harmonic-motion.html](physics/simple-harmonic-motion.html) |
 
 ## Maths (Edexcel 9MA0)
 
