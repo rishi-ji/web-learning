@@ -41,6 +41,7 @@ Chapters follow the Oxford AQA Physics Year 1 textbook order.
 | Ch 11 Materials | Density, Hooke's law, elastic and plastic deformation, elastic strain energy, stress, strain and the Young modulus, stress–strain graphs | [Open](https://rishi-ji.github.io/web-learning/physics/materials.html) | [materials.html](physics/materials.html) |
 | Ch 12 Electric current | Current and charge, potential difference, resistance and Ohm's law, I–V characteristics, resistivity, thermistors and superconductors | [Open](https://rishi-ji.github.io/web-learning/physics/electric-current.html) | [electric-current.html](physics/electric-current.html) |
 | Ch 13 DC circuits | Series and parallel resistors, Kirchhoff's laws, potential dividers, emf and internal resistance | [Open](https://rishi-ji.github.io/web-learning/physics/dc-circuits.html) | [dc-circuits.html](physics/dc-circuits.html) |
+| Ch 14 Circular motion | Radians and angular speed, centripetal acceleration and force, examples of circular motion | [Open](https://rishi-ji.github.io/web-learning/physics/circular-motion.html) | [circular-motion.html](physics/circular-motion.html) |
 
 ## Maths (Edexcel 9MA0)
 
