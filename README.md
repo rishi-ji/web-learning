@@ -23,6 +23,7 @@ HTML explainers for A Level revision, one topic per page. Each page has simple n
 | 2.1.4 Thinking logically | Decision points in a solution, logical conditions that affect the outcome, how decisions affect the flow through a program | [Open](https://rishi-ji.github.io/web-learning/computer-science/thinking-logically.html) | [thinking-logically.html](computer-science/thinking-logically.html) |
 | 2.1.5 Thinking concurrently | Parts of a problem that can be tackled at the same time, benefits and trade-offs of concurrent processing | [Open](https://rishi-ji.github.io/web-learning/computer-science/thinking-concurrently.html) | [thinking-concurrently.html](computer-science/thinking-concurrently.html) |
 | 2.2.1 Programming techniques | Sequence, selection and iteration, recursion, global and local variables, modularity, functions and procedures, parameters by value and by reference, IDE features, object-oriented techniques | [Open](https://rishi-ji.github.io/web-learning/computer-science/programming-techniques.html) | [programming-techniques.html](computer-science/programming-techniques.html) |
+| 2.2.2 Computational methods | Problem recognition, decomposition, divide and conquer, abstraction, backtracking, data mining, heuristics, performance modelling, pipelining, visualisation | [Open](https://rishi-ji.github.io/web-learning/computer-science/computational-methods.html) | [computational-methods.html](computer-science/computational-methods.html) |
 
 ## Physics (AQA 7408)
 
