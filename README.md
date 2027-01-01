@@ -47,6 +47,7 @@ Chapters follow the Oxford AQA Physics Year 1 textbook order.
 | Ch 14 Circular motion | Radians and angular speed, centripetal acceleration and force, examples of circular motion | [Open](https://rishi-ji.github.io/web-learning/physics/circular-motion.html) | [circular-motion.html](physics/circular-motion.html) |
 | Ch 15 Simple harmonic motion | Defining SHM, a = −ω²x, displacement, velocity and acceleration, mass–spring and simple pendulum time periods, energy, damping and resonance | [Open](https://rishi-ji.github.io/web-learning/physics/simple-harmonic-motion.html) | [simple-harmonic-motion.html](physics/simple-harmonic-motion.html) |
 | Ch 16 Thermal physics | Internal energy, specific heat capacity, specific latent heat, the gas laws, the ideal gas equation, kinetic theory | [Open](https://rishi-ji.github.io/web-learning/physics/thermal-physics.html) | [thermal-physics.html](physics/thermal-physics.html) |
+| Ch 17 Gravitational fields | Newton's law of gravitation, field strength, gravitational potential, escape velocity, orbits and geostationary satellites | [Open](https://rishi-ji.github.io/web-learning/physics/gravitational-fields.html) | [gravitational-fields.html](physics/gravitational-fields.html) |
 
 ## Maths (Edexcel 9MA0)
 
